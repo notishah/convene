@@ -3222,6 +3222,353 @@ CV.wordPool = id => id === 'everything' ? Object.entries(CV.WORDS).filter(([k]) 
 })();
 
 ;
+/* ---- js/content-batch22.js ---- */
+/* Content batch 22: Taboo medical sub-packs. Line format: Word: ban1, ban2, ban3, ban4, ban5 */
+(function () {
+const T = (id, label, txt) => {
+  CV.TABOO[id] = CV.TABOO[id] || [];
+  txt.trim().split('\n').forEach(l => { const i = l.indexOf(':'); if (i < 0) return; const w = l.slice(0, i).trim(), ban = l.slice(i + 1).split(',').map(s => s.trim()).filter(Boolean); if (w && ban.length >= 4 && !CV.TABOO[id].some(c => c.w.toLowerCase() === w.toLowerCase())) CV.TABOO[id].push({ w, ban: ban.slice(0, 5) }); });
+  if (!CV.TABOOPACKS.some(p => p[0] === id)) CV.TABOOPACKS.push([id, label]);
+};
+CV.TABOOPACKS = [['general', 'General'], ['medical', 'Medical · General']];
+
+T('med_drugs', 'Medical · Drugs', `
+Paracetamol: Pain, Fever, Tablet, Panadol, Liver
+Ibuprofen: Anti-inflammatory, Pain, NSAID, Brufen, Stomach
+Aspirin: Blood, Clot, Headache, Heart, Salicylic
+Morphine: Opioid, Pain, Strong, Poppy, Addiction
+Amoxicillin: Antibiotic, Penicillin, Infection, Capsule, Bacteria
+Penicillin: Fleming, Antibiotic, Mould, Allergy, Infection
+Insulin: Diabetes, Sugar, Pancreas, Injection, Glucose
+Metformin: Diabetes, Sugar, Tablet, Type, Glucose
+Salbutamol: Asthma, Inhaler, Puffer, Airways, Breathing
+Adrenaline: Epinephrine, Shock, Allergy, Heart, Emergency
+Atropine: Heart, Pupil, Belladonna, Bradycardia, Anticholinergic
+Warfarin: Blood, Thinner, Clot, INR, Anticoagulant
+Heparin: Blood, Clot, Thinner, Injection, Anticoagulant
+Furosemide: Water, Pill, Diuretic, Urine, Lasix
+Atenolol: Beta, Blocker, Heart, Pressure, Tablet
+Amlodipine: Pressure, Calcium, Blocker, Tablet, Hypertension
+Omeprazole: Acid, Stomach, Ulcer, Heartburn, Proton
+Prednisolone: Steroid, Inflammation, Tablet, Cortisone, Asthma
+Diazepam: Valium, Anxiety, Seizure, Calm, Benzodiazepine
+Chloroquine: Malaria, Parasite, Tablet, Africa, Plasmodium
+Quinine: Malaria, Tree, Bark, Tonic, Fever
+Rifampicin: TB, Tuberculosis, Orange, Antibiotic, Urine
+Isoniazid: TB, Tuberculosis, Antibiotic, Nerve, Tablet
+Ciprofloxacin: Antibiotic, Quinolone, Infection, Urine, Tablet
+Metronidazole: Flagyl, Antibiotic, Anaerobic, Amoeba, Tablet
+Ketamine: Anaesthetic, Dissociative, Horse, Sedation, Surgery
+Propofol: Milk, Anaesthesia, Sleep, Sedation, Anaesthetic
+Lidocaine: Numb, Local, Anaesthetic, Dentist, Injection
+Naloxone: Overdose, Opioid, Reverse, Antidote, Narcan
+Oxytocin: Labour, Hormone, Love, Birth, Contractions
+Tamoxifen: Breast, Cancer, Hormone, Tablet, Oestrogen
+Methotrexate: Cancer, Arthritis, Chemotherapy, Folate, Tablet
+Oral rehydration salts: Diarrhoea, Water, Sachet, Dehydration, Salt
+Cough syrup: Bottle, Throat, Spoon, Sticky, Cold
+Antacid: Heartburn, Stomach, Acid, Chewable, Indigestion
+Vitamin C: Orange, Scurvy, Cold, Citrus, Immune
+Folic acid: Pregnancy, Vitamin, Baby, Spine, B9
+Iron tablets: Anaemia, Blood, Black, Supplement, Haemoglobin
+Contraceptive pill: Pregnancy, Birth, Control, Hormone, Daily
+Cetirizine: Allergy, Antihistamine, Sneezing, Itch, Hay fever
+`);
+T('med_diseases', 'Medical · Diseases', `
+Malaria: Mosquito, Fever, Plasmodium, Net, Africa
+Tuberculosis: TB, Lungs, Cough, Mycobacterium, Sputum
+HIV: AIDS, Virus, Immune, ARV, Positive
+Cholera: Diarrhoea, Water, Dehydration, Vibrio, Rice
+Typhoid: Salmonella, Fever, Water, Rose, Gut
+Measles: Rash, Vaccine, Children, Spots, Koplik
+Chickenpox: Spots, Itchy, Blister, Children, Varicella
+Rabies: Dog, Bite, Foam, Virus, Brain
+Tetanus: Lockjaw, Nail, Rust, Spasm, Vaccine
+Polio: Paralysis, Vaccine, Virus, Legs, Drops
+Pneumonia: Lungs, Infection, Cough, Chest, Breathing
+Asthma: Wheeze, Inhaler, Breathing, Airways, Attack
+Diabetes: Sugar, Insulin, Glucose, Thirst, Pancreas
+Hypertension: Pressure, Blood, High, Stroke, Pills
+Stroke: Brain, Paralysis, Clot, Face, Speech
+Heart attack: Chest, Pain, Coronary, Cardiac, Blocked
+Epilepsy: Seizure, Fits, Brain, Convulsion, Shaking
+Meningitis: Neck, Stiff, Brain, Fever, Membrane
+Appendicitis: Pain, Right, Surgery, Belly, Removal
+Anaemia: Blood, Iron, Pale, Tired, Haemoglobin
+Sickle cell disease: Blood, Genetic, Crescent, Pain, Red
+Gout: Toe, Uric, Joint, Pain, Swollen
+Arthritis: Joints, Pain, Stiff, Swollen, Knees
+Osteoporosis: Bones, Weak, Calcium, Fracture, Brittle
+Cataract: Eye, Lens, Cloudy, Surgery, Blind
+Glaucoma: Eye, Pressure, Nerve, Vision, Blind
+Hepatitis: Liver, Virus, Jaundice, Yellow, Inflammation
+Cirrhosis: Liver, Alcohol, Scarring, Hard, Drinking
+Kidney stones: Pain, Urine, Colic, Crystals, Loin
+Goitre: Thyroid, Neck, Swelling, Iodine, Gland
+Eczema: Skin, Itchy, Dry, Rash, Dermatitis
+Scabies: Mite, Itch, Skin, Burrow, Night
+Cancer: Tumour, Cells, Chemotherapy, Malignant, Growth
+Leukaemia: Blood, Cancer, White, Cells, Marrow
+Down syndrome: Chromosome, Trisomy, Genetic, Twenty-one, Syndrome
+Kwashiorkor: Malnutrition, Protein, Swollen, Child, Hunger
+Rickets: Vitamin D, Bones, Bowed, Children, Legs
+Schistosomiasis: Bilharzia, Snail, Water, Worm, Parasite
+Ebola: Virus, Haemorrhagic, Fever, Outbreak, Bats
+`);
+T('med_micro', 'Medical · Microorganisms', `
+Bacteria: Germs, Microscope, Antibiotics, Cell, Infection
+Virus: Antibiotic, Cold, Cell, Replicate, Vaccine
+Fungus: Mushroom, Mould, Yeast, Spores, Athlete
+Parasite: Host, Worm, Live, Inside, Feed
+Plasmodium: Malaria, Mosquito, Parasite, Red, Cell
+Escherichia coli: E coli, Gut, Bacteria, Diarrhoea, Faeces
+Staphylococcus aureus: Staph, Skin, MRSA, Boil, Gram
+Streptococcus: Strep, Throat, Chain, Bacteria, Gram
+Mycobacterium tuberculosis: TB, Lungs, Acid, Fast, Cough
+Salmonella: Typhoid, Eggs, Food, Poisoning, Bacteria
+Vibrio cholerae: Cholera, Water, Comma, Diarrhoea, Bacteria
+Helicobacter pylori: Ulcer, Stomach, Acid, Spiral, Gastritis
+Candida: Yeast, Thrush, Fungus, Mouth, Albicans
+HIV virus: AIDS, CD4, Immune, Retrovirus, Blood
+Influenza virus: Flu, Seasonal, Vaccine, Fever, Cough
+Coronavirus: Covid, Pandemic, Mask, Spike, Lockdown
+Rotavirus: Diarrhoea, Children, Vaccine, Vomiting, Gut
+Hepatitis B virus: Liver, Vaccine, Blood, Jaundice, Chronic
+Herpes virus: Cold, Sore, Blister, Lips, Simplex
+Tapeworm: Gut, Long, Flat, Pork, Beef
+Roundworm: Ascaris, Gut, Child, Worm, Round
+Hookworm: Foot, Soil, Anaemia, Barefoot, Skin
+Amoeba: Dysentery, Single, Cell, Entamoeba, Water
+Giardia: Water, Diarrhoea, Camping, Parasite, Gut
+Trypanosoma: Sleeping, Sickness, Tsetse, Fly, Parasite
+Tsetse fly: Sleeping, Sickness, Africa, Bite, Trypanosoma
+Anopheles mosquito: Malaria, Female, Bite, Net, Night
+Tick: Bite, Dog, Blood, Lyme, Insect
+Louse: Hair, Head, Itch, Nits, Comb
+Prion: Mad, Cow, Protein, Brain, Disease
+`);
+T('med_bones', 'Medical · Bones & joints', `
+Femur: Thigh, Longest, Bone, Leg, Hip
+Humerus: Arm, Upper, Elbow, Shoulder, Funny
+Tibia: Shin, Leg, Bone, Knee, Ankle
+Fibula: Thin, Leg, Shin, Lateral, Bone
+Clavicle: Collar, Bone, Shoulder, Sternum, Break
+Scapula: Shoulder, Blade, Back, Bone, Triangle
+Patella: Knee, Cap, Bone, Front, Kneecap
+Sternum: Chest, Breast, Ribs, Bone, Plate
+Mandible: Jaw, Lower, Chin, Teeth, Bone
+Skull: Head, Brain, Cranium, Bone, Face
+Spine: Back, Vertebrae, Column, Bone, Cord
+Coccyx: Tail, Bone, Base, Spine, Sit
+Pelvis: Hip, Bone, Birth, Girdle, Sacrum
+Radius: Forearm, Thumb, Wrist, Bone, Ulna
+Ulna: Forearm, Pinky, Elbow, Bone, Radius
+Scaphoid: Wrist, Carpal, Boat, Bone, Fall
+Calcaneus: Heel, Foot, Bone, Achilles, Back
+Rib: Chest, Cage, Bone, Lungs, Curved
+Vertebra: Spine, Back, Bone, Disc, Cord
+Slipped disc: Back, Spine, Pain, Nerve, Lifting
+Fracture: Break, Bone, Cast, Crack, X-ray
+Dislocation: Joint, Pop, Shoulder, Out, Socket
+Osteoarthritis: Joint, Wear, Cartilage, Old, Knee
+Scoliosis: Spine, Curve, Sideways, Back, Bend
+Meniscus: Knee, Cartilage, Tear, Football, Cushion
+Achilles tendon: Heel, Calf, Rupture, Ankle, Greek
+Cruciate ligament: Knee, ACL, Football, Tear, Cross
+Rotator cuff: Shoulder, Muscle, Tear, Tendon, Throw
+Bone marrow: Blood, Cells, Inside, Transplant, Donor
+Cast: Plaster, Break, Arm, Bone, Sign
+Crutches: Walk, Leg, Armpit, Injury, Support
+Hip replacement: Surgery, Joint, Metal, Elderly, Artificial
+Osteoporosis: Brittle, Calcium, Old, Women, Fracture
+Ossicles: Ear, Tiny, Three, Hearing, Bones
+`);
+T('med_muscles', 'Medical · Muscles', `
+Biceps: Arm, Flex, Muscle, Front, Curl
+Triceps: Arm, Back, Muscle, Dips, Extend
+Deltoid: Shoulder, Muscle, Round, Raise, Cap
+Quadriceps: Thigh, Front, Squat, Knee, Muscle
+Hamstring: Thigh, Back, Pull, Sprinter, Muscle
+Gluteus maximus: Buttock, Bum, Largest, Muscle, Hip
+Calf: Leg, Back, Muscle, Lower, Cramp
+Diaphragm: Breathing, Lungs, Dome, Muscle, Hiccup
+Trapezius: Neck, Shoulders, Upper, Back, Muscle
+Pectoralis: Chest, Muscle, Bench, Press, Pecs
+Abdominals: Stomach, Six-pack, Crunch, Core, Belly
+Heart muscle: Cardiac, Pump, Beat, Involuntary, Organ
+Smooth muscle: Involuntary, Gut, Vessels, Organs, Control
+Skeletal muscle: Voluntary, Bone, Move, Tendon, Striated
+Tendon: Muscle, Bone, Connect, Achilles, Tough
+Muscle cramp: Pain, Sudden, Calf, Spasm, Night
+Muscle strain: Pull, Sport, Tear, Overstretch, Injury
+Rigor mortis: Death, Stiff, Body, Dead, Hours
+Muscular dystrophy: Weakness, Genetic, Wasting, Duchenne, Children
+Frozen shoulder: Stiff, Pain, Joint, Movement, Arm
+Tennis elbow: Racket, Arm, Pain, Forearm, Sport
+Shivering: Cold, Shake, Muscles, Heat, Teeth
+Warm-up: Exercise, Stretch, Before, Gym, Injury
+Lactic acid: Burn, Exercise, Muscle, Fatigue, Sore
+Reflex: Knee, Hammer, Automatic, Tap, Jerk
+Creatine: Gym, Supplement, Muscle, Powder, Energy
+Masseter: Jaw, Chew, Muscle, Cheek, Strong
+Hernia: Bulge, Wall, Abdomen, Groin, Surgery
+Pelvic floor: Kegel, Women, Muscles, Bladder, Birth
+`);
+T('med_nerves', 'Medical · Nerves', `
+Brain: Skull, Thinking, Mind, Head, Neurons
+Spinal cord: Back, Nerves, Spine, Paralysis, Column
+Neuron: Nerve, Cell, Brain, Signal, Impulse
+Synapse: Gap, Neurons, Signal, Junction, Chemical
+Dopamine: Reward, Parkinson, Brain, Pleasure, Chemical
+Serotonin: Mood, Happy, Depression, Brain, Chemical
+Cerebellum: Balance, Brain, Back, Coordination, Little
+Hippocampus: Memory, Brain, Seahorse, Learning, Alzheimer
+Hypothalamus: Brain, Temperature, Hunger, Pituitary, Hormones
+Sciatic nerve: Back, Leg, Pain, Longest, Buttock
+Vagus nerve: Wandering, Heart, Gut, Cranial, Tenth
+Optic nerve: Eye, Vision, Brain, See, Retina
+Median nerve: Wrist, Carpal, Tunnel, Hand, Tingling
+Funny bone: Elbow, Ulnar, Tingle, Hit, Nerve
+Reflex arc: Automatic, Spinal, Hammer, Knee, Response
+Concussion: Head, Blow, Brain, Injury, Sport
+Seizure: Fit, Epilepsy, Shaking, Brain, Convulsion
+Coma: Unconscious, Sleep, Deep, Wake, Brain
+Meninges: Brain, Cover, Membrane, Layers, Meningitis
+Lumbar puncture: Spine, Needle, Fluid, Back, CSF
+Bell\'s palsy: Face, Droop, Facial, Nerve, Paralysis
+Pins and needles: Tingling, Numb, Sleeping, Foot, Sensation
+Migraine: Headache, Severe, Light, Throbbing, Aura
+Parkinson\'s disease: Tremor, Shaking, Dopamine, Elderly, Slow
+Alzheimer\'s disease: Memory, Dementia, Old, Forget, Brain
+Multiple sclerosis: Nerves, Myelin, Immune, Weak, Brain
+Stroke: Brain, Clot, Paralysis, Face, Blood
+Anaesthesia: Numb, Sleep, Surgery, Feeling, Pain
+Fight or flight: Adrenaline, Stress, Sympathetic, Run, Danger
+`);
+T('med_vessels', 'Medical · Blood vessels & heart', `
+Aorta: Largest, Artery, Heart, Body, Blood
+Vena cava: Largest, Vein, Heart, Return, Blood
+Artery: Vessel, Away, Heart, Pulse, Oxygenated
+Vein: Vessel, Blood, Return, Heart, Blue
+Capillary: Smallest, Vessel, Tiny, Exchange, Blood
+Heart: Pump, Beat, Organ, Chest, Blood
+Heart valve: Flap, Chambers, Open, Close, Murmur
+Pulse: Wrist, Beat, Rate, Count, Heart
+Blood pressure: Cuff, Hypertension, Systolic, Diastolic, Reading
+Cholesterol: Fat, Blood, Statin, Heart, Plaque
+Blood clot: Thrombus, Vein, Stroke, Block, Clump
+Aneurysm: Bulge, Artery, Burst, Wall, Swelling
+Varicose veins: Legs, Twisted, Swollen, Blue, Valves
+Heart attack: Chest, Cardiac, Coronary, Pain, Blocked
+Cardiac arrest: Stops, Heart, CPR, Collapse, Defibrillator
+Defibrillator: Shock, Heart, Paddles, Clear, Rhythm
+Pacemaker: Heart, Rhythm, Device, Chest, Electrical
+Bypass surgery: Heart, Graft, Vein, Chest, Coronary
+Stent: Tube, Artery, Mesh, Open, Angioplasty
+Haemoglobin: Red, Blood, Oxygen, Iron, Protein
+Red blood cell: Oxygen, Haemoglobin, Disc, Carry, Erythrocyte
+White blood cell: Immune, Infection, Fight, Leucocyte, Germs
+Platelets: Clot, Bleeding, Blood, Stop, Cells
+Blood group: A, B, O, Type, Donor
+Blood donation: Give, Bag, Arm, Needle, Hospital
+Tourniquet: Bleeding, Tight, Band, Arm, Stop
+CPR: Chest, Compressions, Breaths, Heart, Resuscitation
+Stethoscope: Listen, Heart, Doctor, Chest, Ears
+ECG: Heart, Electrical, Trace, Leads, Rhythm
+`);
+T('med_depts', 'Medical · Specialties & departments', `
+Cardiology: Heart, Doctor, Chest, Cardiologist, Pump
+Neurology: Brain, Nerves, Doctor, Stroke, Seizure
+Orthopaedics: Bones, Fracture, Joints, Surgeon, Cast
+Paediatrics: Children, Babies, Doctor, Kids, Young
+Obstetrics: Pregnancy, Birth, Baby, Delivery, Labour
+Gynaecology: Women, Female, Reproductive, Doctor, Womb
+Oncology: Cancer, Tumour, Chemotherapy, Radiotherapy, Doctor
+Haematology: Blood, Disorders, Doctor, Leukaemia, Anaemia
+Nephrology: Kidneys, Dialysis, Doctor, Urine, Renal
+Urology: Urine, Bladder, Kidney, Prostate, Doctor
+Gastroenterology: Stomach, Gut, Bowel, Doctor, Digestion
+Dermatology: Skin, Rash, Acne, Doctor, Eczema
+Ophthalmology: Eyes, Vision, Doctor, Cataract, Glasses
+Psychiatry: Mind, Mental, Doctor, Depression, Therapy
+Radiology: X-ray, Scan, Imaging, MRI, Pictures
+Pathology: Disease, Lab, Biopsy, Autopsy, Samples
+Anaesthesia: Sleep, Numb, Surgery, Pain, Theatre
+Emergency department: Casualty, Accident, Urgent, Ambulance, Triage
+Intensive care unit: ICU, Critical, Ventilator, Machines, Serious
+Operating theatre: Surgery, Surgeon, Scrubs, Table, Operation
+Maternity ward: Birth, Mothers, Babies, Delivery, Hospital
+Pharmacy: Drugs, Medicine, Tablets, Pharmacist, Prescription
+Physiotherapy: Exercise, Rehabilitation, Muscle, Injury, Movement
+Dentistry: Teeth, Dentist, Drill, Cavity, Mouth
+Mortuary: Dead, Bodies, Morgue, Cold, Post-mortem
+Outpatients: Clinic, Appointment, Visit, Home, Review
+Triage: Sort, Priority, Emergency, Urgent, Nurse
+Blood bank: Donors, Storage, Transfusion, Blood, Fridge
+Palliative care: Dying, Comfort, End, Pain, Terminal
+Family medicine: GP, General, Doctor, Community, Family
+`);
+T('med_labs', 'Medical · Labs & investigations', `
+X-ray: Bones, Picture, Radiation, Chest, Film
+CT scan: Scanner, Slices, Radiation, Tunnel, Imaging
+MRI: Magnet, Scanner, Tunnel, Loud, Imaging
+Ultrasound: Pregnancy, Baby, Gel, Sound, Scan
+ECG: Heart, Electrical, Trace, Leads, Rhythm
+Biopsy: Sample, Tissue, Cancer, Lab, Needle
+Endoscopy: Camera, Tube, Stomach, Throat, Scope
+Colonoscopy: Bowel, Camera, Colon, Tube, Scope
+Lumbar puncture: Spine, Needle, Fluid, Back, CSF
+Blood test: Needle, Sample, Vein, Lab, Draw
+Full blood count: Cells, Haemoglobin, White, Platelets, Lab
+Urinalysis: Urine, Dipstick, Sample, Test, Colour
+Pregnancy test: Strip, Urine, Positive, Baby, Line
+HIV test: Result, Counselling, Finger, Status, Positive
+Malaria test: Smear, Finger, Rapid, Parasite, Slide
+Stool test: Sample, Faeces, Lab, Worms, Culture
+Sputum test: Cough, TB, Lab, Mucus, Sample
+Gram stain: Purple, Pink, Bacteria, Slide, Microscope
+Blood culture: Bottle, Infection, Bacteria, Sample, Grow
+Pap smear: Cervix, Cancer, Screening, Swab, Women
+Mammogram: Breast, X-ray, Screening, Cancer, Women
+Spirometry: Lungs, Blow, Breathing, Capacity, Machine
+Pulse oximetry: Finger, Oxygen, Clip, Saturation, Probe
+Blood glucose: Sugar, Diabetes, Finger, Prick, Meter
+HbA1c: Diabetes, Sugar, Three, Months, Average
+Cholesterol test: Fat, Blood, Fasting, Heart, Lipid
+Troponin: Heart, Attack, Blood, Marker, Enzyme
+Arterial blood gas: Oxygen, Artery, Wrist, Acid, Lungs
+Temperature: Fever, Thermometer, Degrees, Body, Hot
+Visual acuity: Eye, Chart, Letters, Read, Sight
+Audiometry: Hearing, Test, Headphones, Beep, Ears
+Bone density scan: Osteoporosis, DEXA, Bones, Strength, Scan
+`);
+
+// General (non-medical) Taboo top-up
+T('general', 'General', `
+Wedding cake: Bride, Groom, Tiers, Sweet, Marriage
+Passport: Travel, Border, Stamp, Country, Visa
+Selfie: Photo, Phone, Camera, Face, Instagram
+Charger: Phone, Battery, Cable, Plug, Power
+Wi-Fi: Internet, Router, Password, Connect, Network
+Lecture: Class, Professor, University, Notes, Students
+Graduation: Gown, Degree, Cap, University, Ceremony
+Sunscreen: Sun, Skin, Burn, Lotion, Beach
+Alarm clock: Wake, Morning, Ring, Sleep, Time
+Umbrella: Rain, Wet, Open, Hold, Storm
+Traffic jam: Cars, Road, Stuck, Slow, Queue
+Birthday cake: Candles, Party, Slice, Blow, Sweet
+Hangover: Drinking, Headache, Morning, Alcohol, Sick
+Roommate: Share, Room, Flat, Live, Dorm
+Boyfriend: Girlfriend, Dating, Relationship, Man, Love
+Group chat: WhatsApp, Messages, Friends, Phone, Members
+Power cut: Electricity, Dark, Load-shedding, Lights, Zesco
+Barbecue: Braai, Grill, Meat, Fire, Smoke
+Netflix: Streaming, Movies, Series, Watch, Subscription
+Playlist: Songs, Music, Spotify, Mix, Listen
+`);
+})();
+
+;
 /* ---- js/core.js ---- */
 /* Convene core: helpers, storage, audio, router, UI primitives. */
 (function () {
@@ -4174,7 +4521,7 @@ CV.wordPool = id => id === 'everything' ? Object.entries(CV.WORDS).filter(([k]) 
 
   // ---------- setup ----------
   function setup() {
-    const packs = G.id === 'taboo' ? [['general', 'General'], ['medical', 'Medical']] : [...CV.WORDPACKS, ['everything', 'Everything']];
+    const packs = G.id === 'taboo' ? (CV.TABOOPACKS || [['general', 'General'], ['medical', 'Medical']]) : [...CV.WORDPACKS, ['everything', 'Everything']];
     CV.view(`<div class="play">${hd(NAMES[G.id])}
       <h3>Word pack</h3><div class="chips">${packs.map(([v, l]) => `<button class="chip ${G.pack === v ? 'on' : ''}" data-a="wdpack" data-v="${v}">${l}</button>`).join('')}</div>
       ${G.id === 'taboo' ? '' : `<h3>Play as</h3>${CV.seg([['solo', 'Solo'], ['teams', 'Two teams']].filter(x => x[0] === 'solo' || G.pids.length >= 4), G.mode, 'wdmode')}`}
