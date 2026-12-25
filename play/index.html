@@ -330,6 +330,12 @@ input.num{width:100%;background:var(--sf);border:1px solid var(--ln);border-radi
 .tile.pressed,.pad.pressed{animation:padpop .28s ease-out}
 .wordbig{animation:slamin .45s cubic-bezier(.2,.9,.2,1) both}
 @media (prefers-reduced-motion:reduce){.rank,.award,.row,.list>*,.hero-card,.tile,.recap *,.center *,.wordbig{animation:none!important}}
+/* Flag button + review */
+#flagbtn{position:fixed;right:14px;top:calc(var(--sat,0px) + 64px);width:40px;height:40px;border-radius:50%;display:none;place-items:center;z-index:40;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#8A8A8A;backdrop-filter:blur(6px)}
+#flagbtn.on{background:#C6FF3D;color:#0A1200;border-color:#C6FF3D}
+.fg{margin:20px 4px 8px;font-size:15px;color:#C6FF3D}.fg span{font-weight:400;margin-left:6px}
+.fr{display:flex;align-items:flex-start;gap:8px;background:#141414;border-radius:14px;padding:12px 6px 12px 14px;margin-bottom:8px}.fr p{flex:1;margin:0;font-size:14px;line-height:1.45}
+
 </style>
 <style>
 #splash{position:fixed;inset:0;background:#000;z-index:100;display:grid;place-items:center;transition:opacity .5s}
@@ -5698,6 +5704,123 @@ xeroderma|A condition of very dry skin.|Xeroderma pigmentosum increases cancer r
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches('.rank em, .strip b')) countUp(n); scan(n); } }))).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('pointerdown', e => { const t = e.target.closest && e.target.closest('.tile, .pad'); if (t) { t.classList.remove('pressed'); void t.offsetWidth; t.classList.add('pressed'); } }, true);
 })();
+;
+/* ---- js/flag.js ---- */
+/* Flag any card while playing, then review, copy and share the list later. */
+(function () {
+  const A = CV.A, esc = s => CV.esc(String(s));
+  const FLAG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1 1v1h11.2a1 1 0 0 1 .8 1.6L15.6 10l2.4 3.4a1 1 0 0 1-.8 1.6H6v5a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1z"/></svg>';
+  const list = () => (CV.S.flags = CV.S.flags || []);
+  const clean = t => String(t || '').replace(/\s+/g, ' ').trim().slice(0, 420);
+
+  function gameName() { const h = document.querySelector('#screen .head h1'); return h ? clean(h.textContent) || 'Game' : 'Game'; }
+  function cardText() {
+    const sc = document.querySelector('#screen'); if (!sc) return '';
+    for (const s of ['.bigcard', '.wordbig', '.txt', '.card']) { const e = sc.querySelector(s); if (e && clean(e.innerText)) return clean(e.innerText); }
+    const c = sc.cloneNode(true);
+    c.querySelectorAll('button,.head,.who,.rt,.banner,nav,.stack,.icb,.row2').forEach(n => n.remove());
+    return clean(c.textContent);
+  }
+  const key = (g, t) => g + '||' + t;
+  const isFlagged = (g, t) => list().some(f => key(f.game, f.text) === key(g, t));
+
+  // ---------- floating button ----------
+  let btn;
+  function ensureBtn() {
+    if (btn && btn.isConnected) return btn;
+    btn = document.createElement('button');
+    btn.id = 'flagbtn'; btn.setAttribute('aria-label', 'Flag this card'); btn.dataset.a = 'flagcard'; btn.innerHTML = FLAG;
+    document.body.appendChild(btn); return btn;
+  }
+  function refresh() {
+    const sc = document.querySelector('#screen'); if (!sc) return;
+    const show = !!sc.querySelector('.play') && !sc.querySelector('.flagsrv') && !sc.querySelector('.wd.land') && !!cardText();
+    const b = ensureBtn(); b.style.display = show ? 'grid' : 'none';
+    if (show) b.classList.toggle('on', isFlagged(gameName(), cardText()));
+  }
+  new MutationObserver(() => refresh()).observe(document.querySelector('#screen') || document.documentElement, { childList: true, subtree: true, characterData: true });
+  document.addEventListener('DOMContentLoaded', refresh); setTimeout(refresh, 400);
+
+  A.flagcard = () => {
+    const g = gameName(), t = cardText(); if (!t) return;
+    const L = list(), i = L.findIndex(f => key(f.game, f.text) === key(g, t));
+    if (i >= 0) { L.splice(i, 1); CV.toast('Flag removed'); } else { L.unshift({ game: g, text: t, at: Date.now() }); CV.toast('Card flagged. Review it in the menu.'); CV.vib && CV.vib(25); }
+    CV.save(); refresh();
+  };
+
+  // ---------- review screen ----------
+  const exportText = () => {
+    const by = {}; list().forEach(f => (by[f.game] = by[f.game] || []).push(f.text));
+    return 'Convene flagged cards (' + list().length + ')\n\n' + Object.keys(by).map(g => g + '\n' + by[g].map(t => ' - ' + t).join('\n')).join('\n\n');
+  };
+  function view() {
+    const L = list(), groups = {}; L.forEach((f, i) => (groups[f.game] = groups[f.game] || []).push([f, i]));
+    const rows = Object.keys(groups).map(g => `<h3 class="fg">${esc(g)} <span class="mu">${groups[g].length}</span></h3>` +
+      groups[g].map(([f, i]) => `<div class="fr"><p>${esc(f.text)}</p><button class="icb" data-a="flagdel" data-v="${i}" aria-label="Remove flag">&times;</button></div>`).join('')).join('');
+    CV.view(`<div class="play flagsrv">${CV.head('Flagged cards', { noboard: true })}
+      <p class="mu small" style="margin:6px 4px 14px">Cards you flagged while playing. Copy the list and send it to fix, rewrite or remove them.</p>
+      ${L.length ? `<div class="row2" style="margin-bottom:14px">${CV.btn('Copy list', 'flagcopy', '', 'primary')}${CV.btn('Share', 'flagshare', '', 'ghost')}</div>${rows}
+        <div style="margin:22px 0 40px">${CV.btn('Clear all flags', 'flagclear', '', 'ghost')}</div>`
+        : '<div class="center mu" style="margin:60px 20px">Nothing flagged yet.<br>While playing, tap the flag button at the top right on any card that is weak, broken or wrong.</div>'}
+    </div>`, { bar: false });
+  }
+  A.flagsopen = () => { const d = document.querySelector('#drawer'); if (d) d.innerHTML = ''; view(); };
+  A.flagdel = v => { list().splice(+v, 1); CV.save(); view(); };
+  A.flagclear = () => { if (confirm('Remove all flagged cards?')) { CV.S.flags = []; CV.save(); view(); } };
+  A.flagcopy = () => {
+    const t = exportText();
+    const done = () => CV.toast('Copied. Paste it in a message.');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+    function fallback() { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { CV.toast('Could not copy. Use Share.'); } ta.remove(); }
+  };
+  A.flagshare = () => { const t = exportText(); if (navigator.share) navigator.share({ title: 'Convene flagged cards', text: t }).catch(() => {}); else A.flagcopy(); };
+
+  // ---------- menu entry ----------
+  const od = A.drawer;
+  A.drawer = function () {
+    od.apply(this, arguments);
+    const dr = document.querySelector('#drawer .dr'); if (!dr) return;
+    const b = document.createElement('button'); b.dataset.a = 'flagsopen'; b.innerHTML = FLAG + 'Flagged cards' + (list().length ? ' (' + list().length + ')' : '');
+    const foot = dr.querySelector('.foot'); dr.insertBefore(b, foot);
+  };
+})();
+
+;
+/* ---- js/update.js ---- */
+/* Check for updates: compares this build with version.json on the website. Needs internet only when tapped. */
+(function () {
+  const A = CV.A;
+  CV.VERSION = { code: 3, name: '1.2' };
+  const SITE = 'https://notishah.github.io/convene/';
+  const ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>';
+  const native = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+
+  A.updcheck = () => {
+    const d = document.querySelector('#drawer'); if (d) d.innerHTML = '';
+    CV.sheet(`<h2>Check for updates</h2><p class="mu" id="updmsg">Checking…</p><div class="row2" style="margin-top:14px">${CV.btn('Close', 'closesheet', '', 'ghost')}</div>`);
+    const say = html => { const m = document.querySelector('#updmsg'); if (m) m.innerHTML = html; };
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 8000);
+    fetch(SITE + 'version.json?t=' + Date.now(), { cache: 'no-store', signal: ctl.signal })
+      .then(r => { if (!r.ok) throw 0; return r.json(); })
+      .then(v => {
+        clearTimeout(to);
+        if (!native()) { say('You are using the web version. It updates itself: close and reopen the page.'); return; }
+        if (v.code > CV.VERSION.code) {
+          say(`<b>Update available: ${CV.esc(v.name)}</b><br>You have ${CV.VERSION.name}.<br><br>Tap below, press Download for Android, then open the file. It installs over this app and keeps your players and flags.<br><br><a class="btn primary" style="display:block;text-align:center" href="${SITE}" target="_blank" rel="noopener">Get version ${CV.esc(v.name)}</a>`);
+        } else say(`You are up to date.<br>Version ${CV.VERSION.name}.`);
+      })
+      .catch(() => { clearTimeout(to); say('Could not check. Connect to the internet and try again.'); });
+  };
+
+  const od = A.drawer;
+  A.drawer = function () {
+    od.apply(this, arguments);
+    const dr = document.querySelector('#drawer .dr'); if (!dr) return;
+    const b = document.createElement('button'); b.dataset.a = 'updcheck'; b.innerHTML = ICON + 'Check for updates';
+    dr.insertBefore(b, dr.querySelector('.foot'));
+  };
+})();
+
 ;
 
 </script>
