@@ -213,6 +213,33 @@ input.num{width:100%;background:var(--sf);border:1px solid var(--ln);border-radi
 .bn.win,.ftouch.win{animation:pulsew 1s ease-in-out infinite alternate}
 @keyframes pulsew{from{filter:brightness(1)}to{filter:brightness(1.35)}}.npop{display:inline-block;animation:popn .35s cubic-bezier(.2,1.5,.4,1) both}
 .tpop{animation:scin .5s cubic-bezier(.2,.8,.2,1) both}
+/* ---- 3D dice ---- */
+.stage{display:flex;flex-wrap:wrap;gap:34px 30px;justify-content:center;align-content:center;align-items:center;min-height:44vh;perspective:900px;margin:6px 0;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,#1b1b1b 0%,transparent 70%)}
+.dw{position:relative;width:74px;height:74px;transform-style:preserve-3d}
+.dw.spd{width:104px;height:104px}
+.tilt{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-26deg) rotateY(-30deg)}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.fc{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#dcdcdc);border-radius:14%;box-shadow:inset 0 0 12px rgba(0,0,0,.22);backface-visibility:hidden;color:#111}
+.dw .f0{transform:translateZ(37px)}.dw .f1{transform:rotateY(180deg) translateZ(37px)}.dw .f2{transform:rotateY(90deg) translateZ(37px)}.dw .f3{transform:rotateY(-90deg) translateZ(37px)}.dw .f4{transform:rotateX(90deg) translateZ(37px)}.dw .f5{transform:rotateX(-90deg) translateZ(37px)}
+.dw.spd .f0{transform:translateZ(52px)}.dw.spd .f1{transform:rotateY(180deg) translateZ(52px)}.dw.spd .f2{transform:rotateY(90deg) translateZ(52px)}.dw.spd .f3{transform:rotateY(-90deg) translateZ(52px)}.dw.spd .f4{transform:rotateX(90deg) translateZ(52px)}.dw.spd .f5{transform:rotateX(-90deg) translateZ(52px)}
+.dw.spd .fc{background:linear-gradient(145deg,#ff4a4a,#b30f1c);color:#fff;box-shadow:inset 0 0 14px rgba(0,0,0,.35)}
+.fv{font-size:26px;font-weight:800}.dw.spd .fv{font-size:24px;letter-spacing:.5px}.fv.sm{font-size:13px}
+.fc .pg{width:100%;height:100%;padding:11px}.dw.spd .fc{font-size:20px}
+.shd{position:absolute;left:8%;right:8%;bottom:-26px;height:18px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.8),transparent 70%);transform:translateZ(-1px)}
+.dtot{min-height:44px;margin:4px 0}
+.rollbar{position:sticky;bottom:0;padding:10px 0 4px;background:linear-gradient(transparent,var(--bg,#000) 35%);z-index:5}
+/* ---- 3D coin and 8-ball ---- */
+.cstage{height:300px;display:grid;place-items:center;perspective:900px;position:relative;margin:8px 0}
+.coin3{position:relative;width:170px;height:170px;transform-style:preserve-3d}
+.coin3 .edge{position:absolute;inset:0;border-radius:50%;background:#8fb82a;border:1px solid #6a8a1c}
+.cf{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;align-content:center;backface-visibility:hidden;background:radial-gradient(circle at 35% 30%,#e6ff8f,#C6FF3D 45%,#8fb82a);color:#0A1200;border:6px double rgba(10,18,0,.35);box-shadow:inset 0 0 20px rgba(0,0,0,.25)}
+.cf b{font-size:72px;line-height:1}.cf small{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.cf.front{transform:translateZ(10px)}.cf.back{transform:rotateX(180deg) translateZ(10px)}
+.cshd{position:absolute;bottom:14px;width:150px;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.85),transparent 70%)}
+.ball8{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#5a5a5a,#111 45%,#000);box-shadow:0 18px 30px rgba(0,0,0,.6),inset -10px -14px 28px rgba(0,0,0,.7);display:grid;place-items:center;position:relative}
+.b8w{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d8d8d8);display:grid;place-items:center;color:#000;font-weight:800;font-size:54px}
+.b8w span:empty{display:none}
+.b8t{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:26px;font-weight:800;font-size:20px;color:#9eb8ff;text-shadow:0 0 10px #2d4cff;background:radial-gradient(circle,#0b1240 35%,transparent 36%);border-radius:50%;line-height:1.15}
 </style>
 <style>
 #splash{position:fixed;inset:0;background:#000;z-index:100;display:grid;place-items:center;transition:opacity .5s}
@@ -2627,47 +2654,51 @@ H('food', [['Orange', 47], ['Cheese pizza', 266], ['Cooked pasta', 131], ['Peanu
   };
   A.fatewin = v => { F.n = +v; T.fate(); };
 
-  // ---------- Dice ----------
+  // ---------- Dice (real 3D cubes) ----------
   const DT = { d6: [1, 2, 3, 4, 5, 6], speed: [1, 2, 3, 'Next', 'Next', 'Bus'], d3: [0, 1, 2], d2: [0, 1], d4: [1, 2, 3, 4], d8: [1, 2, 3, 4, 5, 6, 7, 8], d10: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], d12: Array.from({ length: 12 }, (_, i) => i + 1), d20: Array.from({ length: 20 }, (_, i) => i + 1) };
-  const D = { n: 2, t: 'd6', custom: 'Yes, No, Maybe', vals: [] };
+  const D = { n: 2, t: 'd6', custom: 'Yes, No, Maybe', cubes: [] };
   const faces = () => D.t === 'custom' ? D.custom.split(',').map(s => s.trim()).filter(Boolean) : DT[D.t];
   const PIPS = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
-  const dieHTML = v => (D.t === 'd6' && typeof v === 'number' && PIPS[v]) ? `<span class="pg">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(c => `<i class="${PIPS[v].includes(c) ? 'on' : ''}"></i>`).join('')}</span>` : esc(v);
-  T.dice = () => {
-    const tot = D.vals.every(v => typeof v === 'number') && D.vals.length ? D.vals.reduce((a, b) => a + b, 0) : null;
-    show('dice', `${th('Dice')}<h3>Type</h3><div class="chips">${[['d6', 'Standard'], ['speed', 'Speed die'], ['d3', '0-1-2'], ['d2', '0-1'], ['d4', 'd4'], ['d8', 'd8'], ['d10', 'd10'], ['d12', 'd12'], ['d20', 'd20'], ['custom', 'Custom']].map(([v, l]) => `<button class="chip ${D.t === v ? 'on' : ''}" data-a="dicet" data-v="${v}">${l}</button>`).join('')}</div>
-      ${D.t === 'custom' ? `<input id="dcus" value="${esc(D.custom)}" placeholder="Faces, separated by commas" style="width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;outline:0;margin-top:8px">` : ''}
-      <h3>How many</h3>${CV.seg([1, 2, 3, 4, 5, 6].map(n => [n, n]), D.n, 'diceN')}
-      <div class="dice" id="dv">${D.vals.map(v => `<div class="die ${D.t === 'd6' ? 'pipd' : ''}">${dieHTML(v)}</div>`).join('') || '<p class="mu center">Tap Roll.</p>'}</div>${tot !== null ? `<h1 class="center" id="dtot">Total ${tot}</h1>` : ''}
-      ${CV.btn('Roll', 'diceroll', '', 'primary big')}`);
+  const STD = [1, 6, 3, 4, 2, 5];            // front, back, right, left, top, bottom (opposites add to 7)
+  const SPD = [1, 'Bus', 3, 2, 'Next', 'Next'];
+  const SHOW = [[0, 0], [0, 180], [0, -90], [0, 90], [-90, 0], [90, 0]]; // [rotX, rotY] that brings face i to the front
+  const faceHTML = v => (D.t === 'd6' && PIPS[v]) ? `<span class="pg">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(c => `<i class="${PIPS[v].includes(c) ? 'on' : ''}"></i>`).join('')}</span>` : `<b class="fv ${String(v).length > 3 ? 'sm' : ''}">${esc(v)}</b>`;
+  const makeCube = f => {
+    let fs;
+    if (D.t === 'd6') fs = STD.slice(); else if (D.t === 'speed') fs = SPD.slice(); else { const all = faces(); fs = Array.from({ length: 6 }, () => CV.pick(all)); }
+    const fi = D.t === 'd6' || D.t === 'speed' ? CV.rnd(6) : CV.rnd(6); if (D.t !== 'd6' && D.t !== 'speed') fs[fi] = f; return { fs, fi, v: fs[fi] };
   };
-  A.dicet = v => { D.t = v; D.vals = []; T.dice(); };
-  A.diceN = v => { D.n = +v; D.vals = []; T.dice(); };
+  const cubeHTML = (c, i) => `<div class="dw ${D.t === 'speed' ? 'spd' : ''}" data-i="${i}"><div class="tilt"><div class="cube" style="transform:rotateX(${SHOW[c.fi][0]}deg) rotateY(${SHOW[c.fi][1]}deg)">${c.fs.map((v, k) => `<div class="fc f${k}">${faceHTML(v)}</div>`).join('')}</div></div><i class="shd"></i></div>`;
+  T.dice = () => {
+    const vals = D.cubes.map(c => c.v), tot = vals.length && vals.every(v => typeof v === 'number') ? vals.reduce((a, b) => a + b, 0) : null;
+    show('dice', `${th('Dice')}<div class="chips">${[['d6', 'Standard'], ['speed', 'Speed die'], ['d3', '0-1-2'], ['d2', '0-1'], ['d4', 'd4'], ['d8', 'd8'], ['d10', 'd10'], ['d12', 'd12'], ['d20', 'd20'], ['custom', 'Custom']].map(([v, l]) => `<button class="chip ${D.t === v ? 'on' : ''}" data-a="dicet" data-v="${v}">${l}</button>`).join('')}</div>
+      ${D.t === 'custom' ? `<input id="dcus" value="${esc(D.custom)}" placeholder="Faces, separated by commas" style="width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;outline:0;margin-top:8px">` : ''}
+      <div class="row2" style="align-items:center;margin-top:10px"><span class="mu small" style="flex:none">How many</span>${CV.seg([1, 2, 3, 4, 5, 6].map(n => [n, n]), D.n, 'diceN')}</div>
+      <div class="stage" id="dv">${D.cubes.map(cubeHTML).join('') || '<p class="mu center" style="align-self:center">Tap Roll.</p>'}</div>
+      <h1 class="center dtot" id="dtot">${tot !== null ? 'Total ' + tot : (vals.length ? '' : '')}</h1>
+      <div class="rollbar">${CV.btn('Roll', 'diceroll', '', 'primary big')}</div>`);
+  };
+  A.dicet = v => { D.t = v; D.cubes = []; T.dice(); };
+  A.diceN = v => { D.n = +v; D.cubes = []; T.dice(); };
   A.diceroll = () => {
+    if (D.busy) return;
     if (D.t === 'custom' && $('#dcus')) D.custom = $('#dcus').value;
     const f = faces(); if (!f.length) return;
-    const fin = Array.from({ length: D.n }, () => CV.pick(f)); D.vals = fin;
-    T.dice();
-    const els = [...document.querySelectorAll('#dv .die')], tot = $('#dtot'), t0 = Date.now();
-    if (tot) tot.style.opacity = 0;
-    const ends = els.map((_, i) => 1050 + i * 140), done = els.map(() => false);
-    els.forEach((el, i) => {
-      const turns = (Math.random() < 0.5 ? -1 : 1) * (2 + Math.floor(Math.random() * 2)) * 360, dx = (Math.random() - 0.5) * 70;
-      el.animate([
-        { transform: `translate(${dx}px,-170px) rotate(0deg) scale(1.3)`, offset: 0 },
-        { transform: `translate(0,0) rotate(${turns * 0.55}deg) scale(1)`, offset: 0.5 },
-        { transform: `translate(${-dx / 4}px,-42px) rotate(${turns * 0.8}deg) scale(1.06)`, offset: 0.68 },
-        { transform: `translate(0,0) rotate(${turns * 0.93}deg) scale(1)`, offset: 0.84 },
-        { transform: `translate(0,-10px) rotate(${turns}deg)`, offset: 0.92 },
-        { transform: `translate(0,0) rotate(${turns}deg)`, offset: 1 }], { duration: ends[i], easing: 'ease-out' });
-    });
-    const id = CV.every(65, () => {
-      const t = Date.now() - t0; let all = true;
-      els.forEach((el, i) => {
-        if (done[i]) return;
-        if (t >= ends[i]) { done[i] = true; el.innerHTML = dieHTML(fin[i]); CV.tone(170, 0.07, 'triangle', 0.3); CV.vib(18); } else { all = false; el.innerHTML = dieHTML(CV.pick(f)); if (i === 0) CV.tone(260 + Math.random() * 260, 0.025, 'square', 0.05); }
-      });
-      if (all) { clearInterval(id); if (tot) tot.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.15)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 380, fill: 'forwards' }); CV.tone(880, 0.12); }
+    D.cubes = Array.from({ length: D.n }, () => makeCube(CV.pick(f)));
+    T.dice(); D.busy = true; CV.onLeave(() => { D.busy = false; });
+    const tot = $('#dtot'), vals = D.cubes.map(c => c.v), numeric = vals.every(v => typeof v === 'number'), total = vals.reduce((a, b) => a + (typeof b === 'number' ? b : 0), 0);
+    tot.style.opacity = 0;
+    const ws = [...document.querySelectorAll('#dv .dw')], H = Math.max(200, ($('#dv').clientHeight || 300) * 0.8); let pending = ws.length;
+    ws.forEach((w, i) => {
+      const c = D.cubes[i], cube = w.querySelector('.cube'), shd = w.querySelector('.shd');
+      const dur = 1500 + i * 170, sx = (Math.random() < 0.5 ? -1 : 1) * (80 + Math.random() * 90), [fx, fy] = SHOW[c.fi];
+      const sp = () => 360 * (2 + Math.floor(Math.random() * 3)) * (Math.random() < 0.5 ? -1 : 1);
+      cube.animate([{ transform: `rotateX(${fx + sp()}deg) rotateY(${fy + sp()}deg)` }, { transform: `rotateX(${fx}deg) rotateY(${fy}deg)` }], { duration: dur, easing: 'cubic-bezier(.2,.6,.25,1)', fill: 'both' });
+      const k = [[0, -H, sx, 1.5], [0.38, 0, sx * 0.25, 1], [0.58, -H * 0.2, 0, 1.12], [0.72, 0, -sx * 0.06, 1], [0.84, -H * 0.06, 0, 1.03], [1, 0, 0, 1]];
+      w.animate(k.map(([o, y, x, s]) => ({ offset: o, transform: `translate(${x}px,${y}px) scale(${s})` })), { duration: dur, easing: 'ease-in-out' });
+      shd.animate([{ opacity: 0.1, transform: 'scale(.4)' }, { opacity: 0.55, transform: 'scale(1)', offset: 0.38 }, { opacity: 0.25, transform: 'scale(.7)', offset: 0.58 }, { opacity: 0.55, transform: 'scale(1)', offset: 0.72 }, { opacity: 0.4, transform: 'scale(.9)', offset: 0.84 }, { opacity: 0.55, transform: 'scale(1)' }], { duration: dur });
+      [0.38, 0.72, 0.95].forEach((o, j) => CV.after(dur * o + i * 15, () => { CV.tone(150 - j * 20, 0.08, 'triangle', 0.35 - j * 0.08); CV.tone(900 + Math.random() * 400, 0.02, 'square', 0.04); CV.vib(j === 2 ? 25 : 12); }));
+      CV.after(dur + 20, () => { if (--pending === 0) { D.busy = false; tot.textContent = numeric && vals.length ? 'Total ' + total : ''; tot.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.15)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 380, fill: 'forwards' }); CV.tone(880, 0.12); } });
     });
   };
 
@@ -2728,28 +2759,25 @@ H('food', [['Orange', 47], ['Cheese pizza', 266], ['Cooked pasta', 131], ['Peanu
   // ---------- Decide (coin and 8-ball) ----------
   const DC = { mode: 'coin', out: '' };
   const BALL = ['Yes', 'No', 'Definitely', 'Not a chance', 'Ask again', 'Most likely', 'Very doubtful', 'Without a doubt', 'Better not say', 'Signs point to yes'];
-  T.decide = () => show('decide', `${th('Decide')}${CV.seg([['coin', 'Coin'], ['ball', '8-ball']], DC.mode, 'decmode')}<div class="coin ${DC.out ? 'shown' : ''}" id="dco"><span>${esc(DC.out || '?')}</span></div>${CV.btn(DC.mode === 'coin' ? 'Flip' : 'Ask', 'decgo', '', 'primary big')}`);
+  const coinHTML = () => `<div class="cstage"><div class="coin3" id="dco3" style="transform:rotateX(${DC.out === 'Tails' ? 180 : 0}deg)">${Array.from({ length: 9 }, (_, i) => `<i class="edge" style="transform:translateZ(${(i - 4) * 2}px)"></i>`).join('')}<div class="cf front"><b>H</b><small>Heads</small></div><div class="cf back"><b>T</b><small>Tails</small></div></div><i class="cshd" id="cshd"></i></div>`;
+  T.decide = () => show('decide', `${th('Decide')}${CV.seg([['coin', 'Coin'], ['ball', '8-ball']], DC.mode, 'decmode')}${DC.mode === 'coin' ? coinHTML() : `<div class="cstage"><div class="ball8" id="dco"><div class="b8w"><span>${DC.out ? '' : '8'}</span></div>${DC.out ? `<div class="b8t">${esc(DC.out)}</div>` : ''}</div></div>`}<h2 class="center" id="dres" style="min-height:34px">${DC.mode === 'coin' ? esc(DC.out) : ''}</h2><div class="rollbar">${CV.btn(DC.mode === 'coin' ? 'Flip' : 'Ask', 'decgo', '', 'primary big')}</div>`);
   A.decmode = v => { DC.mode = v; DC.out = ''; T.decide(); };
   A.decgo = () => {
-    if (DC.busy) return; DC.busy = true;
-    const e = $('#dco'), res = DC.mode === 'coin' ? CV.pick(['Heads', 'Tails']) : CV.pick(BALL);
-    e.classList.remove('shown'); e.firstElementChild.textContent = DC.mode === 'coin' ? '' : '8';
-    let anim;
+    if (DC.busy) return; DC.busy = true; CV.onLeave(() => { DC.busy = false; });
+    const res = DC.mode === 'coin' ? CV.pick(['Heads', 'Tails']) : CV.pick(BALL); let anim;
+    const rs = $('#dres'); if (rs) rs.textContent = '';
     if (DC.mode === 'coin') {
-      const turns = 6 + (res === 'Heads' ? 0 : 0.5);   // half turn shows the other face
-      anim = e.animate([
-        { transform: 'perspective(700px) translateY(0) rotateX(0deg) scale(1)', offset: 0 },
-        { transform: `perspective(700px) translateY(-190px) rotateX(${turns * 360 * 0.5}deg) scale(1.5)`, offset: 0.45 },
-        { transform: `perspective(700px) translateY(0) rotateX(${turns * 360 * 0.95}deg) scale(1)`, offset: 0.85 },
-        { transform: `perspective(700px) translateY(-26px) rotateX(${turns * 360}deg) scale(1.05)`, offset: 0.93 },
-        { transform: `perspective(700px) translateY(0) rotateX(${turns * 360}deg) scale(1)`, offset: 1 }], { duration: 1700, easing: 'ease-out' });
-      for (let i = 0; i < 14; i++) CV.after(i * 110, () => CV.tone(1400 - i * 40, 0.03, 'triangle', 0.08));
+      const c = $('#dco3'), sh = $('#cshd'), end = (6 + Math.floor(Math.random() * 3)) * 360 + (res === 'Tails' ? 180 : 0), d = 1900;
+      anim = c.animate([{ transform: 'translateY(0) rotateX(0deg) rotateY(0deg) scale(1)', offset: 0 }, { transform: `translateY(-140px) rotateX(${end * 0.45}deg) rotateY(14deg) scale(1.35)`, offset: 0.42 }, { transform: `translateY(0) rotateX(${end * 0.86}deg) rotateY(-6deg) scale(1)`, offset: 0.78 }, { transform: `translateY(-34px) rotateX(${end * 0.96}deg) rotateY(0deg) scale(1.06)`, offset: 0.89 }, { transform: `translateY(0) rotateX(${end}deg) rotateY(0deg) scale(1)`, offset: 1 }], { duration: d, easing: 'ease-out' });
+      sh.animate([{ transform: 'scale(1)', opacity: .5 }, { transform: 'scale(.35)', opacity: .12, offset: 0.42 }, { transform: 'scale(1)', opacity: .5, offset: 0.78 }, { transform: 'scale(.8)', opacity: .35, offset: 0.89 }, { transform: 'scale(1)', opacity: .5 }], { duration: d, easing: 'ease-out' });
+      for (let i = 0; i < 16; i++) CV.after(i * 105, () => CV.tone(1500 - i * 45, 0.03, 'triangle', 0.08));
+      CV.after(d * 0.78, () => { CV.tone(2200, 0.25, 'sine', 0.25); CV.tone(3100, 0.18, 'sine', 0.12, 0.03); });
     } else {
-      anim = e.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: 'translate(-16px,6px) rotate(-8deg)' }, { transform: 'translate(16px,-6px) rotate(8deg)' }, { transform: 'translate(-14px,-8px) rotate(-6deg)' }, { transform: 'translate(14px,8px) rotate(6deg)' }, { transform: 'translate(-8px,0) rotate(-3deg)' }, { transform: 'translate(0,0) rotate(0)' }], { duration: 1500, easing: 'ease-in-out' });
-      for (let i = 0; i < 12; i++) CV.after(i * 120, () => CV.tone(120 + (i % 2) * 60, 0.05, 'sawtooth', 0.08));
+      const e = $('#dco'); e.querySelector('.b8w').firstElementChild.textContent = '8'; const tx = e.querySelector('.b8t'); if (tx) tx.remove();
+      anim = e.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: 'translate(-22px,10px) rotate(-10deg)' }, { transform: 'translate(22px,-10px) rotate(10deg)' }, { transform: 'translate(-18px,-12px) rotate(-8deg)' }, { transform: 'translate(18px,12px) rotate(8deg)' }, { transform: 'translate(-10px,0) rotate(-4deg)' }, { transform: 'translate(0,0) rotate(0)' }], { duration: 1600, easing: 'ease-in-out' });
+      for (let i = 0; i < 12; i++) CV.after(i * 130, () => CV.tone(120 + (i % 2) * 60, 0.05, 'sawtooth', 0.08));
     }
-    anim.onfinish = () => { DC.busy = false; DC.out = res; CV.tone(900, 0.2); CV.tone(1300, 0.25, 'triangle', 0.2, 0.1); CV.vib(45); T.decide(); const c = $('#dco'); if (c) c.animate([{ transform: 'scale(.7)', opacity: 0.4 }, { transform: 'scale(1.12)', opacity: 1 }, { transform: 'scale(1)' }], { duration: 450 }); };
-    CV.onLeave(() => { DC.busy = false; });
+    anim.onfinish = () => { DC.busy = false; DC.out = res; CV.tone(900, 0.2); CV.tone(1300, 0.25, 'triangle', 0.2, 0.1); CV.vib(45); const sc = $('#dco3'); if (sc) { const rs2 = $('#dres'); if (rs2) { rs2.textContent = res; rs2.animate([{ transform: 'scale(.5)', opacity: 0 }, { transform: 'scale(1.2)', opacity: 1 }, { transform: 'scale(1)' }], { duration: 400 }); } } else { T.decide(); const b = $('#dco'); if (b) b.animate([{ transform: 'scale(.6)', opacity: .3 }, { transform: 'scale(1.1)', opacity: 1 }, { transform: 'scale(1)' }], { duration: 450 }); } };
   };
 
   // ---------- Timers (several at once) ----------
