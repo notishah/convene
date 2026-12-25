@@ -2634,8 +2634,9 @@ add('nhie', 4, [
     G.round++; G.cur = nq();
     CV.view(`<div class="play">${H()}${scoreStrip()}<div class="center" style="margin:20px 0"><div class="eyebrow">Round ${G.round}</div><div class="wordbig" style="color:var(--tx)">${G.cur.q}</div></div>
       <p class="mu center">Answer out loud. ${G.mode === 'duel' ? 'First correct answer wins the round.' : 'Everyone answers.'}</p><div class="stack" id="rv">${CV.btn('Reveal the answer', 'nreveal', '', 'primary big')}</div></div>`, { bar: false });
+    const q = $('.wordbig'); if (q) q.animate([{ transform: 'perspective(700px) translateZ(-300px) scale(.3)', opacity: 0 }, { transform: 'perspective(700px) translateZ(40px) scale(1.12)', opacity: 1, offset: 0.7 }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' }); CV.tone(260, 0.12, 'triangle', 0.25); CV.tone(520, 0.12, 'triangle', 0.2, 0.08);
   }
-  A.nreveal = () => { $('#rv').innerHTML = `<h1 class="center huge">${G.cur.a}</h1>${awardUI()}`; };
+  A.nreveal = () => { const rv = $('#rv'); rv.innerHTML = '<h1 class="center huge" id="nrv">…</h1>'; for (let k = 0; k < 6; k++) CV.after(k * 110, () => CV.tone(300 + k * 70, 0.05, 'square', 0.07)); CV.after(700, () => { rv.innerHTML = `<h1 class="center huge">${G.cur.a}</h1>${awardUI()}`; CV.tone(1046, 0.18, 'triangle', 0.25); CV.vib(25); }); };
   function awardUI() {
     return G.mode === 'duel'
       ? `<div class="grid2">${G.pids.map(p => `<button class="btn primary" data-a="dwin" data-v="${p}">${nm(p)} first</button>`).join('')}</div>${CV.btn('Nobody', 'dwin', 'none', 'ghost big')}`
@@ -2707,7 +2708,9 @@ add('nhie', 4, [
   A.holans = v => {
     const p = G.pids[G.cur % 2], ok = (v === 'h') === (G.b[1] > G.a[1]);
     if (ok) CV.award(p, 1); else G.cur++;
-    CV.view(`<div class="center pen"><div class="eyebrow">${ok ? 'Correct' : 'Wrong'}</div><h1 class="huge">${esc(G.b[0])}: ${G.b[1]}</h1><p class="mu">${ok ? nm(p) + ' keeps going.' : 'Turn passes.'}</p>${CV.btn('Next', 'holgo', '', 'primary big')}</div>`, { bar: false });
+    CV.view(`<div class="center pen"><div class="eyebrow">${ok ? 'Correct' : 'Wrong'}</div><h1 class="huge">${esc(G.b[0])}: <span id="hv">0</span></h1><p class="mu">${ok ? nm(p) + ' keeps going.' : 'Turn passes.'}</p>${CV.btn('Next', 'holgo', '', 'primary big')}</div>`, { bar: false });
+    const target = G.b[1], t0 = Date.now(), dur = 1100, hv = $('#hv'), dec = String(target).includes('.') ? 1 : 0;
+    const id = CV.every(40, () => { const k = Math.min(1, (Date.now() - t0) / dur), e = 1 - Math.pow(1 - k, 3); if (hv) hv.textContent = (target * e).toFixed(dec); if (k < 1) CV.tone(300 + 500 * k, 0.02, 'square', 0.04); else { clearInterval(id); if (hv) hv.textContent = target; const f = document.createElement('div'); f.className = 'flashov ' + (ok ? 'ok' : 'no'); f.innerHTML = `<div><small>${ok ? 'Correct' : 'Wrong'}</small></div>`; document.body.appendChild(f); CV.after(850, () => f.remove()); if (ok) { CV.tone(1568, 0.12, 'sine', 0.3); CV.tone(2093, 0.25, 'sine', 0.25, 0.07); CV.vib(30); } else { CV.sfx('buzz'); CV.vib([120, 60, 120]); } } });
     G.a = G.b;
   };
   A.holgo = () => holNext();
