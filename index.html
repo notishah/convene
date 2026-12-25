@@ -2677,7 +2677,8 @@ add('nhie', 4, [
       <p class="mu small" id="wm">${msg || (DICT ? 'Dictionary loaded.' : 'No dictionary installed yet. Length and repeats are still checked.')}</p>
       ${G.used.length ? `<p class="mu small">Used: ${G.used.map(esc).join(', ')}</p>` : ''}
       <div class="row2">${CV.btn('Out', 'wout', '', 'ghost')}${CV.btn('Accept word', 'wok', '', 'primary')}</div></div>`, { bar: false });
-    let n = 15; CV.every(1000, () => { n--; const e = $('#tm'); if (e) e.textContent = n; if (n === 0) { CV.alarm('bell'); const m = $('#wm'); if (m) m.textContent = 'Time is up.'; } });
+    const wl = $('.wordbig'); if (wl) wl.animate([{ transform: 'perspective(600px) rotateY(-90deg) scale(.4)', opacity: 0 }, { transform: 'perspective(600px) rotateY(12deg) scale(1.1)', opacity: 1, offset: .7 }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.2,.8,.2,1)' }); CV.tone(392, 0.1, 'triangle', 0.25);
+    let n = 15; CV.every(1000, () => { n--; const e = $('#tm'); if (e) { e.textContent = n; if (n <= 5 && n > 0) { e.style.color = '#ff5a5a'; e.animate([{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 400 }); CV.tone(700, 0.05, 'square', 0.12); } } if (n === 0) { CV.alarm('bell'); const m = $('#wm'); if (m) m.textContent = 'Time is up.'; } });
   }
   A.wok = () => {
     const w = ($('#wi').value || '').trim().toLowerCase(), m = $('#wm');
@@ -2775,8 +2776,8 @@ add('nhie', 4, [
       <div class="row2">${CV.btn('Wrong', 'spres', '0', 'ghost big')}${CV.btn('Correct', 'spres', '1', 'primary big')}</div></div>`, { bar: false });
   }
   A.spsay = v => { if (v === 'w') say(G.w[0]); else if (v === 's') say(G.w[0], 0.5); else if (v === 'd') { say(G.w[1]); $('#spr').innerHTML = `<p class="mu">${esc(G.w[1])}</p>`; } else { say(G.w[2]); $('#spr').innerHTML = `<p class="mu">${esc(G.w[2])}</p>`; } };
-  A.sprev = () => { $('#spr').innerHTML = `<h2 style="letter-spacing:.08em">${esc(G.w[0].toUpperCase())}</h2>`; };
-  A.spres = v => { const p = G.q[G.ri]; if (v === '1') { if (G.mode === 'points') CV.award(p, 1); } else G.wrong.push(p); G.ri++; spTurn(); };
+  A.sprev = () => { const r = $('#spr'); r.innerHTML = `<h2 style="letter-spacing:.08em;display:flex;justify-content:center;gap:2px">${[...G.w[0].toUpperCase()].map((c, i) => `<span class="lt" style="display:inline-block">${esc(c)}</span>`).join('')}</h2>`; r.querySelectorAll('.lt').forEach((e, i) => { e.animate([{ transform: 'perspective(400px) rotateX(-90deg) translateY(-20px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: i * 90, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); CV.after(i * 90, () => CV.tone(500 + i * 60, 0.06, 'triangle', 0.15)); }); };
+  A.spres = v => { const p = G.q[G.ri]; const fo = document.createElement('div'); fo.className = 'flashov ' + (v === '1' ? 'ok' : 'no'); fo.textContent = v === '1' ? 'Correct' : 'Wrong'; document.body.appendChild(fo); setTimeout(() => fo.remove(), 700); if (v === '1') { CV.tone(1568, 0.12, 'triangle', 0.3); CV.tone(2093, 0.18, 'triangle', 0.3, 0.1); } else CV.sfx('buzz'); if (v === '1') { if (G.mode === 'points') CV.award(p, 1); } else G.wrong.push(p); G.ri++; spTurn(); };
   function spRoundEnd() {
     const wrong = G.wrong; G.level = Math.min(10, G.level + 1);
     if (G.mode === 'points') return spPoints();
