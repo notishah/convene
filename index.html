@@ -1384,6 +1384,200 @@ T('medical', [
 })();
 
 ;
+/* ---- js/content-batch11.js ---- */
+/* Content batch 11: Flag, Show Me Your Phone, Herd Mentality (20 more per grade) and Know Me (12 more per grade per deck). */
+(function () {
+const add = (deck, g, arr) => { const d = CV.DECKS[deck][g]; arr.forEach(x => { if (!d.includes(x)) d.push(x); }); };
+
+// ---------- FLAG ----------
+add('flag', 1, [
+  'They text back only with "k".', 'They leave you on read for hours and then send a meme.', 'They always pick the restaurant and never ask you.', 'They chew loudly and say it is normal.',
+  'They are rude to waiters.', 'They never charge their phone and always need yours.', 'They talk during the whole film.', 'They say "I am on my way" while still in bed.',
+  'They screenshot your private chats to show others.', 'They keep 4,000 unread messages and call it organised.', 'They order for you without asking.', 'They share your location with everyone.',
+  'They bring up their ex at every dinner.', 'They always say "I told you so".', 'They tag you in every embarrassing photo.', 'They are nice to you but mean to their family.',
+  'They put pineapple on everything and defend it loudly.', 'They never return borrowed things.', 'They play music from their phone speaker on the bus.', 'They laugh at their own jokes before the end.',
+]);
+add('flag', 2, [
+  'They like every single photo you posted three years ago in one night.', 'They post cryptic quotes after every small fight.', 'They still follow all their exes and watch every story.', 'They ask for your password "just to be safe".',
+  'They say "we need to talk" and then go silent for two days.', 'They never introduce you to their friends.', 'They keep their phone face down every time you sit near them.', 'They always have a reason why you cannot meet their family.',
+  'They compare you to their ex out loud.', 'They go cold the moment you show interest.', 'They call you at 2 a.m. just to say they are bored.', 'They remember every small thing you said on the first date.',
+  'They plan a surprise for your birthday months early.', 'They fight with anyone who flirts with you, even in jokes.', 'They check who you are talking to online.', 'They apologise by buying food.',
+  'They hold your hand in front of everyone without being asked.', 'They say "I love you" on the third date.', 'They disappear on weekends with no explanation.', 'They help your mother carry her shopping the first time they meet her.',
+]);
+add('flag', 3, [
+  'They kiss you in public even when you are late for something.', 'They go quiet when you ask what you are to each other.', 'They text you "good morning" and "good night" every single day.', 'They never take photos with you.',
+  'They send you a voice note just to say your name.', 'They flirt with waiters and say it is nothing.', 'They remember exactly how you take your coffee on the first morning.', 'They whisper something in your ear that makes you forget what you were saying.',
+  'They are jealous of your best friend.', 'They only call when they are lonely at night.', 'They leave a toothbrush at your place without asking.', 'They have a different name for you in their phone every month.',
+  'They take your hoodie and never give it back.', 'They look at your lips when you talk.', 'They are always "busy" but always online.', 'They get shy only around you.',
+  'They give you a nickname in front of their friends.', 'They say "just friends" while holding your waist.', 'They dance with you like nobody else is in the room.', 'They send you a song and say "listen to the lyrics".',
+]);
+add('flag', 4, [
+  'They are great in every way but cannot stop checking out other people in front of you.', 'They have a "type" and you are exactly the opposite.', 'They are amazing at kissing and terrible at texting.', 'They say they are not looking for anything serious, then act exactly like your partner.',
+  'They send a risky photo and then say "oops, wrong chat".', 'They keep you a secret from everyone they know.', 'They have a friend they sleep over with "only to talk".', 'They are never available on weekends and always available at midnight.',
+  'They want a relationship the same day they meet you.', 'They are the reason you downloaded a dating app again.', 'They only text you after a night out.', 'They make you feel like the only person in the room and then talk to everyone else.',
+  'They are great with their hands and have nothing to say.', 'They have a secret account you are not supposed to know about.', 'They look amazing in a suit and love themselves more than you.', 'They ask to "borrow" your jacket on a cold night.',
+  'They say "I do not do feelings" and then write you a long message.', 'They are perfect on paper and cannot hold your gaze.', 'They have a ritual of leaving the party with someone new.', 'They send you a good morning text from someone else\'s bed.',
+]);
+
+// ---------- SHOW ME YOUR PHONE ----------
+add('showphone', 1, [
+  'Your most used app this week.', 'Your last five emojis.', 'The oldest photo in your gallery.', 'Your wallpaper and lock screen.',
+  'The last song you played.', 'Your screen time for yesterday.', 'The last thing you searched for on YouTube.', 'Your most recent screenshot.',
+  'Your notes app.', 'The last meme you saved.', 'Your contacts under the letter M.', 'Your last three photos.',
+  'Your downloads folder.', 'The last app you downloaded.', 'Your alarm list.', 'Your most recent voice note.',
+  'Your browser tabs.', 'Your last Google search.', 'Your battery health.', 'The first photo in your favourites.',
+]);
+add('showphone', 2, [
+  'The last chat you sent a voice note to.', 'Your most embarrassing photo of yourself.', 'The last person you texted "I miss you".', 'The pinned chats at the top of your phone.',
+  'Your search history from the last hour.', 'The oldest unread message you have.', 'Your most recent missed call and who it was from.', 'A photo you took in secret.',
+  'The last text you typed and deleted.', 'Your saved stickers.', 'The last person you stalked online.', 'The chat you open the most.',
+  'Your most recent selfie that you did not post.', 'The last time you cried in a voice note.', 'Your recently deleted photos folder.', 'Your most awkward contact name.',
+  'A message you regret sending.', 'The last story you replied to.', 'Your saved reels and what they say about you.', 'The photo you look at when you are sad.',
+]);
+add('showphone', 3, [
+  'The last flirty message you sent.', 'Your chat with your crush, first screen only.', 'The last photo someone sent you that made you smile for a long time.', 'The last person you called late at night.',
+  'Your most recent chat with an ex.', 'The most romantic thing someone has ever texted you.', 'The nickname you have saved for your crush.', 'The last time you were told "you looked good today".',
+  'Your best selfie in the mirror.', 'The last song you added to a playlist for someone.', 'The last time you sent a heart emoji and meant it.', 'A chat that always makes you smile.',
+  'The last message you read three times.', 'Your private folder, name only.', 'The last photo of you someone else took.', 'The last person you were jealous of online.',
+  'Your most recent flirty reply.', 'The last time you sent "come over".', 'A screenshot you took of someone\'s profile.', 'The last compliment you saved.',
+]);
+add('showphone', 4, [
+  'The most daring photo you have ever sent, described in words only.', 'Your most heated chat, first line only.', 'The last message from someone you should not be texting.', 'The most suggestive voice note you have received.',
+  'Your private folder, show only its name.','The last "you up?" you sent or received.', 'The chat you would never want your parents to see.', 'Your most recent 2 a.m. message.',
+  'The contact that makes you smile and worry at the same time.', 'The last photo you took of yourself and did not post, described in words only.','A message you sent after a drink that you still think about.', 'The last chat with someone who is taken.',
+  'The last person you flirted with who is in this room.', 'Your most flirty reply this month.', 'A chat you muted so no one notices.', 'The last time someone called you "babe".',
+  'A secret nickname someone has given you.', 'The last time you sent a risky text and deleted it.', 'The last joke you sent that was a little too bold.','Your phone\'s most guilty pleasure folder.',
+]);
+
+// ---------- HERD MENTALITY ----------
+add('herd', 1, [
+  'Name a food you can eat every day.', 'Name something you always forget when you leave home.', 'Name a famous Zambian.', 'Name a childhood cartoon.',
+  'Name something people say they will do on Monday.', 'Name a snack you cannot stop eating.', 'Name a thing found in every student room.', 'Name a lie everyone tells at work.',
+  'Name a sport you would not survive.', 'Name something people do when the power goes off.', 'Name an app you check first in the morning.', 'Name a reason to skip lectures.',
+  'Name something people hate about weddings.', 'Name a famous couple.', 'Name something you do in the shower.', 'Name a game everyone played as a child.',
+  'Name a thing you buy and never use.', 'Name something that is always late.', 'Name an excuse for being late.', 'Name a thing you hide when guests arrive.',
+]);
+add('herd', 2, [
+  'Name a reason to ghost someone.', 'Name something people do when they are nervous on a first date.', 'Name a bad first date idea.', 'Name a red flag in a friend.',
+  'Name something that ruins a party.', 'Name a thing people lie about on dating apps.', 'Name something embarrassing to get caught doing.', 'Name an excuse for not replying.',
+  'Name a gift that always disappoints.', 'Name a reason for a fight in a relationship.', 'Name something you should never say to your boss.', 'Name a bad habit you secretly have.',
+  'Name something you stole as a child.', 'Name a thing people do when they think nobody is watching.', 'Name a word you use too much.', 'Name something you would do for money.',
+  'Name a place you would hate to get lost in.', 'Name a famous person you would like to take on a date.', 'Name something that makes you jealous.', 'Name a lie you told your parents.',
+]);
+add('herd', 3, [
+  'Name a good place for a first kiss.', 'Name something people do to look sexy that does not work.','Name a song that makes you want to dance close.', 'Name a body part people notice first.',
+  'Name a pickup line that works.', 'Name something people do to look more attractive.', 'Name a reason to stay on the dance floor.', 'Name a perfume or cologne you love.',
+  'Name a romantic movie everybody has seen.', 'Name something a date should never wear.', 'Name something you do when you want to impress someone.', 'Name a famous flirt.',
+  'Name something you do after a great date.', 'Name something people say to be romantic.', 'Name a bad kisser mistake.', 'Name something that turns you off instantly.',
+  'Name a sign that someone likes you.', 'Name a risky thing to do on a first date.', 'Name a reason to look at someone twice.', 'Name a way to end a date well.',
+]);
+add('herd', 4, [
+  'Name a place people sneak off to during a party.', 'Name something you do when you are tipsy.', 'Name a risky thing to do in a hotel room.', 'Name a reason to leave a party with someone.',
+  'Name something people text when they are drunk.', 'Name a dare you would never do sober.', 'Name something people hide in a bedroom.', 'Name a reason you would delete a photo.',
+  'Name something that happens after the lights go down.', 'Name a secret people never tell their partner.', 'Name something people do before they turn the lights off.', 'Name a thing you do at 3 a.m. you should not.',
+  'Name a place you would be embarrassed to be found.', 'Name something people do to make an ex jealous.', 'Name a bad idea after midnight.', 'Name a person at a party who is up to no good.',
+  'Name a thing you regret saying in the dark.', 'Name something that people do on a trip they do not talk about.', 'Name a thing you would like to do on a weekend with a stranger.', 'Name the first thing people notice at a late party.',
+]);
+
+// ---------- KNOW ME ----------
+const KM = (deck, g, qs) => add(deck, g, qs);
+KM('knowme_friends', 1, ['What is the other person\'s favourite song?', 'What is the other person\'s least favourite food?', 'What is the other person\'s biggest fear?', 'What is the other person\'s dream job?', 'What was the other person\'s first phone?', 'What is the other person\'s favourite film?', 'What would the other person do with a million kwacha?', 'What is the other person\'s favourite subject?', 'What does the other person do when they are bored?', 'What is the other person\'s best talent?', 'Who is the other person\'s best friend besides you?', 'What is the other person\'s favourite place in the world?']);
+KM('knowme_friends', 2, ['What is the other person\'s most embarrassing memory?', 'What is the other person\'s biggest pet peeve?', 'What is the other person\'s biggest regret?', 'What does the other person do when they are angry?', 'What is the other person\'s guilty pleasure?', 'What lie does the other person tell most often?', 'Who is the other person\'s celebrity crush?', 'What would the other person never forgive?', 'What does the other person look for in a friend?', 'What is the other person\'s worst habit?', 'What is the other person\'s secret talent?', 'What is the other person\'s most prized possession?']);
+KM('knowme_friends', 3, ['Who does the other person have a crush on, or last had one on?', 'What is the other person\'s idea of a perfect date?', 'What is the other person\'s biggest turn-off?', 'What would make the other person blush?', 'Who is the other person\'s first love?', 'What does the other person notice first about someone attractive?', 'What is the other person\'s love language?', 'What is the other person\'s biggest relationship mistake?', 'How many people has the other person kissed, roughly?', 'Where would the other person want a first kiss?', 'What is the other person\'s dream wedding like?', 'What song does the other person play after a breakup?']);
+KM('knowme_friends', 4, ['What is the wildest thing the other person has done on a night out?', 'What is the other person\'s biggest secret from the group?', 'What would the other person do with one night and no consequences?', 'Who in this room would the other person most want to kiss?', 'What is the other person\'s most daring fantasy that they would tell?', 'What is the most reckless thing the other person has done for love?', 'What is the other person\'s biggest "I cannot believe I did that" story?', 'What does the other person wear when they want to be noticed?', 'What would the other person never admit to their parents?', 'How does the other person act after two drinks?', 'What is the other person\'s most outrageous dare ever accepted?', 'What is the other person\'s biggest lie in a relationship?']);
+KM('knowme_lovers', 1, ['What is the other person\'s favourite way to spend a Sunday?', 'What is the other person\'s favourite thing about you?', 'What does the other person order when they eat out?', 'What was the other person\'s first impression of you?', 'What is the other person\'s favourite memory of the two of you?', 'What song reminds the other person of you?', 'What is the other person\'s dream holiday for two?', 'What is the other person\'s favourite thing to wear?', 'What small thing makes the other person happy?', 'What would the other person cook for a special night?', 'What does the other person find funny about you?', 'What is the other person\'s favourite film to watch together?']);
+KM('knowme_lovers', 2, ['What is the other person\'s biggest worry about the relationship?', 'What does the other person want more of from you?', 'What is something you do that annoys the other person?', 'What is the other person\'s biggest dream for the two of you?', 'What does the other person find romantic?', 'What does the other person do when they miss you?', 'What would the other person change about your routine?', 'What is the other person\'s favourite gift you have given?', 'What does the other person think is your best quality?', 'What fight does the other person still remember?', 'What does the other person tell their friends about you?', 'What would the other person forgive more easily than you think?']);
+KM('knowme_lovers', 3, ['What is the other person\'s favourite way to be kissed?', 'What does the other person find most attractive about you?', 'What does the other person think about when they look at you?', 'What would the other person wear for a night out with you?', 'What outfit of yours does the other person love most?', 'What does the other person whisper when they are happy?', 'What is the other person\'s favourite place to be touched?', 'What is the other person\'s favourite thing you do with your hands?', 'What song does the other person want on the first dance?', 'What does the other person do that makes you melt?', 'What is the other person\'s favourite photo of you?', 'What is the most romantic thing the other person has planned for you?']);
+KM('knowme_lovers', 4, ['What is the other person\'s favourite memory of a night together?', 'What would the other person like to try that they have not said yet?', 'What is the other person\'s biggest turn-on about you?', 'What does the other person love most about how you look?', 'What would the other person say is the best thing you do for them?', 'Where is the most adventurous place the other person would want to be with you?', 'What does the other person find most irresistible?', 'What nickname does the other person secretly want to call you?', 'What outfit would the other person pick for you tonight?', 'What song makes the other person think of you at their most daring?', 'What does the other person want to hear from you more?', 'What is the one thing the other person wants you to do tonight?']);
+KM('knowme_between', 1, ['What is the other person\'s dream job?', 'What is the other person\'s favourite meal?', 'What is the other person\'s favourite song right now?', 'Where did the other person grow up?', 'What does the other person do first when they wake up?', 'What scares the other person most?', 'What is the other person\'s favourite film?', 'What is the other person\'s favourite season?', 'What is the other person\'s favourite sport?', 'What is the other person\'s favourite subject at school or work?', 'What does the other person do on a free Saturday?', 'What is the other person\'s best talent?']);
+KM('knowme_between', 2, ['What is the other person\'s biggest pet peeve?', 'What is the other person\'s most embarrassing moment?', 'What would the other person do with a day off?', 'What is the other person\'s biggest dream?', 'What does the other person worry about at night?', 'Who does the other person look up to most?', 'What makes the other person angry fast?', 'What is the other person\'s worst habit?', 'What is the other person\'s favourite childhood memory?', 'What would the other person never try?', 'What is the other person\'s favourite thing about themselves?', 'What does the other person want in five years?']);
+KM('knowme_between', 3, ['What does the other person look for in a partner?', 'What is the other person\'s idea of a perfect date?', 'What is the other person\'s biggest turn-off?', 'What is the most romantic place the other person wants to visit?', 'What does the other person notice first when they meet someone?', 'What is the other person\'s love language?', 'What would make the other person fall for someone quickly?', 'What song would the other person play to impress someone?', 'What would the other person say is their best flirting move?', 'What is the other person\'s type?', 'What does the other person do when they are nervous around someone they like?', 'What is the other person\'s biggest relationship fear?']);
+KM('knowme_between', 4, ['What is the other person\'s wildest night ever?', 'What would the other person do if they were free for a night with no limits?', 'What does the other person find irresistible?', 'What would the other person never tell their friends about their love life?', 'What is the other person\'s most daring dare ever accepted?', 'What is the other person\'s guilty secret?', 'What is the most reckless thing the other person has done for attention?', 'What does the other person wear when they want to turn heads?', 'What would the other person want to do with someone they just met?', 'What is the other person\'s boldest line ever used?', 'What is the other person\'s biggest "do not tell anyone" story?', 'What does the other person do after two drinks that they should not?']);
+})();
+
+;
+/* ---- js/content-batch12.js ---- */
+/* Content batch 12: Taboo, Spelling Bee, Higher or Lower, Hidden Agenda and Icebreakers. */
+(function () {
+const T = (k, arr) => { arr.forEach(x => { if (!CV.TABOO[k].some(y => y.w === x.w)) CV.TABOO[k].push(x); }); };
+const t = (w, ...ban) => ({ w, ban });
+T('general', [
+  t('Wedding', 'Bride', 'Groom', 'Marry', 'Ring'), t('Mosquito', 'Bite', 'Malaria', 'Buzz', 'Net'), t('Birthday cake', 'Candles', 'Party', 'Sweet', 'Slice'), t('Passport', 'Travel', 'Airport', 'Visa', 'Country'),
+  t('Football', 'Goal', 'Ball', 'Pitch', 'Kick'), t('Interview', 'Job', 'Questions', 'CV', 'Hire'), t('Selfie stick', 'Photo', 'Phone', 'Arm', 'Pole'), t('Graduation', 'Gown', 'Degree', 'University', 'Cap'),
+  t('Taxi', 'Cab', 'Driver', 'Fare', 'Car'), t('Pizza', 'Cheese', 'Slice', 'Italian', 'Delivery'), t('Rainy season', 'Rain', 'Wet', 'Umbrella', 'Storm'), t('Barbershop', 'Hair', 'Cut', 'Beard', 'Clipper'),
+  t('Pillow', 'Bed', 'Sleep', 'Head', 'Soft'), t('Lecture', 'Professor', 'Class', 'Notes', 'University'), t('Charger', 'Phone', 'Battery', 'Plug', 'Cable'), t('Elevator', 'Floor', 'Button', 'Up', 'Lift'),
+  t('Mirror', 'Reflection', 'Look', 'Glass', 'Face'), t('Sunglasses', 'Sun', 'Eyes', 'Cool', 'Shades'), t('Umbrella', 'Rain', 'Wet', 'Open', 'Handle'), t('Backpack', 'Bag', 'School', 'Carry', 'Straps'),
+  t('Ice cream', 'Cold', 'Cone', 'Scoop', 'Vanilla'), t('Karaoke', 'Sing', 'Microphone', 'Song', 'Lyrics'), t('Roommate', 'Share', 'Room', 'Live', 'Flatmate'), t('Gossip', 'Talk', 'Rumour', 'Secret', 'Tell'),
+  t('Detention', 'School', 'Teacher', 'Punishment', 'After'), t('Passport photo', 'Picture', 'Serious', 'Smile', 'ID'), t('Traffic light', 'Red', 'Green', 'Stop', 'Road'), t('Bus stop', 'Wait', 'Bus', 'Sit', 'Road'),
+  t('Supermarket', 'Buy', 'Shop', 'Trolley', 'Food'), t('Fridge', 'Cold', 'Food', 'Kitchen', 'Door'), t('Headphones', 'Music', 'Ears', 'Listen', 'Wireless'), t('Toothbrush', 'Teeth', 'Paste', 'Clean', 'Mouth'),
+  t('Bank card', 'Money', 'Pin', 'ATM', 'Pay'), t('Group project', 'School', 'Team', 'Lazy', 'Assignment'), t('First date', 'Dinner', 'Nervous', 'Meet', 'Love'), t('Photobomb', 'Picture', 'Ruin', 'Background', 'Funny'),
+  t('Loadshedding', 'Power', 'Electricity', 'Dark', 'Cut'), t('Cinema', 'Film', 'Popcorn', 'Screen', 'Ticket'), t('Treadmill', 'Run', 'Gym', 'Belt', 'Exercise'), t('Pyjamas', 'Sleep', 'Night', 'Wear', 'Bed'),
+  t('Swimming pool', 'Water', 'Swim', 'Dive', 'Wet'), t('Birthday surprise', 'Party', 'Secret', 'Gift', 'Friends'), t('Lost phone', 'Missing', 'Find', 'Call', 'Gone'), t('Texting', 'Phone', 'Message', 'Send', 'Reply'),
+  t('Sunburn', 'Skin', 'Red', 'Sun', 'Peel'), t('Alarm', 'Wake', 'Clock', 'Ring', 'Morning'), t('Ironing', 'Clothes', 'Iron', 'Press', 'Shirt'), t('Taxi rank', 'Taxis', 'Station', 'Wait', 'Passengers'),
+  t('Snoring', 'Sleep', 'Noise', 'Night', 'Loud'), t('Slippers', 'Feet', 'Home', 'Shoes', 'Soft'), t('Fireworks', 'Explosion', 'Sky', 'Colour', 'Night'), t('Piggyback', 'Carry', 'Back', 'Ride', 'Child'),
+  t('Hiccups', 'Breath', 'Sound', 'Water', 'Scare'), t('Bargain', 'Cheap', 'Price', 'Market', 'Discount'), t('Cooking', 'Kitchen', 'Food', 'Pot', 'Chef'), t('Presentation', 'Slides', 'Class', 'Speak', 'Audience'),
+  t('Nightclub', 'Dance', 'Music', 'Drinks', 'Bouncer'), t('Sunrise', 'Morning', 'Sun', 'Sky', 'Early'), t('Stage fright', 'Nervous', 'Audience', 'Perform', 'Scared'), t('Birthday song', 'Happy', 'Sing', 'Cake', 'Candles'),
+]);
+T('medical', [
+  t('Insulin', 'Diabetes', 'Sugar', 'Injection', 'Pancreas'), t('Paracetamol', 'Pain', 'Fever', 'Tablet', 'Headache'), t('Fracture', 'Bone', 'Broken', 'Cast', 'Crack'), t('Dialysis', 'Kidney', 'Machine', 'Blood', 'Filter'),
+  t('Cannula', 'Drip', 'Vein', 'Needle', 'IV'), t('Wound', 'Cut', 'Blood', 'Stitches', 'Bandage'), t('Stitches', 'Wound', 'Needle', 'Thread', 'Sew'), t('Vaccination', 'Injection', 'Immunity', 'Needle', 'Disease'),
+  t('Pulse oximeter', 'Oxygen', 'Finger', 'Clip', 'Saturation'), t('Intensive care', 'ICU', 'Critical', 'Ventilator', 'Ward'), t('Appendix', 'Pain', 'Surgery', 'Right', 'Remove'), t('Lungs', 'Breathe', 'Air', 'Chest', 'Oxygen'),
+  t('Heartbeat', 'Pulse', 'Heart', 'Beat', 'Rhythm'), t('Antibody', 'Immune', 'Infection', 'Blood', 'Protein'), t('Radiology', 'X-ray', 'Scan', 'Image', 'CT'), t('Physiotherapy', 'Exercise', 'Muscle', 'Rehab', 'Injury'),
+  t('Incubator', 'Baby', 'Premature', 'Warm', 'Newborn'), t('Midwife', 'Birth', 'Baby', 'Deliver', 'Pregnant'), t('Pharmacy', 'Drugs', 'Medicine', 'Prescription', 'Buy'), t('Blood test', 'Needle', 'Sample', 'Vein', 'Lab'),
+  t('Fever', 'Hot', 'Temperature', 'Sick', 'Thermometer'), t('Cough', 'Throat', 'Cold', 'Sound', 'Chest'), t('Skin graft', 'Burn', 'Transplant', 'Surgery', 'Patch'), t('Neurologist', 'Brain', 'Nerves', 'Doctor', 'Specialist'),
+  t('Emergency room', 'Accident', 'Urgent', 'Hospital', 'Casualty'),
+]);
+
+// ---------- Spelling Bee: [word, definition, sentence] ----------
+const SG = CV.SPELL.gen, SM = CV.SPELL.med;
+const SA = (tr, lvl, arr) => arr.forEach(a => { if (!tr[lvl].some(x => x[0] === a[0])) tr[lvl].push(a); });
+SA(SG, 1, [['garden', 'A piece of land where plants grow.', 'We planted flowers in the garden.'], ['window', 'An opening in a wall that lets in light.', 'She opened the window.']]);
+SA(SG, 2, [['friendship', 'A bond between friends.', 'Their friendship lasted for years.'], ['mountain', 'A very high hill.', 'They climbed the mountain.']]);
+SA(SG, 3, [['necessary', 'Needed to be done.', 'It is necessary to wear a helmet.'], ['calendar', 'A chart showing the days of the year.', 'Mark the date on the calendar.']]);
+SA(SG, 4, [['restaurant', 'A place where meals are served.', 'We ate at a nice restaurant.'], ['separate', 'To keep things apart.', 'Please separate the red clothes from the white.']]);
+SA(SG, 5, [['embarrass', 'To make someone feel awkward.', 'Do not embarrass me in front of everyone.'], ['occasionally', 'Now and then.', 'He visits us occasionally.']]);
+SA(SG, 6, [['accommodation', 'A place to stay.', 'The hotel offers cheap accommodation.'], ['conscientious', 'Careful and hard-working.', 'She is a conscientious student.']]);
+SA(SG, 7, [['bureaucracy', 'A system with many official rules.', 'The bureaucracy delayed the permit.'], ['sacrilegious', 'Disrespectful to something holy.', 'The joke was considered sacrilegious.']]);
+SA(SG, 8, [['entrepreneur', 'A person who starts a business.', 'The young entrepreneur opened a shop.'], ['mischievous', 'Playfully naughty.', 'The mischievous puppy chewed my shoe.']]);
+SA(SG, 9, [['onomatopoeia', 'A word that sounds like what it means.', 'Buzz is an example of onomatopoeia.'], ['idiosyncrasy', 'A strange habit that is unique to a person.', 'His idiosyncrasy is eating cake at breakfast.']]);
+SA(SG, 10, [['pneumonia', 'A serious infection of the lungs.', 'He was admitted with pneumonia.'], ['surveillance', 'Close watching of a person or place.', 'The shop uses camera surveillance.']]);
+SA(SM, 1, [['nurse', 'A person who cares for the sick.', 'The nurse checked my temperature.'], ['blood', 'The red fluid in the body.', 'Blood carries oxygen.']]);
+SA(SM, 2, [['pharmacy', 'A shop that sells medicine.', 'She bought tablets at the pharmacy.'], ['fracture', 'A break in a bone.', 'He had a fracture in his arm.']]);
+SA(SM, 3, [['diagnosis', 'Identifying an illness.', 'The diagnosis was malaria.'], ['antibiotic', 'A medicine that kills bacteria.', 'The doctor prescribed an antibiotic.']]);
+SA(SM, 4, [['inflammation', 'Redness and swelling of tissue.', 'Ice reduces inflammation.'], ['hypertension', 'High blood pressure.', 'Salt can worsen hypertension.']]);
+SA(SM, 5, [['oesophagus', 'British spelling of the tube that carries food to the stomach.', 'The oesophagus joins the throat to the stomach.']]);
+SA(SM, 6, [['arrhythmia', 'An irregular heartbeat.', 'The patient had an arrhythmia.'], ['gastroenteritis', 'Inflammation of the stomach and intestines.', 'He was admitted with gastroenteritis.']]);
+SA(SM, 7, [['hypoglycaemia', 'Low blood sugar.', 'Hypoglycaemia can cause shaking and sweating.'], ['thrombosis', 'A blood clot inside a vessel.', 'Long flights can cause thrombosis.']]);
+SA(SM, 8, [['electrocardiogram', 'A recording of the heart\'s electrical activity.', 'The electrocardiogram showed a normal rhythm.'], ['haemoglobin', 'The protein in red cells that carries oxygen.', 'Low haemoglobin causes anaemia.']]);
+SA(SM, 9, [['pharmacokinetics', 'How the body absorbs and clears a drug.', 'Pharmacokinetics explains why doses differ.'], ['pathophysiology', 'How disease changes normal function.', 'He revised the pathophysiology of heart failure.']]);
+SA(SM, 10, [['cholecystectomy', 'Surgery to remove the gallbladder.', 'She had a cholecystectomy yesterday.'], ['electroencephalogram', 'A recording of the brain\'s electrical activity.', 'The electroencephalogram showed seizure activity.']]);
+
+// ---------- Higher or Lower ----------
+const H = (k, arr) => arr.forEach(a => { if (!CV.HOL[k].items.some(x => x[0] === a[0])) CV.HOL[k].items.push(a); });
+H('world', [['Indonesia', 277], ['Pakistan', 240], ['Nigeria', 224], ['Brazil', 216], ['Bangladesh', 173], ['Russia', 144], ['Mexico', 129], ['Ethiopia', 126], ['Japan', 124], ['Egypt', 112], ['Philippines', 117], ['Vietnam', 100], ['Germany', 84], ['Thailand', 72], ['United Kingdom', 68], ['France', 68], ['Tanzania', 67], ['South Africa', 60], ['Kenya', 55], ['Uganda', 48], ['Ghana', 34], ['Canada', 40], ['Australia', 26], ['Zambia', 20], ['Zimbabwe', 16], ['Rwanda', 14]]);
+H('animals', [['Greyhound', 72], ['Ostrich', 70], ['Kangaroo', 70], ['Wildebeest', 80], ['Zebra', 65], ['Giraffe', 60], ['Rabbit', 56], ['Domestic cat', 48], ['Elephant', 40], ['Usain Bolt', 44], ['Hippo', 30], ['Peregrine falcon', 389], ['Sailfish', 110], ['Pronghorn', 88]]);
+H('sports', [['Rugby union', 15], ['Rugby league', 13], ['Cricket', 11], ['Hockey', 11], ['American football', 11], ['Volleyball', 6], ['Netball', 7], ['Handball', 7], ['Water polo', 7], ['Baseball', 9], ['Ice hockey', 6]]);
+H('food', [['White rice, cooked', 130], ['Bread', 265], ['Cheddar cheese', 403], ['Boiled egg', 155], ['Chicken breast, cooked', 165], ['Boiled potato', 87], ['Avocado', 160], ['Watermelon', 30], ['Honey', 304], ['Butter', 717], ['Peanuts', 567], ['French fries', 312], ['Cucumber', 15], ['Carrot', 41], ['Orange', 47], ['Mango', 60], ['Cooked pasta', 158], ['Sugar', 387]]);
+H('medical', [['Spine (vertebrae)', 26], ['Ribcage (ribs and sternum)', 25], ['Face', 14], ['Foot and ankle', 26], ['Both ears (ossicles)', 6]]);
+H('heights', [['Mount Kenya', 5199], ['Mont Blanc', 4808], ['Matterhorn', 4478], ['Burj Khalifa', 828], ['Eiffel Tower', 330], ['Statue of Liberty', 93], ['Big Ben tower', 96], ['Great Pyramid of Giza', 139], ['Table Mountain', 1086], ['Mount Elbrus', 5642], ['Denali', 6190], ['Aconcagua', 6961]]);
+
+// ---------- Hidden Agenda ----------
+const A = (g, arr) => arr.forEach(x => { if (!CV.AGENDA[g].includes(x)) CV.AGENDA[g].push(x); });
+A(1, ['Get someone to say "actually" three times in one conversation.', 'Get two people to swap seats without telling them why.', 'Get someone to tell you their favourite movie quote.', 'Get someone to stand up without being asked to.', 'Get someone to give you a compliment without asking for one.', 'Make three people say the same word within a minute.', 'Get someone to show you a photo from their phone.', 'Get someone to say "I do not know" about something you ask.']);
+A(2, ['Get someone to confess a small lie they told today.', 'Get two people to argue about something silly for a full minute.', 'Get someone to ask you for advice.', 'Get someone to tell you a secret they have never told the group.', 'Get someone to say your name five times without noticing.', 'Get someone to ask for your phone.', 'Get someone to tell you about their first crush.', 'Get someone to sing a line of any song.']);
+A(3, ['Get someone to say they find you attractive without you asking.', 'Get someone to tell you who they have a crush on.', 'Get two people to hold hands for a toast.', 'Get someone to describe their ideal partner.', 'Get someone to ask you to dance.', 'Get someone to whisper something into your ear.', 'Get someone to tell you their best pickup line.', 'Get someone to say what they find most attractive in a person.']);
+A(4, ['Get someone to confess the wildest thing they did last year.', 'Get two people to swap an item of clothing.', 'Get someone to tell you their biggest regret in love.', 'Get someone to dare you to do something.', 'Get someone to tell you the most daring place they have kissed someone.', 'Get someone to say what they would do with a night alone.', 'Get someone to reveal who they would swap lives with in the group.', 'Get someone to give you a nickname for the night.']);
+
+// ---------- Icebreakers ----------
+const I = (k, arr) => arr.forEach(x => { if (!CV.ICE[k].includes(x)) CV.ICE[k].push(x); });
+I('firstdate', ['What is the best compliment you have ever been given?', 'What small thing instantly makes you like someone?', 'What is your most unusual talent?', 'What is the last thing that made you laugh out loud?', 'What do you do when you cannot sleep?', 'What is your favourite thing about where you grew up?', 'What would you do if you had one free day with no phone?', 'What is the best thing you have eaten in your life?']);
+I('dinner', ['What is the weirdest food you have ever tried?', 'What is the best meal you have ever cooked?', 'What dish reminds you of your childhood?', 'What do you always order at a restaurant?', 'What is your most embarrassing restaurant story?', 'Which famous person would you invite to dinner?', 'What is the best thing about eating with friends?', 'If you could only eat one meal forever, what would it be?']);
+I('newgroup', ['What is something people are surprised to learn about you?', 'What are you most proud of this year?', 'What is the last thing you learned that you loved?', 'What would your superhero name be?', 'What is your favourite way to spend a weekend?', 'What is the best advice you have ever received?', 'What is one thing on your bucket list?', 'What is a skill you wish you had?']);
+Object.values(CV.DECKS).forEach(d => { if (d && !Array.isArray(d)) Object.keys(d).forEach(g => { if (Array.isArray(d[g]) && typeof d[g][0] === 'string') { const u = [...new Set(d[g])]; d[g].length = 0; d[g].push(...u); } }); });
+I('couples', ['What is your favourite memory of the two of you?', 'What is one thing you want to do together this year?', 'What did you first notice about each other?', 'What song reminds you of each other?', 'What do you most love about your partner\'s laugh?', 'What is the silliest thing you argued about?', 'What would your perfect day together look like?', 'What do you hope never changes between you?']);
+})();
+
+;
 /* ---- js/core.js ---- */
 /* Convene core: helpers, storage, audio, router, UI primitives. */
 (function () {
