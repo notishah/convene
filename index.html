@@ -1578,6 +1578,1625 @@ I('couples', ['What is your favourite memory of the two of you?', 'What is one t
 })();
 
 ;
+/* ---- js/content-batch13.js ---- */
+/* Content batch 13: Show Me Your Phone up to 100 per grade, Hidden Agenda up to 50 per grade. */
+(function () {
+const add = (deck, g, arr) => { const d = CV.DECKS[deck][g]; arr.forEach(x => { if (!d.includes(x)) d.push(x); }); };
+const A = (g, arr) => arr.forEach(x => { if (!CV.AGENDA[g].includes(x)) CV.AGENDA[g].push(x); });
+
+// ---------- SHOW ME YOUR PHONE ----------
+add('showphone', 1, [
+  'Your most played playlist.', 'The last three people you texted.', 'Your home screen, all pages.', 'The last video you watched.', 'Your most used emoji.',
+  'The funniest photo in your gallery.', 'Your last photo with food.', 'Your phone case and what is hidden behind it.', 'The last thing you copied.', 'Your top three contacts.',
+  'Your oldest unread notification.', 'The last app you deleted.', 'A photo from exactly one year ago.', 'Your clock and alarms.', 'The last map location you searched.',
+  'Your favourite meme folder.', 'The last picture you sent to a group chat.', 'The most random thing in your notes.', 'Your keyboard autocorrect suggestions.', 'Your last shopping search.',
+  'The photo you took most recently of a pet or plant.', 'Your most recent contact added.', 'The first photo in your gallery today.', 'Your last sticker sent.', 'Your last downloaded song.',
+  'Your most embarrassing ringtone.', 'Your calendar for this week.', 'The last quote you saved.', 'The last voice note you listened to.', 'Your weather app location list.',
+  'Your recent calls list.', 'The last thing you said "I am coming" to.', 'Your oldest saved contact.', 'Your longest chat.', 'The group chat with the most unread messages.',
+  'The photo you have set as a contact picture for your best friend.', 'Your most recent screenshot of a conversation.', 'Your last trip photo.', 'Your gallery search for "me".', 'The app you spend the most hours on.',
+  'The last link you opened.', 'The last emoji you typed.', 'Your wallpaper history, if you have one.', 'The last thing you asked a voice assistant.', 'Your last song on repeat.',
+  'The last photo you took with a filter.', 'Your recently closed tabs.', 'The last joke you sent.', 'Your last two notifications.', 'The photo that shows your best side.',
+  'The last time you used a calculator and what for.', 'Your most used sticker pack.', 'The last post you shared.', 'Your favourite reel you saved.', 'The last place you tagged yourself.',
+]);
+add('showphone', 2, [
+  'The last chat you muted and why.', 'Your most awkward voice note.', 'The last chat you archived.', 'A photo you took and never sent to the person it was for.', 'Your last "seen" with no reply.',
+  'The contact you texted most this month.', 'The last text from your parents.', 'The longest message you have ever sent.', 'A message you typed and almost sent.', 'The photo you looked at the most.',
+  'The last chat where you laughed out loud.', 'The most dramatic message in your phone.', 'The oldest chat you still have.', 'The last message you sent by mistake.', 'The last thing you searched about someone in this room.',
+  'The last story you watched and did not like.', 'Your last unsaved number you messaged.', 'The last photo of your ex, if any, in your gallery.', 'The last fight you had over text.', 'The last gift you asked for in a chat.',
+  'The last compliment you sent to someone.', 'Your most awkward group chat name.', 'A chat you keep opening and closing.', 'The last person who told you "calm down" in a text.', 'Your last drunk or sleepy text.',
+  'The most recent photo you took of someone else without them knowing.', 'Your last "I am sorry" message.', 'The last chat with your boss or lecturer.', 'The last time you told a white lie in a message.', 'The chat that makes you nervous to open.',
+  'Your last three searches on social media.', 'The most random person in your contacts.', 'The last time you replied "lol" and did not laugh.', 'The last person to ignore your message.', 'Your most used nickname for a friend.',
+  'The last link you sent someone to prove a point.', 'Your last photo of the sky or sunset.', 'The last person you texted "good night".', 'The newest friend in your contacts.', 'The last time someone left you on delivered.',
+  'The last chat you opened before this game.', 'A photo that you edited for ages.', 'The last text you sent at 3 a.m.', 'The last thing you bought online.', 'The weirdest thing in your photo library.',
+  'The last person you called "bro" or "sis".', 'The last message you screenshot to show a friend.', 'The most guilty song in your playlist.', 'The last time you sent a voice note to the wrong chat.', 'The latest chat you have been dodging.',
+  'Your last "I am fine" message.', 'The latest photo of your favourite person.', 'The last time you ghosted someone, name only.', 'The last thing that made you proud on your phone.', 'The last app that sent you a surprising notification.',
+  'Your most embarrassing username.', 'The last post you liked and quickly un-liked.', 'The last message you re-read ten times.', 'The last thing you whispered to your phone.', 'The most used word in your last 20 messages.',
+]);
+add('showphone', 3, [
+  'The last person you thought about before you opened your phone.', 'The chat you smile at most.', 'Your most flirty emoji.', 'The last date you planned over text.', 'The photo of you that you think you look best in.',
+  'The last time you sent a heart to someone in this room.', 'Your last "thinking of you" message.', 'A chat you wish had more replies.', 'The last voice note you sent that sounded romantic.', 'The last photo someone sent you in a nice outfit.',
+  'Your most romantic search.', 'A song you sent to someone as a hint.', 'The last person you texted "wyd".', 'The last selfie you sent to a crush.', 'Your top three people you would text at midnight.',
+  'The last time you got butterflies from a message.', 'The last time someone called you cute in a chat.', 'The last flirt you got that you did not answer.', 'A chat you reread when you miss someone.', 'Your last "come here" message.',
+  'A message you saved because it made you blush.', 'The last time you changed your outfit for a text.', 'Your most flirty photo caption.', 'The last invite to a date you received.', 'The last "I like you" you gave or got.',
+  'The last time you winked in an emoji.', 'Your last compliment on someone\'s photo.', 'The person you reply to fastest.', 'A chat with someone you are not sure about.', 'The last person you asked to hang out.',
+  'The last dance video you saved.', 'The last time you sent a voice note in a sweet voice.', 'Your last "you looked good tonight" message.', 'Your most recent unsent love message.', 'The last time you were nervous to send a text.',
+  'A photo from a date you loved.', 'The last time you said "miss you".', 'The last text with an emoji that means more than words.', 'The person whose notifications you never mute.', 'Your last late-night call log.',
+  'A photo of someone you wish you could meet again.', 'The last time you were jealous in a chat.', 'Your last "are you free tonight" message.', 'The last time you used a pet name over text.', 'A chat that you only open when alone.',
+  'The last song you sent with a meaning.', 'Your most used compliment.', 'The last person to send you a good morning with a heart.', 'A message that made you laugh and blush.', 'The last time you told someone "you are my type".',
+  'The last person who sent you a voice note longer than a minute.', 'Your best flirt line saved.', 'Your last "come over" or "I am outside".', 'The last time you were told "stop it, you are making me smile".', 'The last person you made plans with for a date.',
+]);
+add('showphone', 4, [
+  'The most daring photo of yourself that you are willing to show, with your face covered if you want.', 'The last message that got you in trouble.', 'A chat that would start a scandal if it leaked.', 'The wildest voice note in your phone, described not played.', 'The last time you sent a message and begged for it to be unsent.',
+  'The last person who told you something you were not supposed to know.', 'Your most heated argument in a chat.', 'The last chat where you flirted while taken, or with someone taken.', 'The most daring message you have ever received.', 'The last time you sent a 2 a.m. message to an ex.',
+  'A photo that you hid in your gallery.', 'The last compromising photo you deleted, described only.', 'The last person you texted "I cannot stop thinking about you".', 'The last time you lied to your partner or crush by message.', 'Your most savage reply.',
+  'The most suggestive thing you have ever sent, read the first half only.', 'The last message you sent that you regret in the morning.', 'A chat you would not want your friends to see.', 'The last person you shared a secret with.', 'The hottest compliment you have received.',
+  'Your most recent late-night browsing, general topic only.', 'The last time you cheated at something and bragged about it.', 'The last "you up?" that got a reply.', 'The last time someone said "your place or mine".', 'The last message from someone you should not trust.',
+  'The last photo someone sent you that you showed no one.', 'The last text from someone who is no longer in your life.', 'The last person you blocked and why.', 'The last chat that gave you a red face.', 'The most daring dare you have done on camera.',
+  'The last "this stays between us" message.', 'The last conversation you wish you could erase.', 'A chat you have never told your best friend about.', 'A message from someone who clearly likes you more than you like them.', 'The last time you were caught red-handed in a chat.',
+  'The last time someone sent you a spicy joke and you replied in kind.', 'Your last "I dare you" message.', 'The last voice note you sent while giggling.', 'A photo of a night out that you would not post.', 'The last person you kissed, shown by name only.',
+  'The last time you were tipsy and texted.', 'The most embarrassing autocorrect mistake in a flirty chat.', 'A message from a stranger you still think about.', 'A chat that has a "please delete this" in it.', 'The most outrageous thing a friend has sent you.',
+  'The last time you asked a friend to cover for you.', 'The last confession you made over text.', 'The last time you said "do not tell anyone".', 'Your most flirty reply to a friend, not a partner.', 'The last time you had a crush that was inappropriate.',
+  'The most memorable "goodnight" you ever got.', 'The last gossip you sent, reading only the headline.', 'Your last "what are you wearing" joke.', 'The last time someone dared you to text someone.', 'The last text that made your heart race.',
+]);
+
+// ---------- HIDDEN AGENDA ----------
+A(1, [
+  'Get someone to tell you what they had for breakfast.', 'Get two people to agree on a favourite colour.', 'Get someone to say the word "exactly" three times.', 'Get someone to ask you what time it is.', 'Get someone to describe their dream holiday.',
+  'Get someone to tell you the name of their first pet.', 'Get someone to say "good idea" about something you suggest.', 'Get someone to show you a photo from last week.', 'Get someone to say your name twice in one sentence.', 'Get someone to recommend a film.',
+  'Get someone to tell a story about their school days.', 'Get someone to hum a song.', 'Get someone to say "thank you" to you three times.', 'Get someone to teach you a word in a different language.', 'Get someone to tell you where they were born.',
+  'Get someone to say what they would eat for a last meal.', 'Get someone to tell you their favourite subject.', 'Get someone to ask you a question about yourself.', 'Get someone to describe the best day of their year.', 'Get someone to say "no way".',
+  'Get someone to tell you their favourite animal.', 'Get someone to explain a rule of any sport.', 'Get someone to say "I love that song".', 'Get someone to give you a tip about something.', 'Get someone to tell you what they did yesterday.', 'Get two people to say "cheers" together.',
+]);
+A(2, [
+  'Get someone to admit they have lied to a teacher.', 'Get someone to tell you the most embarrassing thing in their phone, no details.', 'Get someone to tell you what they dislike about themselves, lightly.', 'Get someone to tell you their weirdest habit.', 'Get two people to have a secret handshake.',
+  'Get someone to say what they really think of the host.', 'Get someone to tell you who in the room they trust most.', 'Get someone to say their biggest fear out loud.', 'Get someone to tell you their guilty pleasure song.', 'Get someone to describe their worst haircut.',
+  'Get someone to tell you the worst gift they ever got.', 'Get someone to say what they would do with a free day.', 'Get someone to confess a childhood prank.', 'Get someone to tell you their most embarrassing nickname.', 'Get someone to share a conspiracy theory they believe.',
+  'Get someone to tell you which person in the room they would swap lives with.', 'Get someone to rate the room\'s music.', 'Get someone to tell you the last time they cried at a film.', 'Get someone to say who they miss the most.', 'Get someone to promise you something small.',
+  'Get someone to tell you a rumour about themselves.', 'Get someone to tell you their dream job and why.', 'Get someone to say "that is on me".', 'Get someone to say what makes them jealous.', 'Get someone to describe their most embarrassing moment on public transport.', 'Get someone to tell you what they are secretly good at.',
+]);
+A(3, [
+  'Get someone to tell you what they find attractive in a voice.', 'Get someone to tell you their dream first-date place.', 'Get someone to say who in the room has the best smile.', 'Get someone to tell you what makes them blush.', 'Get someone to tell you their best pickup line.',
+  'Get someone to tell you who they would take to a wedding.', 'Get someone to tell you the most romantic thing they have done.', 'Get someone to give you a compliment about your style.', 'Get someone to describe what their dream partner smells like.', 'Get someone to say who they would call at midnight.',
+  'Get someone to tell you about their last crush.', 'Get someone to share a favourite love song.', 'Get someone to say "you look good tonight".', 'Get someone to hold your hand for a toast.', 'Get someone to tell you where they want a first kiss.',
+  'Get someone to say what outfit they find hard to resist.', 'Get someone to tell you their love language.', 'Get someone to say what they would write in a love letter.', 'Get someone to reveal their celebrity crush.', 'Get someone to say who is the best dancer in the room.',
+  'Get someone to tell you their idea of a perfect evening.', 'Get someone to tell you what they notice first in a person.', 'Get someone to tell you the sweetest message they ever sent.', 'Get someone to call you by a flirty nickname.', 'Get someone to tell you who they think is the biggest flirt.', 'Get someone to tell you which person in the room is hard to read.',
+]);
+A(4, [
+  'Get someone to describe their most memorable kiss.', 'Get someone to tell you who in the room they would kiss, if forced to pick.', 'Get someone to reveal their weirdest date story.', 'Get someone to tell you the boldest thing they have done to impress someone.', 'Get someone to say what they would do on a lazy night with their crush.',
+  'Get someone to give you a lap-sit dare, and they must stay for ten seconds.', 'Get someone to tell you the most daring place they would be kissed.', 'Get someone to say which two people in the room would make a good couple.', 'Get someone to whisper their biggest secret into your ear.', 'Get someone to compliment you for thirty seconds.',
+  'Get someone to describe what makes them irresistible.', 'Get someone to rank three people in the room by flirting skills.', 'Get someone to say who they think has the best lips in the room.', 'Get someone to tell you their wildest holiday story.', 'Get someone to say what they would wear to impress a date.',
+  'Get someone to say what the best part of a kiss is.', 'Get someone to say what they find hard to resist about someone.', 'Get someone to tell you what they would do in a lift with someone they liked.', 'Get someone to describe the best night out they have ever had.', 'Get someone to say what they look for on a first night.',
+  'Get someone to tell you their dream partner\'s three best features.', 'Get someone to tell you the last time they had a daring dream.', 'Get someone to dare you to do something bold.', 'Get someone to tell you which person in the room they would swap clothes with.', 'Get someone to say what they would never confess to their parents.', 'Get someone to describe their biggest "what was I thinking" moment.',
+]);
+})();
+
+;
+/* ---- js/content-batch14.js ---- */
+/* Content batch 14: word packs to 100+, Herd Mentality and Red/Green Flag to 100 per grade. */
+(function () {
+const seen = (arr, x) => arr.some(y => String(y).toLowerCase() === String(x).toLowerCase());
+const W = (pack, list) => list.split('|').map(s => s.trim()).filter(Boolean).forEach(x => { if (!seen(CV.WORDS[pack], x)) CV.WORDS[pack].push(x); });
+const D = (deck, g, list) => list.split('|').map(s => s.trim()).filter(Boolean).forEach(x => { if (!seen(CV.DECKS[deck][g], x)) CV.DECKS[deck][g].push(x); });
+
+W('animals', 'Zebra|Kangaroo|Penguin|Dolphin|Octopus|Hippopotamus|Rhinoceros|Gorilla|Chimpanzee|Flamingo|Peacock|Owl|Eagle|Vulture|Parrot|Tortoise|Chameleon|Cobra|Python|Scorpion|Spider|Butterfly|Bee|Ant|Mosquito|Shark|Whale|Jellyfish|Seahorse|Crab|Lobster|Starfish|Camel|Llama|Squirrel|Hedgehog|Bat|Fox|Wolf|Bear|Panda|Koala|Sloth|Meerkat|Warthog|Hyena|Cheetah|Leopard|Buffalo|Antelope|Impala|Baboon|Lizard|Frog|Snail|Rabbit|Donkey|Goat|Chicken|Duck|Pigeon|Cow|Pig|Sheep|Horse|Cat|Dog|Mouse|Rat|Monkey|Tiger|Lion|Elephant')
+W('movies', 'Titanic|Avatar|The Lion King|Frozen|Black Panther|Spider-Man|Batman|Superman|Iron Man|Harry Potter|The Matrix|Jurassic Park|Shrek|Toy Story|Finding Nemo|Inception|Gladiator|Rocky|Forrest Gump|The Godfather|Star Wars|Home Alone|Mean Girls|Moana|Aladdin|Cinderella|Coco|Up|Ratatouille|Kung Fu Panda|Madagascar|Minions|Fast and Furious|Mission Impossible|James Bond|Wonder Woman|Thor|Hulk|Captain America|Avengers|Squid Game|Money Heist|Stranger Things|Game of Thrones|Breaking Bad|The Office|Friends|Grey\'s Anatomy|House|Prison Break|Naruto|Dragon Ball|Pirates of the Caribbean|Lord of the Rings|The Hunger Games|Twilight|Barbie|Oppenheimer|Top Gun|Joker|Beauty and the Beast|The Little Mermaid|Peter Pan|Mulan|Tarzan|Bambi|Dumbo|Ice Age|Cars|Monsters Inc|The Incredibles|Despicable Me|Lion King|Spy Kids|Scooby-Doo|Tom and Jerry')
+W('food', 'Pizza|Burger|Sushi|Pasta|Nshima|Biryani|Samosa|Chips|Fried Chicken|Hot Dog|Sandwich|Pancake|Waffle|Omelette|Salad|Soup|Stew|Curry|Rice|Beans|Kapenta|Chicken Wings|Steak|Ribs|Sausage|Bacon|Cheese|Yoghurt|Ice Cream|Chocolate|Cake|Cupcake|Doughnut|Biscuit|Cookie|Popcorn|Crisps|Peanut Butter|Jam|Honey|Bread|Fritters|Pie|Tacos|Burrito|Noodles|Dumplings|Spring Roll|Shawarma|Kebab|Fish and Chips|Mango|Pineapple|Watermelon|Banana|Strawberry|Avocado|Coconut|Orange|Lemon|Grapes|Tomato|Onion|Carrot|Potato|Spinach|Pumpkin|Maize|Mealie Meal|Tea|Coffee|Milkshake|Smoothie|Lemonade|Juice|Water|Soda|Beer|Wine|Whiskey|Cocktail|Champagne')
+W('jobs', 'Doctor|Nurse|Surgeon|Pharmacist|Dentist|Teacher|Lecturer|Lawyer|Judge|Police Officer|Soldier|Firefighter|Pilot|Air Hostess|Driver|Mechanic|Electrician|Plumber|Carpenter|Builder|Farmer|Fisherman|Butcher|Baker|Chef|Waiter|Barista|Bartender|Cashier|Banker|Accountant|Engineer|Architect|Programmer|Scientist|Journalist|Photographer|Actor|Singer|Dancer|DJ|Painter|Writer|Librarian|Cleaner|Security Guard|Hairdresser|Tailor|Barber|Taxi Driver|Postman|Priest|Pastor|Politician|President|Mayor|Referee|Footballer|Boxer|Coach|Trainer|Vet|Radiologist|Midwife|Paramedic|Receptionist|Salesperson|Cameraman|YouTuber|Influencer|Astronaut|Model|Magician|Clown|Lifeguard')
+W('places', 'Airport|Hospital|School|Church|Mosque|Market|Supermarket|Bank|Bus Station|Train Station|Library|Cinema|Stadium|Beach|Desert|Forest|Mountain|Volcano|River|Waterfall|Lake|Island|Farm|Zoo|Museum|Hotel|Restaurant|Nightclub|Gym|Pool|Park|Prison|Police Station|Courtroom|Barber Shop|Salon|Pharmacy|Bakery|Petrol Station|Car Wash|Campus|Lecture Hall|Dormitory|Cafeteria|Morgue|Operating Theatre|Maternity Ward|Cemetery|Wedding|Graduation|Victoria Falls|Lusaka|Cairo|Paris|London|New York|Dubai|Tokyo|Egypt Pyramids|Eiffel Tower|Taj Mahal|Great Wall|Statue of Liberty|Big Ben|Sahara|Amazon|North Pole|The Moon|Space Station|Lift|Traffic Jam|Rooftop')
+W('actions', 'Swimming|Running|Jumping|Dancing|Singing|Sleeping|Cooking|Eating|Drinking|Brushing Teeth|Washing Clothes|Sweeping|Driving|Cycling|Climbing|Crawling|Sneezing|Yawning|Laughing|Crying|Kissing|Hugging|Waving|Clapping|Whistling|Snoring|Texting|Taking a Selfie|Playing Guitar|Playing Drums|Painting|Reading|Writing|Shaving|Fishing|Hunting|Shopping|Praying|Meditating|Doing Push-ups|Skipping Rope|Boxing|Karate|Surfing|Skiing|Skating|Bowling|Golfing|Throwing a Ball|Catching a Ball|Pushing a Car|Carrying Water|Ironing|Mopping|Hammering|Sawing|Digging|Planting|Milking a Cow|Riding a Horse|Flying a Plane|Parachuting|Walking a Dog|Taking a Shower|Putting on Makeup|Tying a Tie|Blowing a Kiss|Winking|Shrugging|Tiptoeing|Sleepwalking|Hiccupping|Vomiting')
+W('sports', 'Football|Basketball|Netball|Volleyball|Tennis|Table Tennis|Badminton|Cricket|Rugby|Golf|Boxing|Wrestling|Karate|Judo|Taekwondo|Swimming|Diving|Rowing|Sailing|Surfing|Cycling|Marathon|Sprinting|Hurdles|High Jump|Long Jump|Javelin|Discus|Shot Put|Pole Vault|Weightlifting|Gymnastics|Archery|Fencing|Darts|Snooker|Chess|Bowling|Skateboarding|Skiing|Snowboarding|Ice Skating|Ice Hockey|Hockey|Handball|Baseball|American Football|Polo|Horse Racing|Formula One|Triathlon|Rock Climbing|Bungee Jumping|Skydiving|Paintball|Arm Wrestling|Tug of War|Sack Race|Egg and Spoon|Bodybuilding|Yoga|Aerobics|Pilates|Zumba|Parkour|Scuba Diving|Kickboxing|MMA|Sumo|Cheerleading|Dodgeball|Frisbee|Kite Flying')
+W('medical', 'Stethoscope|Scalpel|Syringe|Thermometer|Blood Pressure|Pulse|Heart Attack|Stroke|Diabetes|Hypertension|Asthma|Malaria|Tuberculosis|Cholera|Typhoid|Measles|Chickenpox|Meningitis|HIV|Hepatitis|Appendicitis|Pneumonia|Anaemia|Cancer|Leukaemia|Fracture|Dislocation|Concussion|Seizure|Epilepsy|Migraine|Fever|Cough|Rash|Jaundice|Vaccine|Antibiotic|Paracetamol|Ibuprofen|Aspirin|Morphine|Penicillin|Amoxicillin|Metformin|Salbutamol|Adrenaline|Oxygen Mask|Drip|Catheter|Stitches|Plaster Cast|X-ray|MRI|CT Scan|Ultrasound|ECG|Defibrillator|Ventilator|Operating Theatre|Anaesthesia|Biopsy|Autopsy|Placenta|Caesarean|Labour|Femur|Humerus|Clavicle|Skull|Spine|Ribs|Pelvis|Kidney|Liver|Lungs|Pancreas|Spleen|Brain|Cranial Nerve|Aorta|Vena Cava|Neuron|Platelet|Haemoglobin|Insulin|Bacteria|Virus|Parasite|Fungus')
+
+// ---------- HERD MENTALITY ----------
+D('herd', 1, 'Name a fruit.|Name a colour.|Name a pizza topping.|Name an animal at a zoo.|Name a type of weather.|Name a school subject.|Name a fast food place.|Name a superhero.|Name a Zambian food.|Name a football club.|Name a street food.|Name something found in a kitchen.|Name something found in a bathroom.|Name a type of shoe.|Name a famous singer.|Name a cartoon character.|Name a drink at a party.|Name a holiday destination.|Name a sport you watch.|Name a social media app.|Name something you take on a trip.|Name a streaming show everyone has watched.|Name a day of the week people love.|Name a boy\'s name.|Name a girl\'s name.|Name something that is round.|Name a snack.|Name something you carry in your bag.|Name a car brand.|Name a mobile network.|Name a kind of bird.|Name a vegetable.|Name something people lose often.|Name a game you played as a child.|Name a farm animal.|Name a month.|Name a musical instrument.|Name a type of dance.|Name a gift for a birthday.|Name a famous footballer.|Name a place to hang out.|Name something found in a classroom.|Name a type of bread.|Name a breakfast food.|Name a noise that annoys you.|Name something you put on a sandwich.|Name a type of tea or coffee.|Name a famous city.|Name a thing that you can fold.|Name something in your phone you use daily.')
+D('herd', 2, 'Name something people lie about on a CV.|Name the worst thing to find in your food.|Name a reason people ghost others.|Name a bad habit everyone has.|Name something people pretend to like.|Name a thing that ruins a friendship.|Name the most annoying thing in a group chat.|Name a lie parents tell.|Name something you would hide from your parents.|Name something you regret buying.|Name a bad first-date mistake.|Name a job nobody wants.|Name the worst type of roommate.|Name the worst smell.|Name a fear everyone has.|Name something you do when nobody is watching.|Name a reason you would leave a party early.|Name something that makes you cry at a film.|Name a thing that is overrated.|Name a thing that is underrated.|Name the worst gift to receive.|Name a lie you told as a kid.|Name something people steal from a friend.|Name a thing people do in the bathroom on their phone.|Name a lie everyone has told a teacher.|Name an excuse for being late.|Name something you do when you are broke.|Name an app you are embarrassed to use.|Name the worst thing about weddings.|Name a reason to break up with someone.|Name a thing you do when nervous.|Name something that stresses you out.|Name a habit that you cannot quit.|Name a trait you hate in a person.|Name the worst thing to say at a funeral.|Name something you pretend to understand.|Name a thing people judge you for.|Name a secret everyone keeps.|Name a bad idea at 3 a.m.|Name a reason to ignore a call.|Name something you say when you are lying.|Name a thing you would do if you were invisible.|Name a thing people do to look rich.|Name the worst excuse for cheating.|Name a very bad dance move.|Name something people overshare about.|Name the worst advice you have heard.|Name a thing you would fight someone for.|Name the worst thing to be caught doing.|Name a thing that makes you jealous.|Name something you secretly judge people for.')
+D('herd', 3, 'Name a good first-date spot.|Name the best pickup line.|Name a romantic song.|Name something that makes you blush.|Name a flirting move.|Name a cute pet name.|Name a perfume or cologne.|Name something attractive in a person.|Name a red flag in a crush.|Name a green flag in a partner.|Name a place for a first kiss.|Name a romantic gesture.|Name the best colour of lingerie or underwear for a date.|Name a thing that ruins the mood.|Name a quality of a good kisser.|Name what to wear on a hot date.|Name a good excuse to cancel a date.|Name something sweet to text.|Name a gift for someone you like.|Name a celebrity everyone fancies.|Name a bad pickup line.|Name what to say after a date goes well.|Name a way to flirt without words.|Name a place to make out.|Name an item in a date night kit.|Name a way to ask someone out.|Name the best time to text a crush.|Name a love song everyone knows.|Name a thing people do to impress a date.|Name a reason you would swipe left.|Name a thing you do before a date.|Name what to order on a first date.|Name a nickname for a partner.|Name the first thing you notice in a person.|Name a body part people find attractive.|Name a movie to watch on a date night.|Name something you would do for a slow dance.|Name the best drink to share on a date.|Name the sign of a good flirt.|Name the best place to propose.|Name a love language.|Name something cute to do in the rain.|Name a thing you do when you like someone.|Name a bad habit during dating.|Name the best time to say I love you.|Name the best age to have a first kiss.|Name something to say to a crush at a party.|Name a place you want to be kissed on.|Name a good song for a slow dance.|Name something that makes a person irresistible.')
+D('herd', 4, 'Name a place to hook up that is risky.|Name the best thing to do on a wild night.|Name a flirty text for 2 a.m.|Name something you would do to seduce someone.|Name the most daring outfit.|Name the best thing to whisper in someone\'s ear.|Name a body part to kiss.|Name something sexy a person can wear.|Name a bad idea after three drinks.|Name a wild party game.|Name something that gets people talking.|Name the best place for a late-night kiss.|Name a naughty nickname.|Name a thing you would do for a night with a celebrity.|Name the sexiest accent.|Name a good flirt that works in a club.|Name a thing people do at a party that they regret.|Name the most daring dare.|Name a flirty emoji.|Name a thing people do in a lift.|Name what to do when you are caught kissing.|Name a way to flirt with a bartender.|Name the sexiest job.|Name a movie scene that heats up the room.|Name something you do before a big night.|Name a thing that happens after a party.|Name a drink that makes you bolder.|Name a wild thing to do on a holiday.|Name the best place to be kissed in public.|Name an awkward thing in the morning after.|Name a pet name that makes you blush.|Name a song that makes people feel bold.|Name what to do when a crush walks in.|Name a classic red-flag text from a stranger.|Name something you would do if no one found out.|Name the sexiest thing to do at a dance.|Name a good flirt without speaking.|Name a boldest move at a wedding.|Name an awkward moment on a date.|Name a thing you would do for a free night out.|Name a very risky thing to text.|Name the most outrageous thing to do on a first date.|Name a risky place to flirt.|Name a good excuse for being out late.|Name the best thing to say to break the ice with someone you fancy.|Name a game that gets everyone flirting.|Name what you do when someone checks you out.|Name a bold thing to wear to a party.|Name something tempting on a menu.|Name something you would do just for a dare.')
+
+// ---------- RED / GREEN FLAG (statements) ----------
+D('flag', 1, 'They always arrive early.|They never reply to messages on time.|They love dogs.|They are rude to waiters.|They share their food.|They laugh at their own jokes.|They always pay for others.|They are always on their phone at dinner.|They remember your birthday.|They hum while they work.|They are always late.|They compliment strangers.|They sing in the shower.|They never wash dishes.|They make you tea when you are sick.|They talk during films.|They are kind to children.|They hate getting up early.|They save you the last slice.|They never say sorry.|They cry at weddings.|They help with homework.|They always want to pick the music.|They are on time for everything.|They never share their food.|They love the same football team as you.|They never lend you anything.|They keep promises.|They spoil movies.|They tidy up after parties.|They eat off your plate without asking.|They always bring snacks.|They clap when the plane lands.|They say please and thank you.|They never close doors.|They talk loudly on the phone in public.|They wave at neighbours.|They are polite to everyone.|They cancel plans at the last minute.|They are nice to your friends.|They gossip about everyone.|They support your dreams.|They always borrow chargers.|They leave dirty cups around.|They always have a plan.|They never pick up calls.|They are honest even when it hurts.|They share their umbrella.|They cheer you up with jokes.|They are late but always bring food.')
+D('flag', 2, 'They have never apologised to anyone.|They tell your secrets to friends.|They stalk their exes online.|They never talk about their family.|They are rude to their mother.|They check your phone.|They keep a diary.|They hate their job and say it daily.|They are in debt and hide it.|They blame everyone else for their mistakes.|They support your goals even when they are scary.|They remember small details about your life.|They call you when you are sad.|They have no close friends.|They talk badly about all their exes.|They take credit for others\' work.|They never ask about your day.|They get angry in traffic.|They can say sorry first.|They have the same friends since childhood.|They only text you when they need something.|They compare you to others.|They get jealous of your success.|They tell white lies often.|They read your messages over your shoulder.|They disappear for days when upset.|They post about you but never speak to you.|They always have to win arguments.|They apologise only by text.|They love hearing about your childhood.|They never miss a family event.|They drink too much every weekend.|They are always broke before month end.|They bring up old fights.|They never ask for help.|They keep their word even if it costs them.|They quit things easily.|They talk to themselves.|They believe every conspiracy.|They give gifts without a reason.|They steal your fries.|They hate losing and sulk after.|They tell you the truth even when it is hard.|They plan your future without you.|They cry in front of you.|They pretend to be someone else online.|They are loyal to friends but not to partners.|They say "I am fine" when they are not.|They hold grudges for years.|They are always the last to leave a party.')
+D('flag', 3, 'They text you good morning every day.|They flirt with everyone.|They hold your hand in public.|They are friends with all their exes.|They never take you out.|They dance with you at parties.|They send photos only late at night.|They talk about marriage on the first date.|They like every photo of yours.|They ask you to meet their parents early.|They let you wear their jacket.|They never post you online.|They hide you from their friends.|They kiss you goodbye every time.|They look at others while talking to you.|They make dinner for you.|They are shy but sweet.|They are too confident.|They remember your favourite drink.|They flirt with the waiter.|They always have to pick the restaurant.|They tell you "I miss you" often.|They never say I love you.|They keep a photo of you.|They give you the best hugs.|They call you by a cute nickname.|They never stop talking about their ex.|They are great at texting but silent in person.|They take you to a quiet beach.|They whisper in your ear.|They always open the door for you.|They love your laugh.|They get shy when you stare.|They turn you down and then come back.|They ask "who was that?" every time.|They only call after midnight.|They always want to be in a photo with you.|They invite you to every family dinner.|They blush when you compliment them.|They hold you when you are cold.|They write you notes.|They plan surprise dates.|They are always "busy" at weekends.|They check their phone on dates.|They are a great kisser.|They sleep on your shoulder.|They give you the last bite.|They forget your name once.|They talk to you for hours.|They will not make plans for next week.|They post you with a heart emoji.')
+D('flag', 4, 'They bring snacks to your place at midnight.|They want to move in after two weeks.|They have a "type" and it is everyone.|They kiss you in public when you least expect it.|They leave marks on you.|They never put the phone down in bed.|They only message after midnight.|They want to see you only at night.|They tell you their wildest secrets on the first night.|They talk about their ex in bed.|They wear your clothes the next morning.|They brag about their body count.|They sneak out before you wake up.|They make breakfast the next day.|They send a good morning text after the night.|They ask you to keep it a secret.|They ask for photos you do not want to send.|They flirt with your best friend.|They are very gentle in the dark.|They are always up for a dare.|They are loud during a night in.|They never stay the night.|They steal the blanket.|They want you to wear their perfume.|They set a mood with candles.|They ask what you like.|They talk dirty on the first date.|They are too experienced.|They get jealous when you speak to others.|They take selfies in bed.|They text you "come over" after a night out.|They bite their lip when they look at you.|They pull you in for a kiss mid-sentence.|They sit on your lap at parties.|They want to skip dinner.|They whisper dares in your ear.|They never let you pay.|They have a drawer with your name.|They kiss your neck when you cook.|They only want you when they are drunk.|They post a picture of you with a spicy caption.|They take you to a hotel for the weekend.|They tease you in public.|They love to dance close.|They know all your weak spots.|They cuddle after.|They send you a song at 2 a.m.|They break your heart then send flowers.|They dare you to kiss in public.|They are great at keeping it fun.')
+})();
+
+;
+/* ---- js/content-batch15.js ---- */
+/* Content batch 15: How Well Do You Know Me, 3 modes x 4 grades up to ~100 each. Shorthand codes expand to questions. */
+(function () {
+const X = s => {
+  s = s.trim(); const m = s.match(/^([fhwdtn]):(.*)$/); if (!m) return s; const v = m[2].trim();
+  return { f: `What is the other person's ${v}?`, h: `How would the other person ${v}?`, w: `Who would the other person ${v}?`, d: `Does the other person ${v}?`, t: `Which ${v} would the other person choose?`, n: `What is the number for the other person's ${v}?` }[m[1]];
+};
+// Both players answer about the OTHER person, so first-person words are ambiguous. Lovers: re-word "me/my/our/us"; drop "I/we" lines. Between: drop any first-person line.
+const FP = /\b(I|we|me|my|our|us|mine|I'm)\b/;
+const fix = (deck, q) => {
+  if (deck === 'knowme_friends') return q.replace('Who would the other person', 'Who is more likely to').replace(/^Who is more likely to (.*)\?$/, 'Who is more likely to $1: the other person or you?');
+  if (/I\b|\bwe\b/.test(q.replace(/^What is the other person's /, ''))) return null;
+  if (deck === 'knowme_between') return FP.test(q) ? null : q;
+  return q.replace(/\bme\b/g, 'their partner').replace(/\bmy\b/g, "their partner's").replace(/\bour\b/g, 'your').replace(/\bus\b/g, 'the two of you');
+};
+const K = (deck, g, list) => { const a = CV.DECKS[deck][g]; list.split('|').map(X).filter(Boolean).map(q => fix(deck, q)).filter(Boolean).forEach(q => { if (!a.some(y => y.toLowerCase() === q.toLowerCase())) a.push(q); }); };
+
+// ================= FRIENDS =================
+K('knowme_friends', 1, 'f:favourite fruit|f:favourite colour|f:favourite song right now|f:favourite film|f:favourite TV show|f:favourite sport|f:favourite subject at school|f:favourite drink|f:favourite snack|f:favourite takeaway|f:favourite holiday memory|f:favourite game|f:favourite app|f:favourite season|f:favourite day of the week|f:favourite animal|f:favourite book or story|f:favourite place on campus|f:dream car|f:dream holiday|f:biggest pet peeve|f:morning routine|f:go-to outfit|f:go-to comfort food|f:most used emoji|f:phone wallpaper|f:ringtone|f:nickname as a child|f:first phone|f:first pet|f:worst subject|f:best subject|f:shoe size|f:lucky number|f:star sign|f:favourite local dish|f:favourite singer|f:favourite footballer|f:favourite cartoon as a kid|f:favourite word|d:sleep with the phone under the pillow|d:like spicy food|d:like cold showers|d:talk in their sleep|d:snore|d:wake up early on weekends|d:prefer tea to coffee|d:like horror films|d:sing in the shower|d:hate being late|d:read the last page of a book first|d:like rainy days|d:like to dance in public|d:like pineapple on pizza|d:save voice notes|h:spend a free Saturday|h:react to a surprise party|h:order at a restaurant|h:answer the question "what do you want to eat?"|h:celebrate a birthday|h:describe themselves in three words|h:choose between pizza and burgers|h:pack for a trip|t:superpower|t:pet|t:ice cream flavour|t:country to live in|t:music genre|t:streaming show|t:car|t:time of day|t:meal of the day|t:game on the phone|t:pizza topping|t:holiday type')
+K('knowme_friends', 2, 'f:biggest fear|f:biggest dream|f:proudest moment|f:most embarrassing moment|f:biggest regret|f:greatest strength|f:biggest weakness|f:worst habit|f:most stressful thing right now|f:best advice they have ever received|f:biggest lesson learnt this year|f:most treasured possession|f:favourite memory with their family|f:childhood nightmare|f:most overrated thing|f:most underrated thing|f:hardest decision they have made|f:biggest insecurity|f:worst job they have had|f:ideal career|f:thing they do when stressed|f:way of handling anger|f:love language|f:most used lie|f:guilty pleasure|f:secret talent|f:one thing they would change about themselves|f:first thought when they wake up|f:happiest place|f:first memory|f:biggest argument with a friend|f:biggest fear about the future|f:proudest achievement at school|f:thing they still cannot forgive|f:person they look up to|f:thing that always makes them cry|f:favourite smell|f:least favourite chore|f:thing they wish they were better at|f:thing they overthink|d:believe in ghosts|d:believe in love at first sight|d:believe in luck|d:believe in the afterlife|d:cry at films|d:keep a diary|d:get nervous about speaking in public|d:like surprises|d:trust easily|d:forgive quickly|d:hold grudges|d:talk to themselves|d:daydream a lot|d:feel pressure from their family|h:react to bad news|h:behave when they are lost|h:spend their first salary|h:handle being ignored|h:celebrate a win|h:describe their childhood|h:respond to a compliment|t:ending of a film|t:way to spend a rainy day|t:career path|t:trait they would like to have|t:old memory to relive|t:place to live in ten years|t:talent to master|t:type of friend')
+K('knowme_friends', 3, 'f:biggest celebrity crush|f:type of person they fall for|f:worst date they have been on|f:best compliment they have ever got|f:most daring thing they have done|f:most embarrassing text they have sent|f:best chat-up line|f:biggest turn-off|f:biggest turn-on in a personality|f:most embarrassing nickname from an ex|f:first kiss story in one word|f:favourite type of dance move|f:go-to party outfit|f:dream first-date spot|f:drunk persona|f:most flirty emoji|f:dream wedding location|f:best kissing location|f:worst dating app experience|f:hottest feature on a person|d:flirt when they are nervous|d:get jealous easily|d:fall in love fast|d:believe in a soulmate|d:text first|d:play hard to get|d:remember anniversaries|d:like slow dancing|d:have a crush right now|d:like public displays of affection|d:ghost people|d:give people second chances|d:sing to someone they like|d:prefer a quiet date or a loud date|h:ask someone out|h:behave on a first date|h:react if a crush texts them at midnight|h:act when drunk and flirty|h:handle a breakup|h:respond to a flirty message|h:apologise to a partner|h:describe their perfect partner|t:date night|t:pickup line|t:flirty song|t:type of gift for a crush|t:celebrity to date|t:way to say I like you|t:place to be kissed|t:outfit for a date|w:ask for a kiss at the end of a night|w:text their ex when drunk|w:get jealous at a party|w:be the first to say "I love you"|w:be the best dancer in the room|w:be the biggest flirt in the group')
+K('knowme_friends', 4, 'f:wildest night out|f:most daring dare they have done|f:worst thing they have done while drunk|f:biggest secret they have kept from friends|f:wildest holiday story|f:most reckless thing they have done for love|f:worst walk of shame|f:hottest celebrity they would date|f:most embarrassing thing in their phone|f:type of kiss they like best|f:first thing they would do with a night alone with a crush|f:most daring outfit they have worn|f:best-kept secret about themselves|f:wildest dream they have had|f:most shocking confession they have made|f:biggest lie they have told a partner|f:worst thing they have done in a relationship|f:most outrageous text they have sent|f:wildest party they have been to|f:thing they would never confess to their parents|d:have a secret crush on someone in this room|d:kiss on the first date|d:go skinny dipping|d:have a hidden tattoo or a plan for one|d:have kissed someone they should not have|d:flirt with someone taken|d:snoop through a partner\'s phone|d:sneak out of the house|d:lie about where they were last night|d:have a naughty nickname|d:send flirty photos|d:read messages that are not theirs|d:cheat at games|d:talk dirty when drunk|h:react if caught kissing someone|h:act at a house party at midnight|h:answer "truth or dare" when the dare is a kiss|h:flirt with a bartender|h:respond to a dare to call an ex|h:wake up after a night out|h:handle being caught lying|h:pick up someone in a club|t:cocktail to get tipsy|t:daring truth to confess|t:crush to kiss for a dare|t:style of kiss|t:place for a wild night|t:person in the room to be stuck in a lift with|t:risky text to send|w:have the wildest past|w:fall for the wrong person|w:be most likely to hook up at a party|w:have the biggest secret|w:be the first to dare a stranger|w:end up kissing at a wedding')
+
+// ================= LOVERS =================
+K('knowme_lovers', 1, 'f:favourite flower|f:favourite way to relax with me|f:favourite meal I cook|f:favourite thing I wear|f:favourite song we share|f:favourite film we watched together|f:favourite memory of us|f:favourite place we have been to|f:favourite nickname for me|f:favourite thing about my smile|f:favourite date we have been on|f:favourite way to spend a Sunday|f:favourite dessert|f:favourite gift from me|f:favourite photo of us|f:favourite sweet message|f:favourite pet name|f:favourite cuddle position|f:favourite holiday plan|f:favourite thing to do on a rainy day with me|f:first impression of me|f:first thought when they saw me|f:first date meal|f:first song that reminds them of me|f:first gift they gave me|f:first thing they noticed about me|f:first trip we want to take|f:dream house|f:dream wedding|f:dream anniversary|f:dream pet|f:dream holiday with me|f:dream home town|f:dream job for me|f:dream night in|f:dream day with me|f:nickname they gave me first|d:remember our first date|d:remember our first kiss|d:like holding hands|d:like surprise gifts|d:love breakfast in bed|d:like love letters|d:call me by my full name when annoyed|d:sing to me|d:keep a photo of us|d:say sorry first|h:say "I love you" in their own words|h:describe our first meeting|h:plan a surprise for me|h:pick a gift for my birthday|h:comfort me when I am sad|h:celebrate our anniversary|h:describe me in three words|t:date night|t:holiday for two|t:way to say sorry|t:favourite thing to cook together|t:place to spend an anniversary|t:song to dance to|t:film for a cosy night|t:flower to buy')
+K('knowme_lovers', 2, 'f:biggest fear about us|f:biggest dream for us|f:thing I do that they love the most|f:thing I do that they struggle with|f:thing they want to change in our routine|f:how they feel when I am away|f:what they think about when they miss me|f:how they want to grow old|f:what makes them feel secure with me|f:what they appreciate most in me|f:what they wish I understood better|f:what they never get tired of hearing|f:how they feel about our families|f:biggest challenge we have faced|f:biggest lesson we learnt together|f:biggest lie they would forgive|f:thing that makes them feel loved|f:what they consider a deal breaker|f:what they want in five years|f:how many children they want|f:what they want to change about their life|f:what they think is my best quality|f:what they think I worry about|f:what they think when I am silent|f:what they think about marriage|f:what they want us to do more of|f:what they would like to say to me but have not|f:what they find hardest to share|f:when they first knew they loved me|f:how they cope with my bad days|d:feel safe talking to me about anything|d:ever doubt us|d:think we argue too much|d:feel I listen enough|d:want more quality time|d:feel we need more adventures|d:wish we had met sooner|d:worry about the future with me|d:want to move in together|d:get insecure sometimes|d:believe in fate for us|h:react if I got a new job in another country|h:deal with a fight between us|h:ask for forgiveness|h:describe our relationship to a stranger|h:show love on a busy day|h:support me through a hard time|t:way to resolve an argument|t:top priority for us|t:time to talk about problems|t:memory they never want to forget|t:future plan|t:thing to give up for me|t:big milestone')
+K('knowme_lovers', 3, 'f:favourite place to be kissed|f:favourite outfit on me|f:favourite flirty text I sent|f:favourite thing about my body|f:favourite scent on me|f:favourite way I call their name|f:favourite pickup line|f:favourite kiss we have shared|f:most romantic night we have had|f:best surprise I gave them|f:most daring thing we did together|f:hottest moment of our relationship|f:one thing I do that melts them|f:favourite thing to whisper|f:favourite lingerie or underwear colour on me|f:favourite song for a slow dance|f:what they love about my laugh|f:what they find irresistible about me|f:one thing they would try with me|f:one place they want to be alone with me|f:what makes their heart race|f:thing that turns them on in a conversation|f:what they would wear on a hot date|f:what they notice first when I walk in|f:perfect romantic setting|d:blush when I compliment them|d:like being teased|d:like when I take charge|d:like slow kisses|d:like to dance close|d:get jealous when others flirt with me|d:enjoy flirty texts|d:like candlelight|d:like surprise kisses|d:like neck kisses|d:like holding me in bed|d:like it when I wear their clothes|h:flirt with me in public|h:kiss me in the rain|h:react if I whisper in their ear|h:plan a romantic night|h:give me a surprise kiss|h:tease me in a group|h:act when I wear their favourite outfit|t:kiss|t:romantic gesture|t:place for a weekend away|t:massage or a bath together|t:perfume or cologne on me|t:fantasy date|t:type of flirt|t:song for the bedroom playlist')
+K('knowme_lovers', 4, 'f:boldest place they have wanted to kiss me|f:wildest fantasy date|f:hottest thing I have said to them|f:thing I do that drives them wild|f:favourite spot on their neck to be kissed|f:what they would wear if no one was watching|f:what they want me to wear tonight|f:wildest compliment they have given me|f:what they think about before we kiss|f:thing they wish I did more often|f:place they want to be taken by surprise|f:naughtiest pet name they have for me|f:thing I do in the dark that they love|f:one thing they would love to try with me|f:most daring text they have sent me|f:boldest dare they would give me|f:song that makes them want me|f:thing that makes them lose control|f:thing that makes them melt in my arms|f:what they want me to whisper|f:what they like when I tease|f:favourite thing about our mornings|f:thing they secretly want me to start|f:best kiss we have had|f:what they would say if we were alone on a beach|d:like being surprised in bed|d:like it when I take the lead|d:like to be kissed on the neck|d:like it when I bite my lip|d:like it when I pull them close|d:want me to stay the night|d:like slow dancing in the kitchen|d:like it when I whisper|d:want me to be bolder|d:get weak at my touch|d:think about me during the day|h:ask for a kiss|h:react to a dare to kiss me in public|h:tease me at a party|h:wake me up on a lazy morning|h:flirt after a few drinks|h:give a goodnight kiss|h:look at me across a crowded room|t:fantasy night|t:song for a slow dance in private|t:outfit on me|t:place for a night away|t:move in a kiss|t:whisper|t:flirty dare|t:way to say good morning')
+
+// ================= IN-BETWEEN =================
+K('knowme_between', 1, 'f:favourite food|f:favourite colour|f:favourite music artist|f:favourite film|f:favourite TV show|f:favourite hobby|f:favourite sport to watch|f:favourite place in town|f:favourite time of year|f:favourite subject at school|f:favourite drink|f:favourite game|f:favourite app|f:dream job|f:dream holiday|f:dream car|f:favourite memory from childhood|f:biggest pet peeve|f:favourite weekend plan|f:first impression of me|f:thing they like about me|f:thing that annoys them about me|f:first thought when they saw me|f:type of friend they are|f:thing they notice about me|f:nickname they would give me|d:remember the first time we met|d:think we are alike|d:think we are good friends|d:think I am funny|d:think I am a good listener|d:think I am shy|d:like to try new things|d:enjoy dancing|d:like to travel|d:like to cook|h:describe me in three words|h:describe our friendship|h:introduce me to a stranger|h:spend a free day with me|h:react if I forgot their birthday|h:cheer me up|t:show we both like|t:place for a day out|t:song for a road trip|t:cuisine|t:game to play together|t:film to watch together|t:way to relax|t:dessert|t:pizza topping|t:holiday type')
+K('knowme_between', 2, 'f:biggest fear|f:biggest goal this year|f:proudest moment|f:most embarrassing story|f:thing they dislike most about themselves|f:thing they wish people knew about them|f:biggest regret|f:thing they miss from childhood|f:thing that makes them anxious|f:thing they look forward to the most|f:thing they would change about their life|f:thing that makes them feel valued|f:person they trust the most|f:thing they feel guilty about|f:thing they are saving for|f:first thing they would do with a million|f:what they would like to be remembered for|f:what makes them truly happy|f:biggest challenge they have overcome|f:what they think of me|f:what they value in a friend|f:what they dislike in a friend|f:what they would ask me for help with|f:what they would never forgive|f:what they hope for in a partner|d:trust me with a secret|d:think we could be close friends|d:think I am honest|d:worry about what others think|d:like to be in charge|d:like to be alone to recharge|d:feel comfortable around me|d:wish to change their career|d:think I am brave|d:think we should hang out more|h:react if I told them a secret|h:describe their ideal friend|h:say sorry after an argument|h:handle a hard day|h:decide on a big purchase|h:give advice to a friend|t:way to spend a quiet night|t:place to live|t:advice to give|t:quality in a friend|t:way to deal with a hard time|t:thing to learn|t:career|t:hobby to start')
+K('knowme_between', 3, 'f:type of person they fall for|f:celebrity crush|f:worst date they have had|f:best compliment they have received|f:thing that makes them blush|f:biggest turn-off|f:biggest turn-on in a person|f:first kiss story in one word|f:favourite flirty emoji|f:dream first-date spot|f:best pickup line they know|f:thing they notice first in someone attractive|f:how they flirt|f:what they think of me when I smile|f:what they would wear to a date with me|f:what they think of my style|f:what they think our chemistry is|f:what they would do on a date with me|f:what they like about my voice|f:what they think about my laugh|d:think I am attractive|d:think we have chemistry|d:like it when I compliment them|d:blush easily|d:like flirty banter|d:like surprises on a date|d:enjoy dancing with others|d:think I am a good dancer|d:think I am a flirt|d:wonder about us|h:react if I flirted with them|h:behave when someone they like walks in|h:answer a flirty text|h:react if I asked them out|h:act on a first date with me|h:tease me|t:flirty song|t:date spot|t:way to say I like you|t:outfit for a date|t:dance move|t:film for a date night|w:flirt first at a party|w:get shy first on a date|w:text first after a date|w:say it was a great night first')
+K('knowme_between', 4, 'f:wildest thing they have done at a party|f:boldest thing they have done for a dare|f:worst thing they have done while drunk|f:biggest secret they would tell me tonight|f:hottest celebrity they would date|f:daring truth they have never told|f:thing they would try if no one knew|f:boldest outfit they have worn|f:thing they find irresistible about me|f:thing they have thought about me but not said|f:what they would do if we were stuck in a lift|f:what they would do if we were alone on a beach|f:wildest dream they have had|f:thing they would do for a night with their crush|f:biggest lie they have told|f:what they think of kissing me|f:what they think of my lips|f:what they would whisper to me|f:naughtiest nickname they have for someone|f:most outrageous text they have sent|d:think about kissing me|d:find me tempting|d:flirt when drunk|d:send daring texts|d:have a secret crush on someone nearby|d:have kissed a friend|d:have snuck out at night|d:get bold after a few drinks|d:like to be teased|d:like being dared|h:react if I kissed them on the cheek|h:react to a dare to hug me for ten seconds|h:act if I whispered in their ear|h:behave if we were left alone|h:respond to a dare to kiss someone|h:wake up after a night out|t:dare|t:daring truth|t:place for a night out|t:flirty move|t:person in the room to dare|t:cocktail|t:secret to share')
+
+// Dedupe pass: remove duplicates in Know Me decks
+['knowme_friends', 'knowme_lovers', 'knowme_between'].forEach(d => [1, 2, 3, 4].forEach(g => { const s = new Set(); CV.DECKS[d][g] = CV.DECKS[d][g].filter(x => { const k = String(x).toLowerCase(); if (s.has(k)) return false; s.add(k); return true; }); }));
+})();
+
+;
+/* ---- js/content-batch16.js ---- */
+/* Content batch 16: top-ups to reach 100 per deck/grade (word packs, Herd, Flag, Know Me). Neutral wording only (no I/me). */
+(function () {
+const has = (a, x) => a.some(y => String(y).toLowerCase() === x.toLowerCase());
+const W = (pack, list) => list.split('|').map(s => s.trim()).filter(Boolean).forEach(x => { if (!has(CV.WORDS[pack], x)) CV.WORDS[pack].push(x); });
+const D = (deck, g, list) => list.split('|').map(s => s.trim()).filter(Boolean).forEach(x => { if (!has(CV.DECKS[deck][g], x)) CV.DECKS[deck][g].push(x); });
+const X = s => { const m = s.trim().match(/^([fhdt]):(.*)$/); if (!m) return s.trim(); const v = m[2].trim(); return { f: `What is the other person's ${v}?`, h: `How would the other person ${v}?`, d: `Does the other person ${v}?`, t: `Which ${v} would the other person choose?` }[m[1]]; };
+const K = (deck, g, list) => D(deck, g, list.split('|').map(X).join('|'));
+
+W('animals', 'Giraffe|Ostrich|Crow|Seal|Walrus|Otter|Beaver|Moose|Reindeer|Raccoon|Porcupine|Anteater|Armadillo|Lemur|Mongoose|Crocodile|Gecko|Salamander|Toad|Swan|Dragonfly|Grasshopper|Caterpillar|Termite|Cockroach|Stingray|Eel|Pufferfish|Clownfish|Piranha');
+W('movies', 'The Lion King 2|Frozen 2|Encanto|Zootopia|Big Hero 6|Wall-E|Brave|Tangled|Hercules|Pocahontas|Sing|Trolls|The Mask|Ghostbusters|Back to the Future|E.T.|Jaws|Terminator|Rambo|Die Hard|Taken|John Wick|Deadpool|Black Widow|Doctor Strange|Ant-Man|Guardians of the Galaxy|Aquaman|Shazam|Transformers|Kung Fu Hustle|Bad Boys|Rush Hour|Step Brothers|Bridesmaids|The Notebook|La La Land|Dirty Dancing|Grease|Mamma Mia');
+W('jobs', 'Surgeon General|Janitor|Welder|Miner|Fisherman|Sailor|Captain|Detective|Spy|Lifeguard|Zookeeper|Gardener|Florist|Jeweller|Locksmith|Shepherd|Blacksmith|Potter|Weaver|Auctioneer|Interpreter|Translator|Comedian|Poet|Sculptor|Cartoonist|Tour Guide|Travel Agent|Pest Controller|Undertaker|Anaesthetist|Neurosurgeon|Physiotherapist|Lab Technician|Ambulance Driver');
+W('places', 'Attic|Basement|Garage|Balcony|Kitchen|Bedroom|Bathroom|Lounge|Corridor|Playground|Football Pitch|Race Track|Casino|Theatre|Circus|Fairground|Amusement Park|Aquarium|Planetarium|Observatory|Lighthouse|Castle|Palace|Tent|Igloo|Cave|Bridge|Tunnel|Dam|Farmyard|Orchard|Vineyard|Border Post');
+W('actions', 'Rowing a Boat|Pulling a Rope|Pouring Tea|Cracking an Egg|Peeling a Banana|Blowing Bubbles|Blowing Out Candles|Opening a Gift|Tying Shoelaces|Putting on a Jacket|Combing Hair|Plaiting Hair|Brushing a Horse|Feeding a Baby|Rocking a Baby|Changing a Tyre|Hailing a Taxi|Hitchhiking|Pushing a Wheelbarrow|Threading a Needle|Knitting|Typing|Scrolling a Phone|Taking a Pill|Stretching|Limping|Stumbling|Sprinting|Tripping|Falling Asleep');
+W('sports', 'Water Polo|Synchronised Swimming|Canoeing|Kayaking|Speed Skating|Curling|Luge|Bobsled|Biathlon|Decathlon|Heptathlon|Relay Race|Steeplechase|Squash|Lacrosse|Softball|Rounders|Kabaddi|Capoeira|Boccia|Tchoukball|Pickleball|Padel|Beach Volleyball|Jet Skiing|Wakeboarding|Powerlifting|CrossFit|Spinning|Orienteering');
+W('food', 'Nachos|Quesadilla|Falafel|Hummus|Lasagne|Risotto|Pesto|Paella|Gnocchi|Ramen|Pad Thai|Katsu|Pho|Tempura|Brownie|Cheesecake|Trifle|Custard|Pudding|Muffin|Scone|Croissant|Baguette');
+W('movies', 'Black Mirror|Peaky Blinders|The Crown|Vikings|Lucifer|Euphoria|Wednesday|Bridgerton|Narcos|Ozark');
+W('jobs', 'Chiropractor|Optician|Orthodontist');
+K('knowme_friends', 2, 'f:biggest fear about growing up|f:biggest dream they gave up|f:thing they are most grateful for|f:hardest year of their life|d:feel lonely sometimes|d:find it hard to say no|d:worry about money|d:think they are enough|d:have a role model they never met|f:thing they would tell their younger self');
+K('knowme_friends', 3, 'f:most memorable crush story|f:best date they have ever had|f:most daring compliment they have given|f:thing they do to get noticed|f:ideal first-date outfit|d:flirt with strangers|d:believe in a love triangle|d:like being chased|d:blush when teased|d:kiss on the first date|d:have a favourite pickup line|d:dance on tables|d:wink at people|d:send the first text|d:have a type|d:like surprise dates|d:like a good-morning text|h:handle a crush who ignores them|h:behave if their ex turned up at a party|h:answer if someone asked for their number|h:react to a love letter');
+K('knowme_friends', 4, 'f:wildest rumour about them|f:craziest bet they have lost|f:worst hangover story|f:thing they did that they will never repeat|f:most daring place they have kissed someone|f:funniest drunk text|d:sneak a kiss at a party|d:have a body-count they hide|d:send a risky text to the wrong person|d:flirt with a friend\'s partner|d:skip a lecture for a date|d:have a guilty crush on a lecturer or colleague|d:have made out in public|d:make bad decisions after midnight|h:handle waking up in a stranger\'s house|h:react to being asked to kiss a stranger|h:behave in a game of spin the bottle');
+K('knowme_lovers', 1, 'f:first thing they do when they see their partner|f:best surprise their partner gave them|f:song that reminds them of their partner|f:place they first said I love you|f:best compliment their partner gave them|f:nickname they use for their partner in their head|f:thing about their partner that makes them laugh|f:most romantic thing they have done|f:thing they cannot wait to do with their partner|f:favourite hug|f:favourite way to wake up with their partner|f:favourite shared secret|f:favourite morning text|f:favourite dessert to share|f:favourite candlelit dinner dish|f:favourite cosy outfit for a date night in|d:keep old messages from their partner|d:like to hold hands on a walk|d:cry at romantic films|d:write sweet notes|d:like to cook together|d:get excited for date nights|h:surprise their partner on a regular day|h:say good morning|h:spend a free evening with their partner|h:celebrate an anniversary');
+K('knowme_lovers', 2, 'f:biggest worry about their relationship|f:thing they want to talk about more with their partner|f:quality they admire most in their partner|f:way they handle disagreements|f:way they want to be comforted|f:hardest thing to say to their partner|f:thing they are most grateful for in the relationship|f:thing they want their partner to know|f:thing they hope never changes|f:biggest sacrifice they have made|f:thing that made them trust their partner|f:biggest dream for their future home|f:biggest goal for the next five years|f:way they feel most appreciated|f:way they show love|f:thing they expect from a partner|f:least favourite argument topic|f:dream they are afraid to share|d:feel understood by their partner|d:think they communicate well|d:think they argue too much|d:miss their partner when apart|d:see a future with their partner|d:feel jealous sometimes|d:think about marriage|d:worry about losing their partner|d:feel they give more than they receive|h:say sorry after a fight|h:ask for space|h:show they care on a bad day|h:talk about a hard topic|h:support their partner\'s dreams');
+K('knowme_lovers', 3, 'f:best kiss they have had|f:thing they find irresistible in their partner|f:most flirty message they have sent|f:place they want to be kissed in public|f:thing they find sexiest about their partner\'s style|f:song that sets the mood|f:most romantic place they have been with their partner|f:thing they love most about their partner\'s voice|f:flirty nickname they have for their partner|f:thing that makes them blush most|f:perfume or cologne they love on their partner|f:best surprise date|f:favourite outfit on their partner|f:favourite place to be alone with their partner|f:dance they love sharing|f:thing their partner does that makes them weak|f:best part of a date night|f:one spot they love to be kissed|d:like when their partner teases them|d:like being kissed on the cheek|d:blush at compliments|d:like holding hands in a movie|d:like flirty texts at work|d:like their partner looking at them across a room|d:want more surprises|d:like being cuddled from behind|d:like cheeky dares|h:ask for a kiss|h:look when they are flirting|h:react to a compliment on their looks|h:tease their partner|h:greet their partner after time apart');
+K('knowme_lovers', 4, 'f:boldest thing they would do for their partner|f:wildest place they want to be with their partner|f:thing their partner does that they cannot resist|f:most daring dare they would give their partner|f:thing they want their partner to try|f:way they love to be kissed|f:thing that makes them lose their words|f:song they would pick for a slow dance in private|f:moment they most want to repeat|f:thing they whisper when they are alone with their partner|f:secret thing they want to do together|f:most memorable night with their partner|f:most unforgettable kiss|f:sweetest and boldest message they have sent|f:thing that makes them blush most in private|d:like being surprised|d:like being teased in public|d:want more spontaneous moments|d:think about their partner during the day|d:like being the first to kiss|d:like a long goodnight kiss|d:like to be dared|d:enjoy playful biting|d:like it when their partner takes charge|h:greet their partner after a night apart|h:say "come here"|h:plan a night in|h:act on a dare to kiss in public|h:tell their partner what they want|h:play along with a flirty dare|h:look at their partner at a party');
+K('knowme_between', 1, 'f:favourite thing to do at the weekend|f:favourite breakfast|f:favourite lunch|f:favourite dinner|f:favourite dessert|f:favourite fast food|f:favourite pizza topping|f:favourite band|f:favourite video game|f:favourite phone game|f:favourite movie genre|f:favourite childhood toy|f:favourite childhood cartoon|f:favourite teacher|f:favourite holiday|f:favourite country|f:favourite city|f:favourite sports team|f:favourite athlete|f:favourite celebrity|f:favourite YouTuber|f:favourite shop|f:favourite perfume or cologne|f:favourite smell|f:favourite weather|f:favourite flower|f:favourite fruit|f:favourite hobby as a child|f:first job they ever wanted|f:first concert they went to|f:first thing they bought with their own money|f:biggest laugh they had this year|f:thing they do to relax|f:thing they cannot live without|f:dream job as a kid|d:like animals|d:like swimming|d:like cooking|d:like going out|d:like staying in|d:like camping|d:like karaoke|d:like surprises|d:like trying new foods|d:like sleeping in|d:like long walks|d:like board games|d:like gym|d:like shopping|d:like to read|d:like to draw|d:like to write|d:like gossip|d:like to travel alone|h:behave when bored|h:spend their money|h:pick a movie|h:spend a rainy afternoon|h:reply to a text from a friend|h:celebrate a win|h:react to a joke|h:order a coffee|t:superpower|t:fictional world|t:animal to be|t:year to live in|t:music to study with|t:way to travel|t:drink|t:fast food');
+K('knowme_between', 2, 'f:best advice they have given|f:thing they are most grateful for|f:thing they want to improve about themselves|f:biggest dream they have|f:dream they gave up on|f:most difficult decision this year|f:hardest goodbye they have said|f:person who inspires them most|f:thing that makes them nervous|f:thing they would do with an extra hour a day|f:thing that makes them angry quickly|f:fear they have overcome|f:habit they want to break|f:thing they are saving up for|f:thing they overthink the most|f:worst day of their life|f:best day of their life|f:thing they wish they could say to someone|f:value they hold most dear|f:thing they would never compromise on|f:what they want people to say about them|d:keep secrets well|d:like deep conversations|d:feel shy in groups|d:avoid arguments|d:feel pressure to be perfect|d:enjoy being alone|d:feel proud of themselves|d:take criticism well|d:like leading|d:have a plan for the future|d:believe in second chances|d:think they are lucky|h:handle stress|h:cope when they are sad|h:celebrate a personal win|h:ask for help|h:support a friend in need|h:deal with a disappointment|h:describe their best friend');
+K('knowme_between', 3, 'f:thing they find attractive in a smile|f:thing they notice first about a stranger|f:best compliment they have given|f:most flirtatious thing they have said|f:best date idea they have|f:thing that makes them blush|f:celebrity they would swap numbers with|f:song that makes them feel flirty|f:thing they look for in a partner|f:dealbreaker in dating|f:biggest green flag in dating|f:biggest red flag in dating|f:first kiss location they would pick|f:flirt move that works on them|f:thing they love about slow dancing|f:thing they do to look good for a date|f:thing they find charming in someone|f:thing they would say to a crush|f:thing that makes them nervous on a date|f:thing they do when they like someone|f:thing a crush could do to impress them|d:believe in love at first sight|d:flirt with a smile|d:like being complimented|d:get shy around a crush|d:send heart emojis|d:like to dress up for a date|d:like dancing close|d:like a good-night text|d:have a celebrity crush|d:prefer dinner or a walk on a date|h:ask for a number|h:react to a compliment from a stranger|h:behave around a crush|h:end a date|h:text after a good date|h:dress for a first date|h:handle being rejected|t:flirty line|t:date activity|t:person to dance with|t:first-date drink|t:way to be asked out');
+K('knowme_between', 4, 'f:boldest thing they have done for fun|f:craziest night out|f:thing they would do if they had no fear|f:dare they would never take|f:dare they would love to give|f:secret they have only told one person|f:thing they have done that surprised others|f:worst decision they enjoyed|f:thing they have done and kept secret|f:thing they would do on a wild holiday|f:thing they would do if they were famous for a day|f:thing they would try once|f:risk they wish they had taken|f:thing they would confess if there were no consequences|f:thing that would make them blush most|f:wildest compliment they have given|f:wildest compliment they have received|f:most daring outfit they would wear to a party|f:thing they do when they have had too much to drink|d:like being dared|d:break rules for fun|d:flirt when they have had a drink|d:keep a naughty secret|d:have a wild side|d:believe in one-night adventures|d:sneak out sometimes|d:have a nickname they hate|d:tell lies for fun|d:take risks for love|d:lose control on the dance floor|h:answer a dare in front of friends|h:react to being kissed on the cheek|h:behave at a masked party|h:act if they won a lot of money|h:behave in a game of truth or dare|h:handle being the centre of attention|t:wild party|t:dare|t:daring truth|t:outfit for a masked ball|t:place for a late-night adventure|t:celebrity to meet');
+
+// Herd and Flag top-ups
+D('herd', 1, 'Name a kind of weather you love.|Name a number between one and ten.|Name a thing that is yellow.|Name an animal that is scary.|Name a type of pasta.');
+D('herd', 2, 'Name something people secretly do in the shower.|Name something you stalk online.|Name a lie a friend tells about money.|Name something nobody admits to being scared of.|Name something people overshare on social media.');
+D('herd', 3, 'Name a place for a second date.|Name a flirty thing to say with your eyes.|Name something romantic that costs nothing.|Name a thing that makes a kiss better.|Name a bad idea for a first date.');
+D('herd', 4, 'Name something you would only do after midnight.|Name a thing that gets you in trouble at a party.|Name the worst place to be caught kissing.');
+D('flag', 1, 'They always say good morning to everyone.|They wait for you before eating.|They always tell you when you have food on your face.|They never forget a friend\'s birthday.');
+D('flag', 2, 'They never ask about your plans.|They always make time for family.|They never admit when they are wrong.|They laugh at your pain.');
+D('flag', 3, 'They take photos of you when you are not looking.|They always put their arm around you in photos.|They get nervous around you.');
+D('flag', 4, 'They never let go when they hug you.|They love a bold dare.|They flirt with everyone at the party.');
+})();
+
+;
+/* ---- js/content-batch17.js ---- */
+/* Content batch 17: Spelling Bee general track, levels 1-10 up to ~50 words each. Format: word|definition|sentence */
+(function () {
+const S = (lv, txt) => { const a = CV.SPELL.gen[lv]; txt.trim().split('\n').forEach(l => { const [w, d, s] = l.split('|').map(x => x && x.trim()); if (w && d && s && !a.some(y => y[0].toLowerCase() === w.toLowerCase())) a.push([w, d, s]); }); };
+
+S('1', `
+apple|A round fruit that grows on trees.|She ate a red apple for lunch.
+bird|An animal with wings and feathers.|A bird sat on the fence.
+book|Pages bound together that you read.|He opened the book and began to read.
+bread|Food made from baked flour.|We bought fresh bread this morning.
+chair|A seat for one person.|Please sit on the chair.
+cloud|A white or grey shape in the sky.|A big cloud covered the sun.
+dog|A pet that barks.|The dog wagged its tail.
+door|A panel that opens and closes a room.|Please close the door.
+egg|An oval food laid by a hen.|I had an egg for breakfast.
+farm|Land where crops and animals are raised.|They live on a farm.
+fish|An animal that lives in water.|The fish swam in the pond.
+frog|A small green animal that jumps.|The frog jumped into the pond.
+game|Something you play for fun.|Let us play a game.
+girl|A young female person.|The girl waved at us.
+hand|The part at the end of your arm.|Raise your hand.
+house|A building where people live.|Their house is very big.
+jump|To push yourself off the ground.|The children love to jump.
+king|A man who rules a country.|The king wore a crown.
+lamp|A light you can switch on.|Turn on the lamp.
+milk|A white drink from cows.|He drank a glass of milk.
+moon|The bright thing seen in the night sky.|The moon is full tonight.
+nest|A bird's home.|The bird built a nest.
+park|A green place to play outdoors.|We went to the park.
+pen|A tool for writing with ink.|Write your name with a pen.
+rain|Water falling from clouds.|The rain fell all day.
+ring|A circle of metal worn on a finger.|She wore a gold ring.
+road|A path for cars.|Look both ways on the road.
+sand|Tiny grains found on a beach.|The sand was warm.
+ship|A large boat.|The ship sailed away.
+shoe|Something you wear on your foot.|Tie your shoe.
+star|A bright point of light in the night sky.|I made a wish on a star.
+sun|The star that gives us light by day.|The sun is hot today.
+table|A piece of furniture with a flat top.|Put the plate on the table.
+tree|A tall plant with a trunk.|The cat climbed the tree.
+walk|To move on foot.|We walk to school.
+water|A clear liquid we drink.|Drink more water.
+wind|Moving air.|The wind blew my hat away.
+yellow|The colour of a banana.|She wore a yellow dress.
+zebra|An animal with black and white stripes.|The zebra ran across the plain.
+happy|Feeling joy.|I am happy today.
+smile|A happy look on your face.|She gave me a big smile.
+sleep|To rest with your eyes closed.|The baby will sleep soon.
+green|The colour of grass.|The grass is green.
+`);
+S('2', `
+animal|A living creature that is not a plant.|A lion is a wild animal.
+basket|A container woven from strips.|She carried a basket of fruit.
+blanket|A warm cover for a bed.|He wrapped himself in a blanket.
+branch|An arm of a tree.|The bird sat on a branch.
+bridge|A structure built over a river.|We walked across the bridge.
+candle|A stick of wax with a flame.|She lit a candle.
+carpet|A thick covering for a floor.|The carpet is soft.
+castle|A large old building with thick walls.|The king lived in a castle.
+circle|A perfectly round shape.|Draw a circle on the page.
+coffee|A hot brown drink.|My father drinks coffee every morning.
+cousin|The child of your aunt or uncle.|My cousin visited us.
+desert|A dry place with little rain.|The desert is very hot.
+dinner|The main meal of the evening.|Dinner is ready.
+doctor|A person who treats sick people.|The doctor checked my throat.
+dragon|A mythical fire-breathing creature.|The dragon flew over the hill.
+engine|A machine that makes things move.|The car engine is loud.
+flower|The colourful part of a plant.|She picked a flower.
+forest|A large area full of trees.|We walked in the forest.
+garden|A place where plants are grown.|The garden is full of roses.
+guitar|A musical instrument with strings.|He plays the guitar.
+honey|A sweet food made by bees.|I like honey on my toast.
+island|Land surrounded by water.|They sailed to an island.
+jacket|A short coat.|Put on your jacket.
+kitchen|A room for cooking.|Mum is in the kitchen.
+ladder|Steps you climb to reach high places.|He climbed the ladder.
+lemon|A sour yellow fruit.|Add a slice of lemon.
+market|A place to buy and sell goods.|We shopped at the market.
+monkey|An animal that climbs trees.|The monkey ate a banana.
+mother|A female parent.|My mother is a nurse.
+orange|A round citrus fruit.|I peeled an orange.
+pencil|A tool for writing or drawing.|Sharpen your pencil.
+pillow|A soft cushion for your head.|He rested on a pillow.
+pocket|A small bag sewn into clothes.|Keep it in your pocket.
+rabbit|A small animal with long ears.|The rabbit hopped away.
+river|A large stream of water.|The river runs to the sea.
+school|A place where children learn.|I walk to school.
+spoon|A tool for eating soup.|Use a spoon for the soup.
+summer|The hottest season.|We swim in summer.
+teacher|A person who helps you learn.|My teacher is kind.
+thunder|The loud noise after lightning.|Thunder shook the house.
+tiger|A big striped wild cat.|The tiger roared.
+window|An opening in a wall with glass.|Open the window.
+winter|The coldest season.|It snows in winter.
+yellow|The colour of the sun.|The sunflower is yellow.
+`);
+S('3', `
+accident|An unexpected event that causes harm.|The accident blocked the road.
+address|The details of where someone lives.|Write your address here.
+alarm|A sound that warns of danger or wakes you.|The alarm rang at six.
+beauty|The quality of being lovely to look at.|We admired the beauty of the sunset.
+believe|To think something is true.|I believe you.
+biscuit|A small, hard, baked snack.|He dipped a biscuit in tea.
+bottle|A container for liquids.|Fill the bottle with water.
+bubble|A thin ball of soap and air.|The child blew a bubble.
+captain|The leader of a team or ship.|The captain steered the ship.
+chicken|A bird kept for eggs and meat.|We had roast chicken.
+chimney|A pipe for smoke to leave a house.|Smoke rose from the chimney.
+choose|To pick from several things.|You may choose one sweet.
+clever|Quick to learn and understand.|She is a clever girl.
+comfort|A feeling of being at ease.|The blanket gave him comfort.
+country|A nation with its own government.|Zambia is a country in Africa.
+crowd|A large group of people together.|A crowd gathered at the gate.
+curtain|Cloth that covers a window.|She drew the curtain.
+danger|A chance of harm.|There is danger ahead.
+different|Not the same.|The twins look different.
+disease|An illness.|The nurse studied the disease.
+double|Twice as much.|I ordered a double portion.
+dream|Pictures in your mind while sleeping.|I had a strange dream.
+energy|Strength to do things.|Children have lots of energy.
+enough|As much as needed.|We have enough food.
+famous|Known by many people.|She is a famous singer.
+february|The second month of the year.|February is a short month.
+finger|One of the parts at the end of your hand.|He pointed his finger.
+friend|A person you like and trust.|She is my best friend.
+giant|An enormously large being.|The giant stepped over the hill.
+ground|The earth's surface.|He sat on the ground.
+healthy|In good condition of body.|Eat fruit to stay healthy.
+journey|A trip from one place to another.|The journey took three hours.
+kitten|A baby cat.|The kitten played with string.
+language|A system of words people use to speak.|English is a language.
+library|A place where books are kept.|I borrowed a book from the library.
+listen|To pay attention to sound.|Listen to the teacher.
+machine|A device that does work.|The machine washes clothes.
+minute|Sixty seconds.|Wait one minute.
+mountain|A very high hill.|They climbed the mountain.
+neighbour|A person who lives next to you.|Our neighbour is friendly.
+parent|A mother or father.|Ask your parent for help.
+people|Human beings.|Many people came to the party.
+`);
+S('4', `
+absence|The state of being away.|His absence was noticed.
+achieve|To succeed in doing something.|She worked hard to achieve her goal.
+adventure|An exciting experience.|They went on an adventure.
+ambulance|A vehicle that carries sick people.|The ambulance reached the hospital.
+announce|To say something publicly.|The head will announce the winners.
+appetite|A desire for food.|The walk gave me an appetite.
+arrange|To put things in order.|Arrange the books on the shelf.
+athlete|A person who is good at sports.|The athlete won a medal.
+audience|People who watch a show.|The audience clapped loudly.
+balance|Keeping steady without falling.|She kept her balance on the beam.
+calendar|A chart showing days and months.|Mark the date on the calendar.
+cemetery|A place where the dead are buried.|They visited the cemetery.
+challenge|A test of ability.|The climb was a challenge.
+character|A person in a story.|The main character was brave.
+chemistry|The science of substances.|Chemistry is my favourite subject.
+column|A tall vertical pillar.|A column held up the roof.
+committee|A group chosen to make decisions.|The committee met on Friday.
+courage|Bravery in facing danger.|It takes courage to speak up.
+creature|Any living being.|A strange creature hid in the cave.
+curious|Eager to know or learn.|The cat was curious.
+decision|A choice made after thought.|It was a hard decision.
+delicious|Having a very pleasant taste.|The cake was delicious.
+describe|To tell what something is like.|Describe your house.
+determine|To find out exactly.|Doctors determine the cause of illness.
+eighth|Number eight in a series.|He came eighth in the race.
+embarrass|To make someone feel awkward.|Do not embarrass her.
+encourage|To give support or hope.|Teachers encourage students.
+envelope|A paper cover for a letter.|She sealed the envelope.
+excellent|Extremely good.|You did an excellent job.
+exercise|Activity for health.|I exercise every morning.
+familiar|Well known to you.|The song sounded familiar.
+fashion|The style of clothes now popular.|She follows fashion.
+frighten|To make afraid.|Loud noises frighten the dog.
+generous|Willing to give freely.|He is generous to others.
+guard|A person who protects something.|A guard stood at the gate.
+height|How tall something is.|Measure your height.
+honest|Truthful.|Be honest with me.
+imagine|To picture in your mind.|Imagine a world without cars.
+interest|A feeling of wanting to know more.|He has an interest in music.
+knowledge|What you know from learning.|Reading adds to your knowledge.
+leisure|Free time.|She reads in her leisure.
+lightning|A flash of light in a storm.|Lightning lit up the sky.
+neighbourhood|The area around where you live.|It is a quiet neighbourhood.
+opinion|What you think about something.|I value your opinion.
+`);
+S('5', `
+ancient|Very old.|The ancient temple was in ruins.
+anxious|Worried or uneasy.|He felt anxious before the exam.
+apparent|Clearly seen or understood.|It was apparent that she was tired.
+argument|A heated discussion.|They had an argument about money.
+audible|Able to be heard.|Her voice was barely audible.
+bargain|Something bought cheaply.|The shoes were a bargain.
+boundary|A line that marks a limit.|The fence marks the boundary.
+brilliant|Very bright or clever.|She had a brilliant idea.
+campaign|An organised series of actions.|They ran a health campaign.
+category|A group of similar things.|Put it in the right category.
+ceiling|The upper surface of a room.|A fan hung from the ceiling.
+colleague|A person you work with.|My colleague helped me.
+competent|Having the needed skill.|She is a competent driver.
+conscience|The sense of right and wrong.|His conscience troubled him.
+convenient|Easy and suitable.|The shop is convenient.
+criticism|Pointing out faults.|He took the criticism well.
+decorate|To make something look nice.|They decorate the hall.
+definite|Clear and certain.|We need a definite answer.
+dependent|Relying on another.|A baby is dependent on its mother.
+desperate|Having lost hope.|He was desperate for help.
+dictionary|A book of words and meanings.|Check it in the dictionary.
+disappear|To vanish from sight.|The magician made a coin disappear.
+discipline|Training to obey rules.|The team has strong discipline.
+economy|The system of a country's money.|The economy is growing.
+efficient|Working well without waste.|The new machine is efficient.
+emergency|A sudden and serious situation.|Call 999 in an emergency.
+encyclopedia|A book with information on many subjects.|He looked it up in an encyclopedia.
+environment|The natural world around us.|We must protect the environment.
+equipment|The tools needed for a job.|The gym has new equipment.
+essential|Absolutely necessary.|Water is essential for life.
+exaggerate|To make something seem bigger.|Do not exaggerate the story.
+exhausted|Very tired.|The runners were exhausted.
+experience|Knowledge gained by doing.|He has years of experience.
+fascinate|To attract strongly.|Space fascinates me.
+foreign|From another country.|She speaks a foreign language.
+fortunate|Lucky.|We were fortunate to win.
+government|The group that rules a country.|The government built a new road.
+grateful|Feeling thankful.|I am grateful for your help.
+guarantee|A promise that something will happen.|The shop gave a guarantee.
+harass|To trouble repeatedly.|Do not harass your classmates.
+hospital|A place where sick people are treated.|He was taken to hospital.
+hygiene|Habits that keep you clean.|Good hygiene prevents illness.
+immediate|Happening at once.|We need immediate help.
+`);
+S('6', `
+absolute|Complete and total.|He has absolute trust in her.
+accommodate|To provide space for.|The hotel can accommodate fifty guests.
+accumulate|To gather over time.|Dust began to accumulate.
+acquaintance|A person you know slightly.|He is only an acquaintance.
+acquire|To get or obtain.|She hopes to acquire new skills.
+advertisement|A public notice promoting something.|I saw the advertisement on TV.
+aggressive|Ready to attack.|The dog looked aggressive.
+ambiguous|Having more than one meaning.|The answer was ambiguous.
+anonymous|Of unknown name.|An anonymous donor gave money.
+apologise|To say sorry.|You should apologise.
+appreciate|To value highly.|I appreciate your help.
+assassinate|To murder a leader.|They plotted to assassinate the king.
+authority|The power to give orders.|The police have authority.
+awkward|Clumsy or uncomfortable.|It was an awkward silence.
+beneficial|Producing good results.|Exercise is beneficial.
+bureaucracy|A system of rigid official rules.|The bureaucracy delayed the permit.
+calculate|To work out using numbers.|Calculate the total cost.
+catastrophe|A sudden great disaster.|The flood was a catastrophe.
+cautious|Careful to avoid danger.|Be cautious on the road.
+circumstance|A condition connected with an event.|Under the circumstances, we left.
+collaborate|To work together.|Scientists collaborate on research.
+commemorate|To remember with a ceremony.|We commemorate Independence Day.
+compatible|Able to exist together.|The two devices are compatible.
+conscientious|Careful and thorough.|She is a conscientious student.
+consequence|A result of an action.|Every choice has a consequence.
+controversy|A public disagreement.|The decision caused controversy.
+correspond|To exchange letters.|They correspond every month.
+deceive|To mislead on purpose.|He tried to deceive us.
+deficit|A shortage of money.|The company has a deficit.
+demonstrate|To show clearly.|The teacher will demonstrate the experiment.
+desperation|A state of hopelessness.|He acted out of desperation.
+dilemma|A hard choice between two options.|She faced a dilemma.
+disastrous|Causing great damage.|The flood was disastrous.
+distinguish|To tell apart.|I cannot distinguish the twins.
+eloquent|Fluent and persuasive in speech.|He gave an eloquent speech.
+embarrassment|A feeling of shame.|Her face showed embarrassment.
+enthusiasm|Great eagerness.|They showed enthusiasm.
+exhilarating|Making one feel excited.|The ride was exhilarating.
+fluctuate|To rise and fall irregularly.|Prices fluctuate daily.
+fundamental|Forming the basis.|Honesty is fundamental.
+gratitude|The quality of being thankful.|She showed gratitude.
+hierarchy|A ranking system.|The army has a clear hierarchy.
+hypocrite|A person who does not practise what they preach.|Do not be a hypocrite.
+`);
+S('7', `
+abbreviation|A shortened form of a word.|Dr is an abbreviation for doctor.
+accessible|Easy to reach.|The building is wheelchair accessible.
+acknowledge|To accept as true.|He did not acknowledge his mistake.
+adolescent|A young person between child and adult.|The adolescent grew rapidly.
+affluent|Wealthy.|They live in an affluent suburb.
+alleviate|To make less severe.|Medicine can alleviate pain.
+ambassador|An official representing a country.|The ambassador met the president.
+analogy|A comparison to explain something.|He used an analogy to explain.
+anecdote|A short amusing story.|She told an anecdote.
+apprehensive|Anxious about the future.|He felt apprehensive.
+arbitrary|Based on random choice.|The rule seems arbitrary.
+auxiliary|Providing extra support.|An auxiliary engine started.
+benevolent|Kind and generous.|A benevolent donor helped the school.
+bewilder|To confuse completely.|The maze will bewilder you.
+bureau|An office or a desk.|The tourist bureau was closed.
+camouflage|Disguise that blends with surroundings.|The chameleon uses camouflage.
+candidate|A person seeking a job or office.|The candidate gave a speech.
+cemetery|A burial ground.|They laid flowers at the cemetery.
+chronological|In the order that things happened.|List events in chronological order.
+coincidence|A chance occurrence of similar events.|It was a pure coincidence.
+compromise|An agreement where each side gives something.|They reached a compromise.
+conscious|Awake and aware.|The patient was conscious.
+contemporary|Belonging to the same time.|He enjoys contemporary art.
+corroborate|To confirm with evidence.|A witness will corroborate the story.
+credible|Believable.|The witness seemed credible.
+deteriorate|To become worse.|His health began to deteriorate.
+diligent|Hard-working and careful.|A diligent student passes.
+discrepancy|A difference between things that should match.|There is a discrepancy in the accounts.
+eligible|Qualified to take part.|You are eligible to vote.
+embellish|To make more attractive with details.|She tends to embellish stories.
+ephemeral|Lasting for a very short time.|The joy was ephemeral.
+equilibrium|A state of balance.|The seesaw reached equilibrium.
+exuberant|Full of lively energy.|The exuberant crowd cheered.
+facilitate|To make easier.|Technology can facilitate learning.
+flamboyant|Brightly showy.|He wore a flamboyant jacket.
+fraudulent|Dishonest and illegal.|They ran a fraudulent scheme.
+gregarious|Fond of company.|She is a gregarious person.
+hazardous|Risky.|The road was hazardous in the rain.
+impeccable|Faultless.|Her manners are impeccable.
+incentive|Something that encourages action.|A bonus is a good incentive.
+indispensable|Absolutely necessary.|He is indispensable to the team.
+jeopardy|Danger of loss or harm.|The project is in jeopardy.
+`);
+S('8', `
+acquiesce|To accept without protest.|She had to acquiesce to the plan.
+alacrity|Brisk eagerness.|He accepted with alacrity.
+altruistic|Unselfishly concerned for others.|An altruistic nurse worked for free.
+ambivalent|Having mixed feelings.|She felt ambivalent about moving.
+amenable|Open to suggestion.|He was amenable to change.
+antagonist|A person who opposes another.|The antagonist plotted against the hero.
+arduous|Needing great effort.|It was an arduous climb.
+articulate|Able to express ideas clearly.|She is an articulate speaker.
+audacious|Showing a bold willingness to take risks.|It was an audacious plan.
+belligerent|Hostile and aggressive.|The belligerent drunk was removed.
+benign|Gentle or not harmful.|The tumour was benign.
+capricious|Given to sudden changes of mood.|The weather is capricious.
+censorship|Suppression of material seen as unacceptable.|The film faced censorship.
+circumvent|To find a way around.|They tried to circumvent the rule.
+clandestine|Kept secret.|They held a clandestine meeting.
+cognizant|Aware.|He was cognizant of the risks.
+condescending|Showing a patronising attitude.|His tone was condescending.
+connoisseur|An expert judge of quality.|She is a wine connoisseur.
+conundrum|A confusing problem.|The riddle was a conundrum.
+cumbersome|Large and heavy to carry.|The machine is cumbersome.
+cynical|Distrustful of human sincerity.|He grew cynical.
+debilitating|Making very weak.|A debilitating illness kept him in bed.
+deference|Humble respect.|He bowed in deference.
+dichotomy|A division into two opposing parts.|There is a dichotomy between rich and poor.
+disparity|A great difference.|There is a disparity in wages.
+ebullient|Cheerful and full of energy.|She was ebullient after winning.
+egregious|Outstandingly bad.|It was an egregious error.
+ephemeral|Short-lived.|Fame can be ephemeral.
+exacerbate|To make a problem worse.|Rain will exacerbate the flooding.
+fastidious|Very attentive to detail.|She is fastidious about hygiene.
+fortuitous|Happening by lucky chance.|It was a fortuitous meeting.
+garrulous|Excessively talkative.|The garrulous guest talked for hours.
+idiosyncrasy|A peculiar habit.|Whistling is his idiosyncrasy.
+impetuous|Acting without thought.|The impetuous boy jumped in.
+inadvertent|Not done on purpose.|It was an inadvertent mistake.
+incessant|Continuing without pause.|The incessant rain flooded the road.
+lackadaisical|Lacking enthusiasm.|His work was lackadaisical.
+loquacious|Talkative.|The loquacious host kept chatting.
+magnanimous|Generous in forgiving.|She was magnanimous in victory.
+meticulous|Showing great attention to detail.|He is a meticulous worker.
+nonchalant|Calm and casual.|She seemed nonchalant.
+`);
+S('9', `
+abstemious|Moderate in eating and drinking.|He led an abstemious life.
+acrimonious|Bitter in tone.|The divorce was acrimonious.
+adulation|Excessive praise.|The star enjoyed the adulation.
+ameliorate|To make better.|Aid will ameliorate the suffering.
+anachronism|Something out of its time.|A phone in a medieval film is an anachronism.
+antediluvian|Ancient beyond measure.|He holds antediluvian views.
+apocryphal|Of doubtful authenticity.|The story is apocryphal.
+approbation|Approval.|She sought the approval of the judges.
+ascetic|Practising severe self-discipline.|The monk led an ascetic life.
+assiduous|Showing great care and effort.|She was an assiduous student.
+avuncular|Kind like an uncle.|He gave avuncular advice.
+bellicose|Eager to fight.|The leader's tone was bellicose.
+bucolic|Relating to the countryside.|They lived in a bucolic village.
+cacophony|A harsh mixture of sounds.|A cacophony of horns filled the street.
+cantankerous|Bad-tempered and argumentative.|The old man was cantankerous.
+capitulate|To surrender.|The army had to capitulate.
+circumlocution|Using many words where few would do.|His circumlocution annoyed us.
+clairvoyant|Able to see the future.|The clairvoyant read her palm.
+corpulent|Fat.|The corpulent king ate heartily.
+curmudgeon|A bad-tempered person.|The curmudgeon yelled at kids.
+dearth|A scarcity.|There is a dearth of nurses.
+decorum|Proper behaviour.|Maintain decorum in class.
+deleterious|Harmful.|Smoking has a deleterious effect.
+denouement|The final outcome of a story.|The denouement was a surprise.
+desultory|Lacking a plan.|He made desultory conversation.
+diaphanous|Light and transparent.|She wore a diaphanous scarf.
+diffident|Shy and lacking confidence.|He was diffident about speaking.
+ebullience|Cheerful enthusiasm.|Her ebullience was infectious.
+effervescent|Giving off bubbles; lively.|The drink was effervescent.
+equivocal|Open to more than one interpretation.|His answer was equivocal.
+erudite|Having great knowledge.|The professor was erudite.
+fastidious|Hard to please.|He is fastidious about food.
+fecund|Highly fertile.|The fecund soil produced crops.
+felicitous|Well chosen.|It was a felicitous remark.
+gossamer|A very light, thin material.|The spider's web was gossamer.
+grandiloquent|Pompous in language.|His grandiloquent speech bored them.
+harangue|A long angry speech.|The coach delivered a harangue.
+iconoclast|A person who attacks beliefs.|The iconoclast challenged tradition.
+imbroglio|A confused situation.|The deal became an imbroglio.
+impecunious|Having little money.|The impecunious student walked home.
+inchoate|Just begun and undeveloped.|The plan was still inchoate.
+insouciant|Casually unconcerned.|He gave an insouciant shrug.
+`);
+S('10', `
+abecedarian|Relating to the alphabet.|She wrote an abecedarian poem.
+acquisitive|Eager to gain possessions.|The acquisitive tycoon bought everything.
+alembic|A refining apparatus.|The alembic bubbled over the flame.
+anathema|Something one strongly dislikes.|Waste is anathema to her.
+apotheosis|The highest point of development.|The film was the apotheosis of his career.
+bildungsroman|A novel about a person's growth.|She wrote a bildungsroman.
+blandishment|A flattering statement used to persuade.|He resisted the blandishments.
+cavalcade|A procession of riders.|A cavalcade passed through town.
+chiaroscuro|Contrast of light and dark in art.|The painter used chiaroscuro.
+chicanery|Trickery.|The lawyer used chicanery.
+contumely|Insolent insults.|He bore the contumely quietly.
+defenestration|The act of throwing out of a window.|The film showed a defenestration.
+diaspora|People scattered from their homeland.|The Jewish diaspora is widespread.
+echelon|A level in an organisation.|He rose to the top echelon.
+effulgent|Shining brightly.|An effulgent sun rose.
+eleemosynary|Relating to charity.|It was an eleemosynary gift.
+enervate|To drain of energy.|The heat can enervate you.
+epistolary|Written as letters.|It is an epistolary novel.
+equanimity|Calmness under stress.|She faced it with equanimity.
+euphemism|A mild word for something unpleasant.|"Passed away" is a euphemism.
+exculpate|To clear from blame.|The evidence will exculpate him.
+fuliginous|Sooty.|The fuliginous chimney was black.
+gnomic|Expressed in short wise sayings.|Her gnomic remarks puzzled us.
+hegemony|Dominance of one group over others.|The empire held hegemony.
+heterogeneous|Made up of different parts.|A heterogeneous crowd gathered.
+hubris|Excessive pride.|His hubris led to his fall.
+idiosyncratic|Peculiar to one person.|He has an idiosyncratic style.
+ineffable|Too great to be expressed.|She felt ineffable joy.
+juxtaposition|Placing two things side by side.|The juxtaposition was striking.
+kaleidoscopic|Constantly changing in colour.|The kaleidoscopic display amazed us.
+lugubrious|Looking sad and dismal.|He had a lugubrious face.
+mellifluous|Sweet-sounding.|She has a mellifluous voice.
+misanthrope|A person who dislikes humankind.|The misanthrope lived alone.
+obsequious|Obedient to excess.|The waiter was obsequious.
+pellucid|Clear.|The water was pellucid.
+perspicacious|Having keen insight.|The perspicacious judge saw the truth.
+quixotic|Extremely idealistic.|It was a quixotic quest.
+recalcitrant|Resisting authority.|The recalcitrant student was kept in.
+sesquipedalian|Using long words.|His sesquipedalian style was tiresome.
+surreptitious|Done secretly.|She took a surreptitious glance.
+ubiquitous|Present everywhere.|Phones are ubiquitous.
+`);
+})();
+
+;
+/* ---- js/content-batch18.js ---- */
+/* Content batch 18: Spelling Bee med-school track, levels 1-10 up to ~50 words each. Format: word|definition|sentence */
+(function () {
+const S = (lv, txt) => { const a = CV.SPELL.med[lv]; txt.trim().split('\n').forEach(l => { const [w, d, s] = l.split('|').map(x => x && x.trim()); if (w && d && s && !a.some(y => y[0].toLowerCase() === w.toLowerCase())) a.push([w, d, s]); }); };
+
+S('1', `
+heart|The organ that pumps blood.|The heart beats about seventy times a minute.
+lung|An organ used for breathing.|Smoking damages the lung.
+brain|The organ that controls the body.|The brain sends signals along nerves.
+bone|A hard part of the skeleton.|He broke a bone in his arm.
+blood|The red fluid in the body.|Blood carries oxygen.
+skin|The outer covering of the body.|Skin protects us from germs.
+nurse|A person who cares for patients.|The nurse took my temperature.
+fever|A high body temperature.|The child had a fever.
+cough|To push air out of the throat noisily.|A cough can spread germs.
+pill|A small tablet of medicine.|Take one pill after meals.
+ward|A room in a hospital.|She works in the children's ward.
+pulse|The beat of the heart felt in the wrist.|The nurse checked his pulse.
+rib|A curved bone in the chest.|He cracked a rib.
+skull|The bones of the head.|The skull protects the brain.
+nerve|A fibre that carries messages.|A nerve carries pain signals.
+throat|The passage at the back of the mouth.|My throat is sore.
+cell|The smallest unit of a living thing.|Every cell has a nucleus.
+germ|A tiny living thing that causes disease.|Wash your hands to kill germs.
+wound|An injury to the body.|She cleaned the wound.
+vein|A tube that carries blood to the heart.|Blood flows through a vein.
+joint|A place where two bones meet.|The knee is a joint.
+muscle|Tissue that makes the body move.|Exercise builds muscle.
+tooth|A hard white part in the mouth.|He lost a tooth.
+spine|The backbone.|Keep your spine straight.
+stomach|The organ that digests food.|My stomach hurts.
+kidney|An organ that cleans the blood.|He has one healthy kidney.
+liver|A large organ that filters the blood.|The liver makes bile.
+clinic|A place where outpatients are treated.|She visited the clinic.
+dose|A measured amount of medicine.|Do not take a double dose.
+sneeze|A sudden noisy blast of air from the nose.|She started to sneeze.
+bandage|A strip of cloth to cover a wound.|He wrapped a bandage round his knee.
+cast|A hard covering to protect a broken bone.|She wore a cast for six weeks.
+cure|To make someone well again.|Rest can cure a cold.
+rash|Red spots on the skin.|The baby had a rash.
+sleep|The body's rest.|Good sleep keeps you healthy.
+vaccine|Medicine that protects from a disease.|The vaccine prevents measles.
+breath|Air taken in and let out.|Take a deep breath.
+tonsil|A small gland at the back of the throat.|He had his tonsil removed.
+pain|An uncomfortable feeling from injury.|She felt pain in her leg.
+medicine|A drug used to treat illness.|Take your medicine.
+surgeon|A doctor who operates.|The surgeon washed her hands.
+ankle|The joint between foot and leg.|He twisted his ankle.
+elbow|The joint of the arm.|She bent her elbow.
+`);
+S('2', `
+abdomen|The part of the body containing the stomach.|He felt pain in his abdomen.
+allergy|A reaction to a harmless substance.|She has a peanut allergy.
+antibiotic|A drug that kills bacteria.|The doctor prescribed an antibiotic.
+appendix|A small tube attached to the large intestine.|He had his appendix removed.
+artery|A vessel carrying blood from the heart.|The artery was blocked.
+bacteria|Tiny single-celled organisms.|Some bacteria cause disease.
+bladder|The organ that stores urine.|The bladder holds urine.
+cancer|A disease of uncontrolled cell growth.|The cancer was found early.
+capsule|A small container holding a dose of medicine.|She swallowed a capsule.
+cartilage|Flexible tissue in joints.|The cartilage in his knee was torn.
+chronic|Lasting a long time.|He has chronic back pain.
+colon|The large intestine.|The colon absorbs water.
+diabetes|A condition of high blood sugar.|Insulin treats diabetes.
+digest|To break down food.|The stomach helps digest food.
+dizzy|Feeling unsteady.|She felt dizzy.
+fracture|A break in a bone.|The X-ray showed a fracture.
+gland|An organ that makes substances for the body.|The thyroid is a gland.
+hormone|A chemical messenger in the body.|Insulin is a hormone.
+immune|Protected from disease.|Vaccines make us immune.
+infant|A very young baby.|The infant slept soundly.
+infection|Invasion of the body by germs.|The wound had an infection.
+inhale|To breathe in.|Inhale slowly.
+injection|Medicine put in with a needle.|He had an injection.
+insulin|A hormone that controls sugar.|She takes insulin.
+intestine|The long tube for digesting food.|The small intestine absorbs nutrients.
+lymph|A clear fluid in the body's defence system.|Lymph travels through vessels.
+malaria|A disease spread by mosquitoes.|Malaria is common in Africa.
+nausea|A feeling of wanting to vomit.|She felt nausea in the car.
+oxygen|The gas we need to breathe.|Blood carries oxygen.
+patient|A person receiving medical care.|The patient was calm.
+pharmacy|A place where medicines are sold.|She went to the pharmacy.
+physician|A medical doctor.|The physician examined him.
+plasma|The liquid part of blood.|Plasma carries cells.
+pneumonia|An infection of the lungs.|He was treated for pneumonia.
+pregnant|Carrying an unborn baby.|She is six months pregnant.
+prescription|A doctor's written order for medicine.|He picked up his prescription.
+pupil|The dark centre of the eye.|The pupil gets smaller in bright light.
+retina|The layer at the back of the eye.|The retina senses light.
+saliva|The liquid in the mouth.|Saliva begins digestion.
+sprain|An injury to a ligament.|He had a sprain in his ankle.
+stitch|A thread used to close a wound.|The wound needed a stitch.
+symptom|A sign of illness.|A cough is a symptom of a cold.
+tendon|A cord joining muscle to bone.|He tore a tendon.
+thermometer|A tool to measure temperature.|Put the thermometer under your tongue.
+`);
+S('3', `
+anaemia|A shortage of red blood cells.|Iron helps prevent anaemia.
+anaesthetic|A drug that causes loss of feeling.|The patient was given an anaesthetic.
+antibody|A protein that fights germs.|The body produces an antibody.
+asthma|A condition causing difficulty in breathing.|Asthma can be triggered by dust.
+biopsy|Removal of a small tissue sample.|The biopsy confirmed it was benign.
+bronchus|One of two main air tubes in the lungs.|The bronchus carries air.
+cardiac|Relating to the heart.|He suffered cardiac arrest.
+cholera|A disease from dirty water.|Cholera spreads quickly in floods.
+cornea|The clear front of the eye.|The cornea was scratched.
+cranium|The skull.|The cranium protects the brain.
+dermatitis|Inflammation of the skin.|Dermatitis made her skin itch.
+diagnosis|Identifying an illness.|The diagnosis was clear.
+dialysis|Treatment that filters blood.|The patient needs dialysis.
+diarrhoea|Frequent loose stools.|Diarrhoea can cause dehydration.
+embryo|An early stage of an unborn baby.|The embryo grows rapidly.
+epilepsy|A condition causing seizures.|She has epilepsy.
+femur|The thigh bone.|The femur is the longest bone.
+fibula|The thin bone in the lower leg.|He broke his fibula.
+glucose|A simple sugar in blood.|Glucose gives energy.
+haemoglobin|The red protein in blood.|Haemoglobin carries oxygen.
+hepatitis|Inflammation of the liver.|Hepatitis is caused by a virus.
+hernia|A part of an organ pushing through a wall.|He had a hernia repaired.
+humerus|The bone of the upper arm.|The humerus connects to the shoulder.
+hypertension|High blood pressure.|Hypertension raises stroke risk.
+jaundice|Yellowing of the skin.|The baby had jaundice.
+larynx|The voice box.|The larynx holds the vocal cords.
+ligament|Tissue connecting bone to bone.|A torn ligament is painful.
+measles|A contagious viral disease with a rash.|Measles is prevented by vaccination.
+meningitis|Inflammation of the brain's covering.|Meningitis needs urgent treatment.
+oesophagus|The tube from mouth to stomach.|Food travels down the oesophagus.
+pancreas|A gland that makes insulin.|The pancreas aids digestion.
+paralysis|Loss of the ability to move.|The stroke caused paralysis.
+pelvis|The bones of the hip.|The pelvis supports the spine.
+placebo|A harmless pill used in tests.|Half the group received a placebo.
+pleura|The membrane around the lungs.|The pleura was inflamed.
+radius|A bone in the forearm.|He fractured his radius.
+rectum|The end part of the large intestine.|The rectum stores waste.
+scapula|The shoulder blade.|The scapula is a flat bone.
+sternum|The breastbone.|The ribs join the sternum.
+stroke|A sudden loss of brain function.|She recovered from a stroke.
+thyroid|A gland in the neck.|The thyroid controls metabolism.
+tibia|The shin bone.|The tibia bears weight.
+trachea|The windpipe.|Air passes through the trachea.
+ulcer|A sore on the skin or stomach lining.|He had a stomach ulcer.
+`);
+S('4', `
+abscess|A swollen area filled with pus.|The dentist drained the abscess.
+acute|Having a sudden severe onset.|He had acute chest pain.
+alveolus|A tiny air sac in the lung.|Gas exchange occurs in an alveolus.
+aneurysm|A bulge in a blood vessel wall.|The aneurysm burst.
+angina|Chest pain from poor blood flow to the heart.|Angina worsens with effort.
+antiseptic|A substance that prevents infection.|She applied an antiseptic.
+aorta|The main artery of the body.|The aorta leaves the heart.
+arthritis|Inflammation of the joints.|Arthritis made his knees swell.
+bilirubin|A yellow pigment from broken red cells.|High bilirubin causes jaundice.
+bronchitis|Inflammation of the bronchi.|Bronchitis causes a persistent cough.
+catheter|A thin tube inserted into the body.|A catheter drained the bladder.
+cerebellum|The part of the brain controlling balance.|The cerebellum coordinates movement.
+cervical|Relating to the neck or cervix.|He wore a cervical collar.
+clavicle|The collarbone.|He broke his clavicle.
+coccyx|The tailbone.|The coccyx is at the end of the spine.
+cochlea|The spiral cavity of the inner ear.|The cochlea helps us hear.
+concussion|A brain injury from a blow.|The player had a concussion.
+cyanosis|A bluish tint to the skin from low oxygen.|The baby showed cyanosis.
+diaphragm|The muscle used in breathing.|The diaphragm contracts when we inhale.
+duodenum|The first part of the small intestine.|Bile enters the duodenum.
+eczema|A skin condition with itchy patches.|Eczema flared up in winter.
+embolism|A blockage by a clot or air bubble.|A pulmonary embolism is serious.
+endocrine|Relating to hormone glands.|The endocrine system produces hormones.
+epidermis|The outer layer of skin.|The epidermis sheds cells.
+gastric|Relating to the stomach.|She had gastric pain.
+glaucoma|A disease raising pressure in the eye.|Glaucoma can cause blindness.
+haemorrhage|Heavy bleeding.|The haemorrhage was severe.
+hypoglycaemia|Low blood sugar.|Hypoglycaemia caused dizziness.
+ileum|The last part of the small intestine.|The ileum absorbs vitamin B12.
+inflammation|Redness and swelling from injury.|Ice reduces inflammation.
+laparoscopy|Surgery through small cuts using a camera.|The surgeon performed a laparoscopy.
+leukaemia|Cancer of the blood cells.|He was treated for leukaemia.
+migraine|A severe recurring headache.|A migraine kept her in bed.
+oedema|Swelling caused by fluid.|Oedema affected both ankles.
+patella|The kneecap.|He dislocated his patella.
+peritoneum|The lining of the abdomen.|The peritoneum was inflamed.
+pharynx|The throat behind the mouth.|Food passes through the pharynx.
+phlebotomy|Taking blood from a vein.|The nurse performed phlebotomy.
+platelet|A blood cell that helps it clot.|A low platelet count causes bruising.
+psoriasis|A skin disease with scaly patches.|Psoriasis can be hereditary.
+sciatica|Pain along the sciatic nerve.|Sciatica shot down his leg.
+sepsis|A life-threatening response to infection.|Sepsis needs urgent antibiotics.
+tachycardia|A fast heart rate.|Fever can cause tachycardia.
+tuberculosis|A bacterial lung infection.|Tuberculosis is treated with several drugs.
+`);
+S('5', `
+adrenaline|A hormone released in stress.|Adrenaline raised her pulse.
+amniotic|Relating to the fluid around a foetus.|The amniotic sac broke.
+anterior|Located at the front.|The anterior wall of the heart was damaged.
+atrium|An upper chamber of the heart.|Blood enters the right atrium.
+auscultation|Listening to body sounds.|Auscultation revealed a murmur.
+bradycardia|A slow heart rate.|Athletes may have bradycardia.
+carcinoma|A cancer of the skin or lining tissue.|The carcinoma was removed.
+cholesterol|A fatty substance in blood.|High cholesterol raises heart risk.
+cirrhosis|Scarring of the liver.|Alcohol can cause cirrhosis.
+coagulation|The clotting of blood.|Vitamin K aids coagulation.
+congenital|Present from birth.|It was a congenital defect.
+cortisol|A stress hormone.|Cortisol is released by the adrenal gland.
+dehydration|Excessive loss of body water.|Dehydration caused dizziness.
+dementia|Decline in memory and thinking.|Dementia affects many elderly people.
+diuretic|A drug that increases urine.|A diuretic reduces swelling.
+dyspnoea|Difficulty in breathing.|Dyspnoea worsened on exertion.
+endoscopy|Looking inside the body with a tube.|Endoscopy showed an ulcer.
+epiglottis|A flap that covers the windpipe.|The epiglottis closes when swallowing.
+erythrocyte|A red blood cell.|The erythrocyte carries oxygen.
+gangrene|Death of body tissue from lack of blood.|Gangrene required amputation.
+gastritis|Inflammation of the stomach lining.|Gastritis caused burning pain.
+glomerulus|A cluster of kidney capillaries.|The glomerulus filters blood.
+haematoma|A collection of blood outside vessels.|A haematoma formed under the skin.
+hypothalamus|A brain region regulating temperature.|The hypothalamus controls hunger.
+immunisation|Making a person immune.|Immunisation prevents polio.
+ischaemia|Reduced blood supply to tissue.|Ischaemia damages the heart.
+jejunum|The middle part of the small intestine.|Nutrients are absorbed in the jejunum.
+lymphoma|Cancer of the lymph system.|He was diagnosed with lymphoma.
+malignant|Cancerous and spreading.|The tumour was malignant.
+mandible|The lower jaw.|The mandible was fractured.
+meninges|The membranes surrounding the brain.|The meninges protect the brain.
+metabolism|Chemical processes in the body.|Exercise boosts metabolism.
+mitral|Relating to the valve between left heart chambers.|The mitral valve leaked.
+nephron|The filtering unit of the kidney.|Each nephron makes urine.
+neuron|A nerve cell.|A neuron carries impulses.
+oesophagitis|Inflammation of the oesophagus.|Reflux can cause oesophagitis.
+palpation|Examining by touch.|Palpation revealed a lump.
+pathogen|A germ that causes disease.|The pathogen was identified.
+peristalsis|Wave-like movements of the gut.|Peristalsis moves food along.
+pituitary|The master gland at the base of the brain.|The pituitary releases growth hormone.
+prognosis|The likely outcome of an illness.|The prognosis was good.
+pulmonary|Relating to the lungs.|Pulmonary function was tested.
+ventricle|A lower chamber of the heart.|The left ventricle pumps blood to the body.
+`);
+S('6', `
+acetabulum|The socket of the hip bone.|The head of the femur sits in the acetabulum.
+adenoid|A gland tissue at the back of the nose.|The adenoids were swollen.
+amenorrhoea|Absence of menstruation.|Stress can cause amenorrhoea.
+anastomosis|A surgical joining of two vessels.|The surgeon performed an anastomosis.
+angioplasty|Widening a blocked artery.|He had an angioplasty.
+arrhythmia|An irregular heartbeat.|The ECG showed an arrhythmia.
+ascites|Fluid in the abdomen.|Cirrhosis can cause ascites.
+bronchiectasis|Permanent widening of airways.|Bronchiectasis causes chronic cough.
+cerebrospinal|Relating to the brain and spinal cord.|Cerebrospinal fluid was sampled.
+cholecystectomy|Surgical removal of the gallbladder.|She had a cholecystectomy.
+conjunctivitis|Inflammation of the eye's outer membrane.|Conjunctivitis is called pink eye.
+cystitis|Inflammation of the bladder.|Cystitis causes burning urination.
+defibrillator|A device that restores heart rhythm.|They used a defibrillator.
+dysphagia|Difficulty in swallowing.|Dysphagia followed the stroke.
+ecchymosis|A bruise.|Ecchymosis spread across his arm.
+electrocardiogram|A recording of the heart's activity.|An electrocardiogram was done.
+endometrium|The lining of the womb.|The endometrium thickens monthly.
+epistaxis|A nosebleed.|Epistaxis stopped with pressure.
+fibrillation|Rapid, irregular contraction of the heart.|Atrial fibrillation increases stroke risk.
+gallbladder|An organ that stores bile.|Stones formed in the gallbladder.
+hepatomegaly|An enlarged liver.|Hepatomegaly was found on examination.
+hyperglycaemia|High blood sugar.|Hyperglycaemia is a sign of diabetes.
+hypotension|Low blood pressure.|Hypotension caused fainting.
+incontinence|Inability to control the bladder.|Incontinence affected her daily life.
+intubation|Inserting a tube into the airway.|Intubation was done in theatre.
+keratin|A protein in hair and nails.|Keratin strengthens hair.
+laryngitis|Inflammation of the voice box.|Laryngitis left him hoarse.
+leucocyte|A white blood cell.|A leucocyte fights infection.
+lumbar|Relating to the lower back.|A lumbar puncture was performed.
+melanoma|A serious skin cancer.|The melanoma was removed.
+nephritis|Inflammation of the kidneys.|Nephritis can cause blood in urine.
+neuropathy|Damage to the nerves.|Diabetic neuropathy numbed her feet.
+osteoporosis|A condition of weak bones.|Osteoporosis increases fracture risk.
+pericardium|The sac around the heart.|The pericardium was inflamed.
+pleurisy|Inflammation of the pleura.|Pleurisy causes sharp chest pain.
+polycythaemia|Too many red blood cells.|Polycythaemia thickens the blood.
+proprioception|Sense of body position.|Proprioception helps balance.
+pyelonephritis|Infection of the kidney.|Pyelonephritis needs antibiotics.
+sphygmomanometer|A device that measures blood pressure.|The nurse used a sphygmomanometer.
+splenectomy|Removal of the spleen.|He had a splenectomy.
+thrombosis|Formation of a blood clot in a vessel.|Deep vein thrombosis caused leg swelling.
+urethra|The tube carrying urine from the bladder.|The urethra opens to the outside.
+vasoconstriction|Narrowing of blood vessels.|Cold causes vasoconstriction.
+`);
+S('7', `
+achalasia|Failure of the oesophagus to relax.|Achalasia causes difficulty swallowing.
+acromegaly|A condition of excess growth hormone.|Acromegaly enlarges the hands.
+adenocarcinoma|A cancer of glandular tissue.|Adenocarcinoma was found in the colon.
+agranulocytosis|A severe drop in white cells.|Some drugs cause agranulocytosis.
+amyotrophic|Relating to muscle wasting.|Amyotrophic lateral sclerosis affects motor nerves.
+anaphylaxis|A severe allergic reaction.|Anaphylaxis needs adrenaline.
+angiography|X-ray imaging of blood vessels.|Angiography revealed a blockage.
+arteriosclerosis|Hardening of the arteries.|Arteriosclerosis reduces blood flow.
+atelectasis|Collapse of part of the lung.|Atelectasis followed the surgery.
+bronchoscopy|Looking into the airways with a scope.|Bronchoscopy removed the foreign body.
+cardiomyopathy|A disease of the heart muscle.|Cardiomyopathy weakened his heart.
+cholangitis|Inflammation of the bile ducts.|Cholangitis causes fever and jaundice.
+choledocholithiasis|Stones in the common bile duct.|Choledocholithiasis blocked the duct.
+cryptococcus|A fungus that can cause meningitis.|Cryptococcus affects the immune-suppressed.
+cystic|Relating to cysts or the gallbladder.|Cystic fibrosis affects the lungs.
+dermatomyositis|Inflammation of skin and muscles.|Dermatomyositis caused a rash.
+dyslipidaemia|Abnormal blood fat levels.|Dyslipidaemia raises heart risk.
+encephalitis|Inflammation of the brain.|Encephalitis can follow a viral infection.
+erythropoietin|A hormone that stimulates red cell production.|Erythropoietin is made in the kidney.
+extravasation|Leakage of fluid into surrounding tissue.|Extravasation of the drug caused damage.
+fasciculation|A small muscle twitch.|Fasciculation of the eyelid is common.
+glomerulonephritis|Inflammation of the kidney's filters.|Glomerulonephritis causes blood in urine.
+haemophilia|A disorder of blood clotting.|Haemophilia is inherited.
+hepatosplenomegaly|Enlargement of the liver and spleen.|Malaria can cause hepatosplenomegaly.
+hydrocephalus|Excess fluid in the brain.|The baby had hydrocephalus.
+hyperparathyroidism|Overactivity of the parathyroid glands.|Hyperparathyroidism raised her calcium.
+hypothyroidism|Underactive thyroid.|Hypothyroidism slows metabolism.
+iatrogenic|Caused by medical treatment.|The infection was iatrogenic.
+intussusception|Folding of one part of the gut into another.|Intussusception blocked the infant's bowel.
+laryngectomy|Removal of the larynx.|He lost his voice after a laryngectomy.
+mediastinum|The central compartment of the chest.|A mass lay in the mediastinum.
+myelination|Formation of a sheath on nerve fibres.|Myelination speeds up nerve signals.
+nephrolithiasis|Kidney stones.|Nephrolithiasis caused severe pain.
+nystagmus|Involuntary eye movement.|Nystagmus was noted on examination.
+oesophagectomy|Surgical removal of the oesophagus.|An oesophagectomy was planned.
+oligohydramnios|Too little amniotic fluid.|Oligohydramnios was seen on scan.
+pancreatitis|Inflammation of the pancreas.|Gallstones caused pancreatitis.
+paraesthesia|Tingling or pricking sensations.|Paraesthesia affected his fingers.
+pericarditis|Inflammation of the pericardium.|Pericarditis causes sharp chest pain.
+polyneuropathy|Damage to many peripheral nerves.|Polyneuropathy affected his legs.
+pyloric|Relating to the outlet of the stomach.|Pyloric stenosis affects infants.
+sarcoidosis|A disease with granulomas in organs.|Sarcoidosis often affects the lungs.
+thrombocytopenia|A low platelet count.|Thrombocytopenia causes easy bruising.
+`);
+S('8', `
+adrenocorticotropic|Stimulating the adrenal cortex.|Adrenocorticotropic hormone is released by the pituitary.
+angioedema|Swelling of deep skin layers.|Angioedema swelled his lips.
+anisocoria|Unequal pupil sizes.|Anisocoria was noted after the injury.
+arteriovenous|Relating to arteries and veins.|An arteriovenous malformation was found.
+blepharitis|Inflammation of the eyelids.|Blepharitis causes crusty lashes.
+borborygmus|Rumbling noises in the bowel.|Borborygmus was audible.
+cholelithiasis|Presence of gallstones.|Cholelithiasis caused colic.
+coarctation|Narrowing of the aorta.|Coarctation of the aorta was repaired.
+craniosynostosis|Premature fusion of skull bones.|Craniosynostosis changed the shape of the head.
+cryoglobulinaemia|Abnormal proteins that clump in cold.|Cryoglobulinaemia damaged small vessels.
+dysmenorrhoea|Painful menstruation.|Dysmenorrhoea responded to NSAIDs.
+echocardiography|Ultrasound imaging of the heart.|Echocardiography showed a weak valve.
+electroencephalogram|A recording of brain activity.|An electroencephalogram was normal.
+erythema|Redness of the skin.|Erythema surrounded the wound.
+exophthalmos|Bulging of the eyes.|Exophthalmos can occur in thyroid disease.
+fibromyalgia|A condition of widespread pain.|Fibromyalgia causes tender points.
+gastroenteritis|Inflammation of the stomach and intestines.|Gastroenteritis caused vomiting.
+glossopharyngeal|Relating to the tongue and throat.|The glossopharyngeal nerve was tested.
+gynaecomastia|Enlargement of male breast tissue.|Gynaecomastia may follow some drugs.
+haemochromatosis|Excess iron in the body.|Haemochromatosis damages the liver.
+hemianopia|Loss of half of the visual field.|Stroke caused hemianopia.
+hyperkalaemia|High blood potassium.|Hyperkalaemia can stop the heart.
+hyponatraemia|Low blood sodium.|Hyponatraemia caused confusion.
+immunoglobulin|An antibody protein.|Immunoglobulin was given.
+kyphoscoliosis|Curvature of the spine in two planes.|Kyphoscoliosis affected her posture.
+lymphadenopathy|Swollen lymph nodes.|Lymphadenopathy suggested infection.
+meningococcal|Relating to a bacterium causing meningitis.|Meningococcal disease needs urgent care.
+myasthenia|A condition of muscle weakness.|Myasthenia gravis weakens muscles.
+nasopharyngeal|Relating to the nose and throat.|A nasopharyngeal swab was taken.
+neutropenia|A low number of neutrophils.|Chemotherapy caused neutropenia.
+oesophagogastroduodenoscopy|A scope examination of the upper gut.|Oesophagogastroduodenoscopy was done.
+oropharyngeal|Relating to the mouth and throat.|An oropharyngeal airway was placed.
+osteomyelitis|Infection of the bone.|Osteomyelitis needs long antibiotics.
+pheochromocytoma|A tumour of the adrenal gland.|Pheochromocytoma raised his blood pressure.
+photophobia|Sensitivity to light.|Photophobia occurs in meningitis.
+polymyalgia|Pain in many muscles.|Polymyalgia rheumatica affects older adults.
+pneumothorax|Air in the pleural space.|The patient had a pneumothorax.
+retroperitoneal|Behind the peritoneum.|The kidneys are retroperitoneal.
+rhabdomyolysis|Breakdown of muscle tissue.|Rhabdomyolysis can damage the kidneys.
+spondylolisthesis|Slipping of one vertebra over another.|Spondylolisthesis caused back pain.
+subarachnoid|Beneath the arachnoid membrane.|A subarachnoid haemorrhage was suspected.
+thoracentesis|Draining fluid from the chest.|Thoracentesis relieved the breathlessness.
+`);
+S('9', `
+acanthosis|Dark thickened skin.|Acanthosis nigricans is linked to insulin resistance.
+adenomyosis|Growth of womb lining into its muscle wall.|Adenomyosis causes heavy periods.
+alkaptonuria|A rare inherited metabolic disorder.|Alkaptonuria darkens the urine.
+amyloidosis|Buildup of abnormal protein in organs.|Amyloidosis affected his heart.
+anticholinergic|Blocking the neurotransmitter acetylcholine.|Anticholinergic drugs can cause dry mouth.
+aponeurosis|A flat sheet of tendon.|The aponeurosis covers the scalp.
+arteriolosclerosis|Hardening of small arteries.|Arteriolosclerosis occurs with hypertension.
+bronchopneumonia|Patchy infection of the lungs.|Bronchopneumonia affected both bases.
+cholecystokinin|A hormone that triggers bile release.|Cholecystokinin contracts the gallbladder.
+choriocarcinoma|A cancer arising from the placenta.|Choriocarcinoma is rare.
+dacryocystitis|Infection of the tear sac.|Dacryocystitis caused a swollen eye.
+dermatofibroma|A harmless skin nodule.|The dermatofibroma was left alone.
+endolymphatic|Relating to fluid of the inner ear.|Endolymphatic hydrops causes vertigo.
+epididymo-orchitis|Inflammation of the epididymis and testis.|Epididymo-orchitis caused scrotal pain.
+fasciculus|A bundle of nerve fibres.|The fasciculus gracilis carries touch.
+glucocorticoid|A steroid hormone.|A glucocorticoid reduced the swelling.
+haemopoiesis|The formation of blood cells.|Haemopoiesis occurs in bone marrow.
+hepatocellular|Relating to liver cells.|Hepatocellular carcinoma was diagnosed.
+hyperaldosteronism|Excess aldosterone.|Hyperaldosteronism raises blood pressure.
+hypoparathyroidism|Underactive parathyroid glands.|Hypoparathyroidism lowers calcium.
+ichthyosis|Dry, scaly skin.|Ichthyosis runs in families.
+karyotype|The chromosome set of a cell.|A karyotype was ordered.
+leptomeningeal|Relating to the thin membranes of the brain.|Leptomeningeal spread was seen.
+macroglossia|An enlarged tongue.|Macroglossia affects feeding.
+metastasis|Spread of cancer to another part.|The scan showed a metastasis.
+mucopolysaccharidosis|A group of metabolic storage diseases.|Mucopolysaccharidosis affects growth.
+myelodysplastic|Relating to faulty blood cell production.|Myelodysplastic syndrome affects marrow.
+neurofibromatosis|A genetic condition causing nerve tumours.|Neurofibromatosis is inherited.
+nosocomial|Acquired in hospital.|A nosocomial infection spread on the ward.
+oligodendrocyte|A cell that forms myelin in the brain.|An oligodendrocyte wraps axons.
+orthopnoea|Breathlessness on lying flat.|Orthopnoea suggested heart failure.
+paroxysmal|Occurring in sudden attacks.|Paroxysmal tachycardia occurred at night.
+phaeochromocytoma|A tumour releasing adrenaline.|Phaeochromocytoma causes sweats.
+polycystic|Having many cysts.|Polycystic ovary syndrome affects fertility.
+pseudohypoparathyroidism|A disorder of resistance to parathyroid hormone.|Pseudohypoparathyroidism was suspected.
+sphincterotomy|Cutting a sphincter muscle.|A sphincterotomy cleared the stone.
+spondyloarthropathy|Joint disease of the spine.|Spondyloarthropathy causes stiffness.
+tetralogy|A set of four heart defects.|Tetralogy of Fallot was repaired.
+trigeminal|Relating to the fifth cranial nerve.|Trigeminal neuralgia causes facial pain.
+xerostomia|Dry mouth.|Xerostomia is a side effect of some drugs.
+`);
+S('10', `
+adenohypophysis|The front part of the pituitary gland.|The adenohypophysis secretes growth hormone.
+angiosarcoma|A cancer of blood vessel cells.|Angiosarcoma is rare.
+apolipoprotein|A protein that binds fats in blood.|Apolipoprotein B was elevated.
+arachnoiditis|Inflammation of the arachnoid membrane.|Arachnoiditis caused chronic back pain.
+bronchopleural|Relating to the bronchus and pleura.|A bronchopleural fistula formed.
+cholangiocarcinoma|A cancer of the bile ducts.|Cholangiocarcinoma has a poor outlook.
+cryptorchidism|Undescended testis.|Cryptorchidism needs surgical review.
+dermatomyositis|A disease with muscle weakness and rash.|Dermatomyositis may signal cancer.
+dysdiadochokinesia|Inability to perform rapid alternating movements.|Dysdiadochokinesia suggests cerebellar disease.
+electrophysiology|The study of electrical activity in the body.|Electrophysiology mapped the arrhythmia.
+encephalomyelitis|Inflammation of the brain and spinal cord.|Encephalomyelitis followed the infection.
+eosinophilic|Having a high count of eosinophils.|Eosinophilic oesophagitis causes dysphagia.
+epidermolysis|Blistering of the skin.|Epidermolysis bullosa is inherited.
+fluoroscopy|Real-time X-ray imaging.|Fluoroscopy guided the catheter.
+gastroparesis|Delayed emptying of the stomach.|Gastroparesis is common in diabetes.
+glossopharyngeus|Pertaining to the ninth cranial nerve.|The glossopharyngeus supplies the throat.
+haemoperitoneum|Blood in the peritoneal cavity.|Haemoperitoneum followed the trauma.
+hepatopulmonary|Relating to the liver and lungs.|Hepatopulmonary syndrome causes hypoxia.
+hypercalcaemia|High blood calcium.|Hypercalcaemia can cause confusion.
+hypogonadotropic|Having low gonadotropin levels.|Hypogonadotropic hypogonadism delays puberty.
+immunohistochemistry|Staining tissue with antibodies.|Immunohistochemistry confirmed the tumour type.
+interstitial|Relating to spaces within tissue.|Interstitial lung disease was diagnosed.
+leukoencephalopathy|Disease of the brain's white matter.|Leukoencephalopathy followed treatment.
+lymphangioleiomyomatosis|A rare lung disease.|Lymphangioleiomyomatosis affects women.
+macroglobulinaemia|Excess of large antibodies in blood.|Waldenstrom macroglobulinaemia thickens blood.
+meningoencephalitis|Inflammation of brain and its membranes.|Meningoencephalitis was treated urgently.
+myelofibrosis|Scarring of bone marrow.|Myelofibrosis causes an enlarged spleen.
+nasolacrimal|Relating to the nose and tear duct.|A nasolacrimal duct blockage was found.
+neuromyelitis|Inflammation of the optic nerve and spinal cord.|Neuromyelitis optica caused vision loss.
+oesophagogastric|Relating to the oesophagus and stomach.|An oesophagogastric tumour was resected.
+otorhinolaryngology|The study of ear, nose and throat.|She trained in otorhinolaryngology.
+pancytopenia|A reduction in all blood cell types.|Pancytopenia followed the drug.
+pneumocystis|A fungus causing pneumonia in the immunosuppressed.|Pneumocystis pneumonia affects AIDS patients.
+polymorphonuclear|Having a multi-lobed nucleus.|A polymorphonuclear leucocyte was seen.
+pseudoephedrine|A decongestant drug.|Pseudoephedrine relieves a blocked nose.
+retinoblastoma|A cancer of the retina in children.|Retinoblastoma is detected by a white pupil.
+schistosomiasis|A disease caused by parasitic flatworms.|Schistosomiasis spreads in fresh water.
+spermatogenesis|The production of sperm.|Spermatogenesis occurs in the testes.
+thromboembolism|Blockage by a clot that travelled.|Venous thromboembolism needs anticoagulation.
+tracheoesophageal|Relating to the windpipe and oesophagus.|A tracheoesophageal fistula was repaired.
+ventriculoperitoneal|Relating to a shunt from brain to abdomen.|A ventriculoperitoneal shunt drained the fluid.
+`);
+})();
+
+;
+/* ---- js/content-batch19.js ---- */
+/* Content batch 19: Higher or Lower topics (approximate real-world values). Item = [name, number]. */
+(function () {
+const H = (topic, txt) => { const a = CV.HOL[topic].items; txt.trim().split('\n').forEach(l => { const i = l.lastIndexOf(':'); const n = l.slice(0, i).trim(), v = parseFloat(l.slice(i + 1)); if (n && !isNaN(v) && !a.some(y => y[0].toLowerCase() === n.toLowerCase())) a.push([n, v]); }); };
+
+H('world', `
+Indonesia:277
+Pakistan:240
+Nigeria:224
+Brazil:216
+Bangladesh:173
+Russia:144
+Mexico:129
+Ethiopia:126
+Japan:124
+Philippines:117
+Egypt:112
+DR Congo:102
+Vietnam:100
+Iran:89
+Turkey:85
+Germany:84
+Thailand:72
+United Kingdom:68
+Tanzania:67
+France:66
+South Africa:60
+Italy:59
+Kenya:55
+Myanmar:54
+Colombia:52
+South Korea:52
+Uganda:49
+Sudan:48
+Spain:48
+Argentina:46
+Algeria:45
+Iraq:45
+Afghanistan:41
+Canada:40
+Poland:38
+Morocco:37
+Ukraine:37
+Saudi Arabia:36
+Angola:36
+Uzbekistan:35
+Yemen:34
+Peru:34
+Malaysia:34
+Ghana:34
+Mozambique:34
+Nepal:31
+Madagascar:30
+Cameroon:28
+Ivory Coast:28
+Venezuela:28
+Niger:27
+Australia:26
+North Korea:26
+Mali:23
+Burkina Faso:23
+Syria:23
+Taiwan:23
+Sri Lanka:22
+Malawi:21
+Zambia:20
+Kazakhstan:20
+Chile:19
+Romania:19
+Ecuador:18
+Netherlands:18
+Senegal:18
+Guatemala:18
+Chad:18
+Somalia:18
+Cambodia:17
+Zimbabwe:16
+Rwanda:14
+Guinea:14
+Benin:13
+Burundi:13
+Tunisia:12
+Bolivia:12
+Belgium:12
+Cuba:11
+Haiti:11
+Greece:10
+Portugal:10
+Sweden:10
+Hungary:10
+UAE:10
+Austria:9
+Israel:9
+Switzerland:9
+Norway:5
+Finland:6
+Ireland:5
+New Zealand:5
+Singapore:6
+Botswana:2.6
+Namibia:2.6
+Lesotho:2.3
+Eswatini:1.2
+Iceland:0.4
+Luxembourg:0.7
+`);
+H('animals', `
+Peregrine falcon:390
+Golden eagle:240
+Common swift:170
+Albatross:125
+Sailfish:110
+Marlin:130
+Swordfish:97
+Mallard duck:90
+Horse:88
+Pronghorn:88
+Springbok:88
+Wildebeest:80
+Gazelle:80
+Pigeon:80
+Greyhound:72
+Hare:72
+Tuna:70
+Ostrich:70
+Kangaroo:70
+Zebra:65
+Wolf:65
+Camel:65
+Giraffe:60
+Hyena:60
+Dolphin:60
+Rabbit:56
+Orca:56
+Great white shark:56
+Moose:56
+Bear:56
+Bison:55
+Fox:50
+Rhinoceros:50
+Deer:50
+Emu:50
+Hummingbird:50
+Dragonfly:50
+Cat:48
+Human:44
+Elephant:40
+Sparrow:40
+Penguin:36
+Roadrunner:32
+Hippopotamus:30
+Bee:25
+Black mamba:20
+Pig:18
+Crocodile:17
+Fly:8
+Cockroach:5
+Tortoise:0.3
+Snail:0.05
+`);
+H('food', `
+Olive oil:884
+Mayonnaise:680
+Butter:717
+Walnuts:654
+Peanut butter:588
+Almonds:579
+Peanuts:567
+Cashews:553
+Chocolate:546
+Bacon:541
+Nutella:539
+Crisps:536
+Brownie:466
+Doughnut:452
+Biscuits:450
+Croissant:406
+Cheddar cheese:403
+Oats:389
+Sugar:387
+Popcorn:387
+Muffin:377
+Maize meal:360
+Cornflakes:357
+Coconut:354
+Cake:350
+Falafel:333
+Cheesecake:321
+Chips:312
+Cupcake:305
+Honey:304
+Raisins:299
+Sausage:301
+Burger:295
+Hot dog:290
+Dates:282
+Mozzarella:280
+White bread:265
+Pizza:266
+Samosa:262
+Beef steak:250
+Jam:250
+Fried chicken:246
+Apple pie:237
+Pancake:227
+Ice cream:207
+Salmon:208
+Pasta:158
+Chicken breast:165
+Hummus:166
+Cassava:160
+Avocado:160
+Egg:155
+Spring roll:150
+Garlic:149
+Ham:145
+Tuna:132
+Sushi:130
+White rice:130
+Beans:127
+Plantain:122
+Nshima:120
+Lentils:116
+Ketchup:112
+Pomegranate:83
+Peas:81
+Ginger:80
+Tofu:76
+Fig:74
+Grapes:69
+Guava:68
+Cherries:63
+Milk:61
+Kiwi:61
+Mango:60
+Yoghurt:59
+Pear:57
+Blueberry:57
+Raspberry:52
+Pineapple:50
+Orange:47
+Orange juice:45
+Beer:43
+Papaya:43
+Beetroot:43
+Cola:42
+Carrot:41
+Onion:40
+Peach:39
+Broccoli:34
+Strawberry:32
+Watermelon:30
+Lemon:29
+Pumpkin:26
+Cabbage:25
+Eggplant:25
+Spinach:23
+Mushroom:22
+Tomato:18
+Zucchini:17
+Cucumber:15
+Lettuce:14
+Celery:12
+Potato:87
+Sweet potato:86
+Wine:85
+Corn:86
+`);
+H('sports', `
+Cricket:11
+Hockey:11
+American football:11
+Bandy:11
+Rugby union:15
+Gaelic football:15
+Hurling:15
+Rugby league:13
+Canadian football:12
+Shinty:12
+Australian rules football:18
+Baseball:9
+Softball:9
+Rounders:9
+Netball:7
+Handball:7
+Water polo:7
+Kabaddi:7
+Ultimate frisbee:7
+Rugby sevens:7
+Volleyball:6
+Ice hockey:6
+Floorball:6
+Dodgeball:6
+Futsal:5
+Beach soccer:5
+Roller derby:5
+Lacrosse:10
+Polo:4
+Korfball:4
+Curling:4
+Relay race:4
+Bobsled:4
+Sepak takraw:3
+Tennis doubles:2
+Badminton doubles:2
+Beach volleyball:2
+Padel:2
+Pickleball doubles:2
+Tug of war:8
+Rowing eight:9
+`);
+H('medical', `
+Spine:33
+Rib cage:25
+Ribs:24
+Foot and ankle:26
+Arm:30
+Leg:30
+Face:14
+Cranium:8
+Ear ossicles:6
+Hand fingers:14
+Foot toes:14
+Neck vertebrae:7
+Chest vertebrae:12
+Lower back vertebrae:5
+Wrist carpals:8
+Ankle tarsals:7
+Foot metatarsals:5
+Sternum parts:3
+Forearm:2
+Newborn baby:270
+Adult skeleton:206
+Thumb:3
+Collar and shoulder:4
+`);
+})();
+
+;
+/* ---- js/content-batch20.js ---- */
+/* Content batch 20: more Higher or Lower: animal speeds top-up, plus new topics (lifespan, rivers, organs). Approximate real-world values. */
+(function () {
+const P = (txt) => txt.trim().split('\n').map(l => { const i = l.lastIndexOf(':'); return [l.slice(0, i).trim(), parseFloat(l.slice(i + 1))]; });
+const add = (topic, txt) => { const a = CV.HOL[topic].items; P(txt).forEach(([n, v]) => { if (n && !isNaN(v) && !a.some(y => y[0].toLowerCase() === n.toLowerCase())) a.push([n, v]); }); };
+
+add('animals', `
+Leopard:58
+Jaguar:80
+Tiger:65
+Cougar:80
+Coyote:65
+Warthog:48
+Buffalo:57
+Impala:80
+Eland:70
+Kudu:70
+Sheep:40
+Cow:30
+Goat:24
+Donkey:50
+Mule:40
+Squirrel:30
+Mouse:13
+Rat:10
+Kangaroo rat:30
+Sloth:0.2
+Koala:30
+Gorilla:40
+Chimpanzee:40
+Baboon:48
+Monkey:50
+Ostrich chick:35
+Duck:60
+Chicken:14
+Turkey:40
+Goose:80
+Crow:50
+Eagle:160
+Hawk:190
+Owl:65
+Bat:100
+Flamingo:60
+Shark:40
+Salmon:40
+Seal:35
+Manta ray:35
+Bottlenose dolphin:55
+`);
+CV.HOL.lifespan = { label: 'Lifespan', metric: 'typical lifespan in years', items: [] };
+add('lifespan', `
+Mayfly:0.003
+Housefly:0.08
+Mouse:2
+Rat:3
+Rabbit:9
+Hamster:2.5
+Guinea pig:6
+Chicken:8
+Dog:13
+Cat:15
+Cow:20
+Pig:15
+Sheep:12
+Goat:15
+Horse:28
+Donkey:30
+Lion:15
+Tiger:16
+Leopard:14
+Hippopotamus:40
+Gorilla:40
+Chimpanzee:50
+Elephant:65
+Giraffe:25
+Zebra:25
+Crocodile:70
+Python:25
+Cobra:20
+Parrot:60
+Eagle:25
+Owl:20
+Pigeon:6
+Goldfish:10
+Shark:30
+Whale:80
+Dolphin:40
+Orca:50
+Bat:20
+Tortoise:100
+Turtle:50
+Frog:8
+Bee:1
+Ant:2
+Octopus:2
+Human:73
+Penguin:20
+Camel:40
+Flamingo:30
+Swan:20
+Ostrich:40
+`);
+CV.HOL.rivers = { label: 'Rivers', metric: 'length in km', items: [] };
+add('rivers', `
+Nile:6650
+Amazon:6400
+Yangtze:6300
+Mississippi:3730
+Yenisei:5540
+Yellow River:5460
+Ob:5410
+Parana:4880
+Congo:4700
+Amur:4440
+Lena:4400
+Mekong:4350
+Mackenzie:4240
+Niger:4180
+Murray:2500
+Volga:3530
+Zambezi:2574
+Danube:2850
+Ganges:2525
+Indus:3180
+Orange:2200
+Limpopo:1800
+Rhine:1230
+Thames:346
+Seine:777
+Tigris:1850
+Euphrates:2800
+Kafue:1576
+Luangwa:770
+Shire:402
+Okavango:1600
+Senegal:1086
+Rio Grande:3050
+Colorado:2330
+Hudson:507
+Elbe:1094
+`);
+CV.HOL.organs = { label: 'Organs', metric: 'typical adult weight in grams', items: [] };
+add('organs', `
+Skin:3600
+Liver:1500
+Brain:1400
+Lungs:1300
+Heart:300
+Spleen:150
+Kidney:150
+Pancreas:100
+Tongue:70
+Womb:70
+Thyroid:25
+Prostate:20
+Eyeball:7.5
+Adrenal gland:5
+Tonsil:4
+Appendix:10
+Gallbladder:30
+Testis:20
+Ovary:8
+Bladder empty:60
+`);
+})();
+
+;
 /* ---- js/core.js ---- */
 /* Convene core: helpers, storage, audio, router, UI primitives. */
 (function () {
