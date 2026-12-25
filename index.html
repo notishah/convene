@@ -308,6 +308,28 @@ input.num{width:100%;background:var(--sf);border:1px solid var(--ln);border-radi
   .wd.land.forcerot{inset:auto;top:0;left:100vw;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
   .wd.land.forcerot .rotate-need{display:none!important}
 }
+/* ===== Polish: entrance animations for score, recap, result and hero screens ===== */
+@keyframes rise3d{from{opacity:0;transform:perspective(600px) translateY(26px) rotateX(-18deg) scale(.96)}to{opacity:1;transform:none}}
+@keyframes slamin{0%{opacity:0;transform:perspective(700px) translateZ(220px) scale(1.5)}60%{opacity:1;transform:perspective(700px) translateZ(-20px) scale(.97)}100%{transform:none}}
+@keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 rgba(198,255,61,0)}50%{box-shadow:0 0 28px 2px rgba(198,255,61,.28)}}
+@keyframes padpop{0%{transform:scale(1)}40%{transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes shine{from{background-position:-200% 0}to{background-position:200% 0}}
+.rank,.award,.row,.list>*,.hero-card,.tile,.recap h2,.recap p,.center h1,.center .eyebrow{animation:rise3d .55s cubic-bezier(.2,.8,.2,1) both}
+.rank:nth-child(1),.award:nth-of-type(1),.list>*:nth-child(1),.tile:nth-child(1){animation-delay:.04s}
+.rank:nth-child(2),.award:nth-of-type(2),.list>*:nth-child(2),.tile:nth-child(2){animation-delay:.10s}
+.rank:nth-child(3),.award:nth-of-type(3),.list>*:nth-child(3),.tile:nth-child(3){animation-delay:.16s}
+.rank:nth-child(4),.award:nth-of-type(4),.list>*:nth-child(4),.tile:nth-child(4){animation-delay:.22s}
+.rank:nth-child(5),.award:nth-of-type(5),.list>*:nth-child(5),.tile:nth-child(5){animation-delay:.28s}
+.rank:nth-child(n+6),.award:nth-of-type(n+6),.list>*:nth-child(n+6),.tile:nth-child(n+6){animation-delay:.34s}
+.rank:first-of-type{animation:slamin .7s cubic-bezier(.2,.9,.2,1) .05s both,glowpulse 2.4s ease-in-out .8s infinite}
+.rank:first-of-type .pos{color:#C6FF3D}
+.recap .wm{animation:slamin .8s cubic-bezier(.2,.9,.2,1) both}
+.recap .award b{background:linear-gradient(100deg,#fff 40%,#C6FF3D 50%,#fff 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.8s ease-in-out .6s 1 both}
+.hero-card.lime{animation:rise3d .6s cubic-bezier(.2,.8,.2,1) both,glowpulse 3.2s ease-in-out 1s infinite}
+.tile:active,.btn:active,.chip:active,button.prow:active{transform:scale(.96);transition:transform .08s}
+.tile.pressed,.pad.pressed{animation:padpop .28s ease-out}
+.wordbig{animation:slamin .45s cubic-bezier(.2,.9,.2,1) both}
+@media (prefers-reduced-motion:reduce){.rank,.award,.row,.list>*,.hero-card,.tile,.recap *,.center *,.wordbig{animation:none!important}}
 </style>
 <style>
 #splash{position:fixed;inset:0;background:#000;z-index:100;display:grid;place-items:center;transition:opacity .5s}
@@ -3569,6 +3591,97 @@ Playlist: Songs, Music, Spotify, Mix, Listen
 })();
 
 ;
+/* ---- js/content-batch23.js ---- */
+/* Content batch 23: Spelling Bee top-up to 50 per level (both tracks). Format: word|definition|sentence */
+(function () {
+const S = (track, lv, txt) => { const a = CV.SPELL[track][lv]; txt.trim().split('\n').forEach(l => { const [w, d, s] = l.split('|').map(x => x && x.trim()); if (w && d && s && !a.some(y => y[0].toLowerCase() === w.toLowerCase())) a.push([w, d, s]); }); };
+
+S('gen', '1', `
+cake|A sweet baked food.|We ate cake at the party.
+duck|A bird that swims and quacks.|The duck swam on the lake.
+hat|Something you wear on your head.|He wore a red hat.
+lion|A big wild cat.|The lion roared loudly.
+mouse|A small animal with a long tail.|The mouse ran into a hole.
+`);
+S('gen', '2', `
+bottle|A container for drinks.|She filled the bottle with juice.
+carrot|An orange root vegetable.|The rabbit ate a carrot.
+helmet|A hard hat that protects your head.|Wear a helmet on your bike.
+ribbon|A thin strip of cloth for tying.|She tied a ribbon in her hair.
+turtle|A reptile with a hard shell.|The turtle walked slowly.
+`);
+S('gen', '3', `
+adventure|An exciting journey.|They set out on an adventure.
+beginning|The start of something.|The beginning of the film was funny.
+decide|To make up your mind.|I cannot decide what to eat.
+history|The study of the past.|We learn history at school.
+important|Of great value or meaning.|Sleep is important.
+medicine|Something taken to treat illness.|Take your medicine after eating.
+`);
+S('gen', '5', `
+independent|Not relying on others.|She is very independent.
+jewellery|Rings and necklaces worn for decoration.|She keeps her jewellery in a box.
+`);
+S('gen', '6', `
+independence|Freedom from control.|Zambia gained independence in 1964.
+miscellaneous|Of various kinds.|He kept miscellaneous items in a drawer.
+`);
+S('gen', '7', `
+lieutenant|An officer below a captain.|The lieutenant gave an order.
+maintenance|The work of keeping something in good condition.|The road needs maintenance.
+`);
+S('gen', '8', `
+nostalgia|A longing for the past.|The old song filled him with nostalgia.
+pertinent|Relevant to the matter.|That is a pertinent question.
+`);
+S('gen', '9', `
+perfunctory|Done without care or interest.|He gave a perfunctory nod.
+quintessential|A perfect example.|She is the quintessential teacher.
+`);
+S('gen', '10', `
+pusillanimous|Lacking courage.|The pusillanimous knight ran away.
+sycophant|A person who flatters to gain favour.|The sycophant praised the boss.
+`);
+
+S('med', '1', `
+eye|The organ you see with.|Close your eye.
+ear|The organ you hear with.|She has a pain in her ear.
+nose|The part of the face used for smelling.|He blew his nose.
+mouth|The opening used for eating.|Open your mouth wide.
+foot|The part of the leg you stand on.|He hurt his foot.
+neck|The part joining head and body.|She has a stiff neck.
+knee|The joint in the middle of the leg.|He scraped his knee.
+chest|The upper front part of the body.|He felt pain in his chest.
+`);
+S('med', '2', `
+tablet|A small solid dose of medicine.|Take one tablet daily.
+`);
+S('med', '4', `
+tracheostomy|A surgical opening in the windpipe.|He needed a tracheostomy.
+`);
+S('med', '5', `
+hypoxia|Low oxygen in the tissues.|Hypoxia caused confusion.
+`);
+S('med', '6', `
+hysterectomy|Surgical removal of the womb.|She had a hysterectomy.
+`);
+S('med', '9', `
+adrenoleukodystrophy|A rare inherited nerve disease.|Adrenoleukodystrophy affects boys.
+ankylosing|Causing stiffening of joints.|Ankylosing spondylitis fuses the spine.
+cholestasis|Reduced flow of bile.|Cholestasis caused itching.
+dysarthria|Difficulty in speaking clearly.|Dysarthria followed the stroke.
+`);
+S('med', '10', `
+hepatolenticular|Relating to the liver and brain nuclei.|Hepatolenticular degeneration is Wilson disease.
+lymphangiomatosis|Growth of many lymph vessel tumours.|Lymphangiomatosis is rare.
+pseudohypoaldosteronism|A rare salt-wasting disorder.|Pseudohypoaldosteronism affects infants.
+rhinosinusitis|Inflammation of the nose and sinuses.|Rhinosinusitis lasted weeks.
+tracheobronchomegaly|Abnormal widening of the windpipe.|Tracheobronchomegaly is rare.
+xeroderma|A condition of very dry skin.|Xeroderma pigmentosum increases cancer risk.
+`);
+})();
+
+;
 /* ---- js/core.js ---- */
 /* Convene core: helpers, storage, audio, router, UI primitives. */
 (function () {
@@ -5571,6 +5684,20 @@ Playlist: Songs, Music, Spotify, Mix, Listen
   A.mscore = () => { [...M.claim].filter(p => !M.dis.has(p)).forEach(p => CV.award(p, 3)); A.doend(); };
 })();
 
+;
+/* ---- js/polish.js ---- */
+/* Polish: count-up for scores on scoreboard/recap, press pop for tiles. */
+(function () {
+  const countUp = el => {
+    const m = /^(\d+)(\D*)$/.exec((el.textContent || '').trim()); if (!m || el.dataset.cu) return; el.dataset.cu = 1;
+    const end = +m[1], suf = m[2]; if (end < 1 || end > 999) return; const t0 = performance.now(), dur = 700;
+    const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e) + suf; if (k < 1) requestAnimationFrame(step); };
+    el.textContent = '0' + suf; requestAnimationFrame(step);
+  };
+  const scan = root => { if (!root.querySelectorAll) return; root.querySelectorAll('.rank em, .strip b').forEach(countUp); };
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches('.rank em, .strip b')) countUp(n); scan(n); } }))).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('pointerdown', e => { const t = e.target.closest && e.target.closest('.tile, .pad'); if (t) { t.classList.remove('pressed'); void t.offsetWidth; t.classList.add('pressed'); } }, true);
+})();
 ;
 
 </script>
