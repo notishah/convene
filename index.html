@@ -1112,6 +1112,136 @@ CV.HOL.heights = { label: 'Heights', metric: 'height in metres', items: [['Mount
 CV.HOL.body = { label: 'Body', metric: 'typical adult length in cm', items: [['Small intestine', 600], ['Large intestine', 150], ['Femur', 48], ['Spinal cord', 45], ['Tibia', 38], ['Humerus', 33], ['Oesophagus', 25], ['Trachea', 11]] };
 })();
 ;
+/* ---- js/content-batch8.js ---- */
+/* Content batch 8: 8 more cards per deck per grade for Truth, Dare and Never Have I Ever. */
+(function () {
+const add = (deck, g, arr) => { const d = CV.DECKS[deck][g]; arr.forEach(x => { if (!d.includes(x)) d.push(x); }); };
+// ---------- TRUTH ----------
+add('truth', 1, [
+  'What is the most embarrassing thing your phone could reveal about you right now?',
+  'Who in this room do you think would survive the longest in a zombie apocalypse, and who would go first?',
+  'What is the pettiest reason you have ever stopped talking to someone?',
+  'Tell us about the last time you cried and what really caused it.',
+  'What is the most money you have wasted on something you regret?',
+  'What lie have you told so many times that you now half believe it?',
+  'Which person in this room would you least like to share a hotel room with, and why?',
+  'What is the worst thing you have ever done at work or school and got away with?',
+]);
+add('truth', 2, [
+  'Tell us about the most awkward moment you have had on a date.',
+  'What is the longest you have gone without washing a body part you should wash daily?',
+  'What is something you do when you are alone that you would never do in front of this group?',
+  'Who here have you stalked the most on social media, and what did you find?',
+  'What is the most jealous you have ever been, and of whom?',
+  'Tell us about a rumour you spread that turned out to be false.',
+  'What do you secretly judge people for?',
+  'What is the weirdest thing you have ever Googled about someone you liked?',
+]);
+add('truth', 3, [
+  'Tell us about the best kiss you have ever had and what made it so good.',
+  'Who in this room do you think is the best kisser, and what makes you say that?',
+  'What is the most daring place you have ever made out?',
+  'Tell us about a time you flirted your way out of trouble.',
+  'What is the sexiest thing someone has ever said to you?',
+  'Who is the last person you thought about before falling asleep, and what were you thinking?',
+  'Tell us about a crush you never told and still think about.',
+  'What is something small that instantly makes you attracted to someone?',
+]);
+add('truth', 4, [
+  'Tell us about the wildest night of your life and the part you usually leave out.',
+  'Who in this room would you most like to be stuck in a lift with, and what would you do?',
+  'What is the boldest message you have ever sent to someone you were attracted to?',
+  'Tell us about a hookup you were not proud of the next morning.',
+  'What is the most spontaneous thing you have done with someone you just met?',
+  'Where is the riskiest place you have ever been intimate, and who caught you if anyone?',
+  'What is your biggest fantasy that you have never said out loud?',
+  'Which person in this room do you think hides the wildest side, and what makes you think so?',
+]);
+// ---------- DARE ----------
+add('dare', 1, [
+  'Let {opp} choose a new ringtone for your phone and keep it for the rest of the night.',
+  'Speak in an accent of the group\'s choosing until your next turn.',
+  'Do your best impression of {opp} and keep going until the group says stop.',
+  'Let the group send a harmless text of their choice from your phone to a contact you pick.',
+  'Wear your clothes backwards for the rest of the game.',
+  'Sing the chorus of the last song you listened to as loudly as you can.',
+  'Hold a plank until your next turn comes around.',
+  'Let {left} draw a moustache on your face with a pen.',
+]);
+add('dare', 2, [
+  'Call someone you have not spoken to in a year and sing them happy birthday on speaker.',
+  'Let {opp} post a photo of their choice on your story.',
+  'Do a runway walk across the room as if it were your final show.',
+  'Reveal the last three people you texted and what you said.',
+  'Let the group give you a new nickname and answer to it all night.',
+  'Slow dance with {opp} for one full song.',
+  'Take a selfie with the funniest face you can pull and make it your profile picture for an hour.',
+  'Eat a spoonful of something the group mixes together for you.',
+]);
+add('dare', 3, [
+  'Whisper something flirty in the ear of {opp}.',
+  'Give {opp} a compliment that makes them blush, and hold eye contact the whole time.',
+  'Sit on the lap of {opp} for the next two rounds.',
+  'Let {opp} choose someone for you to give a slow, lingering hug.',
+  'Hold hands with {right} until your next turn.',
+  'Do a slow, sensual dance for ten seconds for the person of the group\'s choosing.',
+  'Take a photo cuddled up with {opp} and let them keep it.',
+  'Trace a word on the back of {opp} with your finger and let them guess it.',
+]);
+add('dare', 4, [
+  'Give {opp} a kiss on the neck and let the group decide how long.',
+  'Swap shirts with {opp} for the next three rounds.',
+  'Let {opp} blindfold you and feed you something from the kitchen.',
+  'Sit face to face with {opp}, eye contact only, for a full minute without laughing.',
+  'Kiss {opp} on the lips like you mean it, then rate it out of ten.',
+  'Let the group choose a spot where {opp} gets a kiss from you.',
+  'Pull {opp} close and whisper your honest first impression of them.',
+  'Lie down and let {opp} balance an ice cube on you until it melts.',
+]);
+// ---------- NEVER HAVE I EVER ----------
+add('nhie', 1, [
+  'sent a text to the wrong person and had to pretend it was a joke.',
+  'pretended to be on a call to avoid talking to someone.',
+  'fallen asleep during a movie I said I loved.',
+  'laughed at a joke I did not understand.',
+  'lied about my age.',
+  'taken something from a hotel that was not mine.',
+  'walked into a glass door.',
+  'read someone else\'s messages.',
+]);
+add('nhie', 2, [
+  'cried at a wedding or a movie and blamed allergies.',
+  'faked an illness to skip an event.',
+  'gone through a partner\'s phone.',
+  'ghosted someone I had been talking to for weeks.',
+  'sent a message to the wrong person about that exact person.',
+  'had a crush on a friend\'s partner.',
+  'sung in the shower while pretending to be on stage.',
+  'regretted a tattoo or a haircut within a week.',
+]);
+add('nhie', 3, [
+  'kissed someone on the first date.',
+  'kissed two different people in the same week.',
+  'sent a flirty message and instantly regretted it.',
+  'been in a situationship that never had a name.',
+  'dated someone just because they were attractive.',
+  'had a crush on someone older than me by more than ten years.',
+  'been caught staring at someone who noticed.',
+  'danced with a stranger and ended up exchanging numbers.',
+]);
+add('nhie', 4, [
+  'woken up not remembering how I got home.',
+  'kissed someone whose name I did not know.',
+  'been caught in an intimate moment by someone who should not have seen it.',
+  'sent a photo I would not want my family to see.',
+  'had a secret relationship nobody knew about.',
+  'hooked up with someone in a car.',
+  'gone home with someone I met that same night.',
+  'been kicked out of a place for what I was doing in it.',
+]);
+})();
+
+;
 /* ---- js/core.js ---- */
 /* Convene core: helpers, storage, audio, router, UI primitives. */
 (function () {
