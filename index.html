@@ -1336,6 +1336,22 @@ add('nhie', 4, [
 })();
 
 ;
+/* ---- js/content-batch10.js ---- */
+/* Content batch 10: more Taboo words (general and medical). */
+(function () {
+const T = (k, arr) => { arr.forEach(x => { if (!CV.TABOO[k].some(y => y.w === x.w)) CV.TABOO[k].push(x); }); };
+T('general', [
+  { w: 'Group chat', ban: ['WhatsApp', 'Message', 'Friends', 'Phone', 'Mute'] }, { w: 'Alarm clock', ban: ['Wake', 'Morning', 'Ring', 'Sleep', 'Snooze'] }, { w: 'Birthday', ban: ['Cake', 'Candles', 'Age', 'Party', 'Gift'] }, { w: 'Traffic jam', ban: ['Cars', 'Road', 'Stuck', 'Late', 'Horn'] },
+  { w: 'Power cut', ban: ['Electricity', 'Light', 'Dark', 'ZESCO', 'Generator'] }, { w: 'Braai', ban: ['Meat', 'Fire', 'Grill', 'Charcoal', 'Barbecue'] }, { w: 'Nshima', ban: ['Maize', 'Relish', 'Meal', 'Hands', 'Zambia'] }, { w: 'Exam', ban: ['Test', 'Paper', 'Study', 'Marks', 'Fail'] },
+  { w: 'Ex', ban: ['Relationship', 'Dated', 'Past', 'Breakup', 'Girlfriend'] }, { w: 'Gym', ban: ['Workout', 'Weights', 'Muscles', 'Exercise', 'Fitness'] }, { w: 'Hostel', ban: ['Campus', 'Room', 'Student', 'Bed', 'Roommate'] }, { w: 'Airtime', ban: ['Phone', 'Credit', 'Recharge', 'Call', 'Data'] },
+]);
+T('medical', [
+  { w: 'Stethoscope', ban: ['Doctor', 'Listen', 'Heart', 'Chest', 'Ears'] }, { w: 'Malaria', ban: ['Mosquito', 'Fever', 'Parasite', 'Net', 'Africa'] }, { w: 'Anaesthesia', ban: ['Sleep', 'Surgery', 'Pain', 'Numb', 'Operation'] }, { w: 'Cardiology', ban: ['Heart', 'Doctor', 'Specialist', 'Blood', 'Chest'] },
+  { w: 'Antibiotic', ban: ['Bacteria', 'Infection', 'Tablet', 'Penicillin', 'Medicine'] }, { w: 'Blood pressure', ban: ['Cuff', 'Arm', 'Heart', 'Reading', 'High'] }, { w: 'Scalpel', ban: ['Knife', 'Surgery', 'Cut', 'Blade', 'Surgeon'] }, { w: 'X-ray', ban: ['Bone', 'Picture', 'Radiation', 'Broken', 'Scan'] },
+]);
+})();
+
+;
 /* ---- js/core.js ---- */
 /* Convene core: helpers, storage, audio, router, UI primitives. */
 (function () {
@@ -2178,7 +2194,7 @@ add('nhie', 4, [
       <div class="stack">${CV.btn('Confirm', 'hconfirm', '', 'primary big')}</div></div>`, { bar: false });
   }
   A.hreveal = () => herdMark();
-  A.hmark = pid => { G.mark[pid] = ((G.mark[pid] || 0) + 1) % 3; herdMark(); };
+  A.hmark = pid => { const m = G.mark[pid] = ((G.mark[pid] || 0) + 1) % 3; herdMark(); CV.tone(m === 1 ? 880 : m === 2 ? 220 : 440, 0.1, m === 2 ? 'sawtooth' : 'triangle', 0.2); const b = document.querySelector(`.prow[data-v="${pid}"]`); if (b) b.animate([{ transform: 'scale(.94)' }, { transform: 'scale(1.04)', offset: .6 }, { transform: 'scale(1)' }], { duration: 300 }); };
   A.hconfirm = () => {
     const herd = G.pids.filter(p => G.mark[p] === 1), lone = G.pids.filter(p => G.mark[p] === 2);
     herd.forEach(p => CV.award(p, 1)); lone.forEach(p => CV.award(p, -1));
@@ -2639,6 +2655,8 @@ add('nhie', 4, [
   }
   A.ttres = v => {
     const right = v === '1', win = right ? G.g : G.t, lose = right ? G.t : G.g;
+    const fo = document.createElement('div'); fo.className = 'flashov ' + (right ? 'ok' : 'no'); fo.textContent = right ? 'Lie found' : 'Fooled'; document.body.appendChild(fo); setTimeout(() => fo.remove(), 800);
+    if (right) { CV.tone(1568, 0.12, 'triangle', 0.3); CV.tone(2093, 0.18, 'triangle', 0.3, 0.1); } else CV.sfx('buzz');
     CV.award(win, 1);
     CV.penalty(lose, () => { if (G.dir === 0) { G.dir = 1; dirView(); } else { G.pi++; G.pi < G.pairs.length ? pairView() : ttRound(); } });
   };
