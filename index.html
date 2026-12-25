@@ -189,6 +189,30 @@ input.num{width:100%;background:var(--sf);border:1px solid var(--ln);border-radi
 .bring{position:relative;width:100%;height:100%;border:1px solid var(--ln);border-radius:50%}
 .bn{position:absolute;transform:translate(-50%,-50%);font-size:13px;background:var(--sf);border-radius:99px;padding:4px 10px}.bn.win{background:var(--ac);color:var(--onac);font-weight:700}
 .bt{position:absolute;left:50%;top:50%;width:10px;height:110px;margin:-110px 0 0 -5px;transform-origin:50% 100%;background:linear-gradient(var(--ac),#3a4a10);border-radius:5px}
+/* ---- animation pass ---- */
+.die.pipd{width:76px;height:76px;padding:8px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),0 6px 14px rgba(0,0,0,.5)}
+.pg{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:100%;height:100%;place-items:center}
+.pg i{width:13px;height:13px;border-radius:50%;background:transparent}.pg i.on{background:#111}
+.die{box-shadow:0 6px 14px rgba(0,0,0,.5);will-change:transform}
+.reels{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:22px 0}
+.reel{min-width:96px;padding:14px 20px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;font-size:46px;font-weight:800;color:var(--ac);text-align:center;font-variant-numeric:tabular-nums}
+.reel.rolling{border-color:var(--ac);box-shadow:0 0 28px rgba(198,255,61,.28);filter:blur(.7px)}
+.coin{box-shadow:inset 0 -10px 0 rgba(0,0,0,.18),0 12px 34px rgba(198,255,61,.25)}
+.btn,.gc,.tile,.chip,.prow,.tab,.icb{transition:transform .12s ease,box-shadow .2s ease,background .2s ease}
+.btn:active,.gc:active,.tile:active,.chip:active,.prow:active,.icb:active{transform:scale(.95)}
+.btn.primary{box-shadow:0 0 0 rgba(198,255,61,0)}.btn.primary:hover{box-shadow:0 0 26px rgba(198,255,61,.28)}
+.screen.enter>*{animation:scin .42s cubic-bezier(.2,.8,.2,1) both}
+.screen.enter>*:nth-child(2){animation-delay:.04s}.screen.enter>*:nth-child(3){animation-delay:.08s}.screen.enter>*:nth-child(4){animation-delay:.12s}.screen.enter>*:nth-child(5){animation-delay:.16s}.screen.enter>*:nth-child(6){animation-delay:.2s}.screen.enter>*:nth-child(n+7){animation-delay:.24s}
+@keyframes scin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hrow .gc{animation:gcin .5s cubic-bezier(.2,.8,.2,1) both}
+.hrow .gc:nth-child(2){animation-delay:.05s}.hrow .gc:nth-child(3){animation-delay:.1s}.hrow .gc:nth-child(4){animation-delay:.15s}.hrow .gc:nth-child(n+5){animation-delay:.2s}
+@keyframes gcin{from{opacity:0;transform:translateX(22px) scale(.96)}to{opacity:1;transform:none}}
+.huge,.rank em,.pos{animation:popn .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes popn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.flip{animation:flipin .45s ease both}
+.bn.win,.ftouch.win{animation:pulsew 1s ease-in-out infinite alternate}
+@keyframes pulsew{from{filter:brightness(1)}to{filter:brightness(1.35)}}.npop{display:inline-block;animation:popn .35s cubic-bezier(.2,1.5,.4,1) both}
+.tpop{animation:scin .5s cubic-bezier(.2,.8,.2,1) both}
 </style>
 <style>
 #splash{position:fixed;inset:0;background:#000;z-index:100;display:grid;place-items:center;transition:opacity .5s}
@@ -666,6 +690,103 @@ Object.assign(CV.DECKS, {
 });
 
 ;
+/* ---- js/content-batch5.js ---- */
+/* Content batch 5: Red/Green Flags, Show Me Your Phone, Herd Mentality. 25 new cards per grade, appended after the earlier placeholders. */
+(function () {
+const _add = (deck, g, arr) => { CV.DECKS[deck][g].push(...arr); };
+
+/* ---- Red Flag / Green Flag ---- */
+_add('flag', 1, [
+  "They chew with their mouth open.", "They leave the toilet seat up.", "They say 'I'm on my way' while still in bed.", "They never return a borrowed charger.", "They send voice notes that are five minutes long.",
+  "They double-text when they get no reply.", "They tip well even when the service was bad.", "They are kind to waiters and drivers.", "They laugh at their own jokes the loudest.", "They show up early to everything.",
+  "They always pick the restaurant.", "They never pick the restaurant.", "They take ten photos of their food before eating.", "They play music out loud on public transport.", "They have a different opinion on everything, just to argue.",
+  "They share their snacks without being asked.", "They screenshot your chats to show their friends.", "They cry at adverts.", "They are always on their phone at dinner.", "They remember your birthday every year.",
+  "They never wash their car.", "They sing in the shower, loudly.", "They plan holidays a year ahead.", "They talk through the whole film.", "They will happily try any food once.",
+]);
+_add('flag', 2, [
+  "They have never said sorry first.", "They talk badly about their ex all the time.", "They keep a diary and will not let anyone read it.", "They have lost every friend they ever had.", "They say 'I'm not like other people' a lot.",
+  "They check how many people viewed their status.", "They tell you your problems are small.", "They remember your fears and never use them against you.", "They go quiet when they are upset instead of telling you.", "They never talk about their family.",
+  "They lend you money and never mention it again.", "They borrow money and never mention it again.", "They always have a story that tops yours.", "They stand up for you when you are not in the room.", "They cannot stand silence and fill every moment.",
+  "They are brutally honest, even when nobody asked.", "They cancel plans at the last minute, often.", "They say yes to everything and then ghost.", "They never ask you any questions about yourself.", "They hold a grudge for years.",
+  "They apologise for things that are not their fault.", "They want to win every argument.", "They always know someone who can help.", "They pretend to be busy to avoid people.", "They never post anything about their private life.",
+]);
+_add('flag', 3, [
+  "They like your photos from three years ago, at 2 a.m.", "They always dress up for you.", "They still have their ex's number saved.", "They hold your hand in public.", "They get jealous when you laugh at someone else's joke.",
+  "They go through your followers.", "They text you first, always.", "They never text you first.", "They keep you a secret from their friends.", "They tell their friends everything about you.",
+  "They are too good at kissing for someone who says they are 'not experienced'.", "They are shy until the second drink.", "They compliment you without being asked.", "They ask about your ex on the first date.", "They always pay on the first date.",
+  "They split the bill to the last ngwee.", "They wear a lot of cologne or perfume.", "They post couple photos within a week.", "They save you the last bite.", "They flirt with everyone, including your friends.",
+  "They only text late at night.", "They call you 'babe' after a week.", "They say 'let's take it slow' and mean it.", "They kiss you goodbye every single time.", "They remember what you were wearing on the day you met.",
+]);
+_add('flag', 4, [
+  "They want to try everything on the first night.", "They already know where they want to take you for the weekend.", "They give you a hickey that lasts a week.", "They are great in a crowd and cold in private.", "They always find an excuse to stay over.",
+  "They keep a hoodie of yours and will not give it back.", "They love public displays of affection.", "They send you a message at 3 a.m. that says only 'you up?'", "They tell you exactly what they want.", "They pretend to be single at parties.",
+  "They give you a dare you cannot refuse.", "They are happy to share you with the group chat.", "They kiss differently when they are drunk.", "They whisper things in your ear in public.", "They are all talk and no action.",
+  "They send a thirst trap and delete it after one minute.", "They leave you on read after a great night.", "They want you to meet their parents after two weeks.", "They steal your side of the bed.", "They look at your lips when you talk.",
+  "They tell you what they dreamed about you.", "They have a type, and it is always taken.", "They are always the last to leave your place.", "They get the whole room jealous.", "They say your name differently when they want something.",
+]);
+
+/* ---- Show Me Your Phone ---- */
+_add('showphone', 1, [
+  "Your lock-screen wallpaper.", "Your most recent screenshot.", "Your last Google search.", "Your most-used app and your screen time.", "The last photo of food you took.",
+  "Your latest WhatsApp status.", "Your last voice note you sent.", "Your favourite emoji and where you use it most.", "Your playlist called 'Liked songs', top five.", "Your Notes app, the most recent note.",
+  "The newest app you downloaded.", "Your keyboard's most-suggested word.", "The last sticker you sent.", "Your alarm list.", "Your favourite photo in your gallery.",
+  "The last thing you copied.", "Your most recent downloaded file.", "Your battery health.", "Your oldest unread message.", "Your last-used emoji set.",
+  "The last video you watched on your phone.", "Your browser's open tabs.", "A group chat you are in that nobody here is in.", "Your most recent contact in favourites.", "Your funniest contact name.",
+]);
+_add('showphone', 2, [
+  "Your WhatsApp chat list, top five.", "Your last 10 photos.", "Your search history from today.", "Your gallery's most embarrassing photo.", "Your blocked contacts.",
+  "Your most-played song of the year.", "Your last screenshot of a conversation.", "Your deleted photos folder.", "Your 'Hidden' album, the first photo.", "The person you spoke to most this week.",
+  "Your last missed call.", "Your biggest group chat and its last message.", "Your saved memes folder.", "Your last three Instagram or TikTok comments.", "Your calendar for this week.",
+  "Your top three most-used apps this month.", "Your most recent Google Maps search.", "Your last purchase.", "Your drafts folder.", "Your first-ever photo on this phone.",
+  "Your last note-to-self.", "Your recent calls list.", "Your voice-notes list.", "Your most embarrassing contact name for someone.", "Your biggest unread-message count.",
+]);
+_add('showphone', 3, [
+  "Your last chat with someone you fancy.", "The last selfie you took and did not post.", "Your chat with your best friend, last ten messages.", "Your most-liked photo ever.", "The contact you have the most photos of.",
+  "Your last chat with your ex.", "Your 'close friends' list on Instagram.", "Your most recent heart-eyes emoji chat.", "Your dating-app profile, if you have one.", "The last message you sent that got no reply.",
+  "Your top three flirty chats.", "Your recent search history of a person.", "The last gift you looked up for someone.", "Your most recent love song.", "Your oldest unreplied message from someone you like.",
+  "Your 'seen' but not replied list.", "Your favourite photo of someone here.", "The first name in your recents.", "A photo of someone you have a crush on.", "Your most recent late-night chat.",
+  "Your wallpaper on your other device.", "A chat that makes you smile.", "Your last romantic search.", "The last time you wrote 'I miss you'.", "A message you started and never sent.",
+]);
+_add('showphone', 4, [
+  "Your most recent chat with someone you are into.", "Your last late-night message, who it was to.", "Your photo gallery, scroll for ten seconds.", "Your search history, last five, no deleting.", "Your hidden or locked folder, if you dare.",
+  "Your chat with the person you text the most at night.", "The last spicy message you received.", "Your most flirty chat of the month, three messages.", "Your biggest secret chat.", "Your most recent screenshot of a message.",
+  "Your recent contacts you would rather not show.", "Your voice notes, the last one, played out loud.", "The last photo you sent to someone special.", "Your top three most-liked photos of yourself.", "The last message you deleted.",
+  "Your DMs request folder.", "The last person you added on social media, and why.", "Your notes with the word 'love' in them.", "Your last romantic screenshot.", "Your emoji usage with one specific person.",
+  "A contact saved with a nickname you would not explain.", "Your last 'I'm outside' text.", "Your chat history with the person to your left.", "Your closest friend's last message, read aloud.", "A photo you would be embarrassed if the group saw.",
+]);
+
+/* ---- Herd Mentality ---- */
+_add('herd', 1, [
+  "Name a snack you cannot say no to.", "Name a Zambian dish.", "Name a thing in your bag right now.", "Name a place to take a visitor in Lusaka.", "Name a movie everyone has seen.",
+  "Name a childhood game.", "Name a thing that makes you late.", "Name something you do in the shower.", "Name a bad habit.", "Name a famous Zambian.",
+  "Name a thing you can never find.", "Name something you do when you are bored.", "Name a drink for a hot day.", "Name something people say they love but never use.", "Name an animal you would not touch.",
+  "Name a gift you hate getting.", "Name something found in a handbag.", "Name something people argue about at family dinners.", "Name a morning routine step.", "Name something you do when you wake up at 3 a.m.",
+  "Name a childhood fear.", "Name a TV show you secretly love.", "Name a thing you are bad at.", "Name an app you cannot live without.", "Name a thing people do in a queue.",
+]);
+_add('herd', 2, [
+  "Name a lie everyone has told.", "Name a way to lose a friend.", "Name a secret people keep from their parents.", "Name something that ruins a good night.", "Name a thing people say they will do but never do.",
+  "Name a reason to quit a job.", "Name a fear of growing up.", "Name something money cannot buy.", "Name a thing people do when nobody is watching.", "Name a stupid reason people argue.",
+  "Name a thing parents say that you swore never to repeat.", "Name a sign you are being lied to.", "Name a thing you would never forgive.", "Name something people pretend to understand.", "Name a thing everyone secretly judges.",
+  "Name a reason people stay in bad jobs.", "Name a job that is harder than it looks.", "Name a thing that makes a person untrustworthy.", "Name something people lie about on a CV.", "Name something you cannot trust a person with.",
+  "Name a thing people cry about but will not admit.", "Name a thing that makes you feel old.", "Name a thing that makes you feel poor.", "Name a thing people do to look rich.", "Name a thing that ends a conversation.",
+]);
+_add('herd', 3, [
+  "Name a first-date outfit.", "Name something that makes you fancy someone.", "Name a thing to say to a crush.", "Name a bad chat-up line.", "Name a place to take a date.",
+  "Name a romantic song.", "Name something sexy that is not meant to be.", "Name a thing people do to look attractive.", "Name a part of the body people notice first.", "Name a reason for a break-up.",
+  "Name something that makes you jealous.", "Name a flirty emoji.", "Name a thing people do on a third date.", "Name a thing that kills the mood.", "Name something people do to impress in a club.",
+  "Name a thing that makes someone ghost you.", "Name a drink people order to look classy.", "Name a perfume or cologne people notice.", "Name something that makes your heart race.", "Name a place for a first kiss.",
+  "Name a celebrity crush.", "Name a thing couples argue about.", "Name a thing people text at midnight.", "Name a thing that makes you blush.", "Name a thing an ex still has of yours.",
+]);
+_add('herd', 4, [
+  "Name a naughty thing people do at a party.", "Name something that happens after one too many drinks.", "Name a place to go for a quick kiss at a party.", "Name a thing you regret in the morning.", "Name a text you should never send at 2 a.m.",
+  "Name a body part people kiss.", "Name a dare nobody refuses.", "Name something you would do in a hot tub.", "Name a thing people hide from their partner.", "Name an excuse for coming home late.",
+  "Name a bad idea after midnight.", "Name something people do when they are tipsy.", "Name a thing to whisper in someone's ear.", "Name a reason to stay over.", "Name a thing couples do when parents are away.",
+  "Name a spot people sneak off to at a wedding.", "Name a thing that makes people blush at a party.", "Name a weakness in a relationship.", "Name a thing people do to get attention.", "Name a bold thing to wear.",
+  "Name a thing you do when you are attracted to someone.", "Name a reason for a late-night call.", "Name a thing people do in a taxi.", "Name a thing you do in front of the mirror.", "Name a way to make someone jealous.",
+]);
+})();
+
+;
 /* ---- js/words.js ---- */
 /* Placeholder word packs and Taboo cards. Real packs (about 100 each) come in the content stage. */
 CV.WORDPACKS = [['animals', 'Animals'], ['movies', 'Movies & TV'], ['food', 'Food & Drink'], ['jobs', 'Jobs'], ['places', 'Places'], ['actions', 'Actions'], ['sports', 'Sports'], ['medical', 'Medical']];
@@ -755,6 +876,175 @@ CV.ICE = {
   newgroup: ['Where is your hometown, and what is it known for?', 'What is your most useless talent?', 'What is a fun fact about you?', 'What did you want to be as a child?', 'What song is stuck in your head?'],
   couples: ['What is a memory of us that always makes you smile?', 'What is something new you would like us to try?', 'What do you love about how we spend time together?', 'What is a small habit of mine you secretly like?', 'Where would you take us for a surprise day?'],
 };
+
+;
+/* ---- js/content-batch6.js ---- */
+/* Content batch 6: How Well Do You Know Me (friends / lovers / between), Hidden Agenda missions, Icebreakers. */
+(function () {
+const add = (deck, g, arr) => { CV.DECKS[deck][g].push(...arr); };
+
+/* ---- Know Me: friends ---- */
+add('knowme_friends', 1, [
+  "What is the other person's go-to karaoke song?", "What is the other person's biggest pet peeve about group chats?", "What is the other person's favourite thing to do on a rainy day?", "What is the other person's comfort show?", "What is the other person's most-used emoji?",
+  "What was the other person's worst haircut?", "What is the other person's favourite meal at home?", "What is the other person's dream car?", "What is the other person's dream job if money was not a problem?", "What is the other person's go-to excuse when they are late?",
+  "What is the other person's favourite word?", "What is the other person's ringtone?", "What does the other person order at a restaurant every time?", "What is the other person's best party trick?", "What is the other person's most embarrassing nickname?",
+]);
+add('knowme_friends', 2, [
+  "What is the other person's biggest regret?", "What is the other person's secret ambition?", "Who does the other person envy?", "What is the one thing the other person cannot forgive?", "What does the other person do when they are sad and alone?",
+  "What is the other person's worst habit?", "What is the other person's biggest lie, if they would admit it?", "What is the thing the other person is proudest of that nobody knows?", "What does the other person fear about getting older?", "What is the other person's hardest lesson so far?",
+  "What does the other person think is their worst quality?", "What does the other person wish they could say to someone?", "Who is the other person's role model?", "What has been the other person's hardest year?", "What would the other person never lend?",
+]);
+add('knowme_friends', 3, [
+  "Who is the other person's celebrity crush?", "What is the other person's idea of a perfect date?", "What is the other person's biggest turn-off?", "How would the other person describe their love life in three words?", "What is the other person's flirting style?",
+  "What is the other person's best chat-up line?", "What is the other person's worst date ever?", "What does the other person find most attractive in a person?", "Who in this group does the other person think is the best-looking?", "How long has the other person's longest relationship been?",
+  "What is the other person's most-used flirty emoji?", "What does the other person do to impress a crush?", "What is the other person's guilty-pleasure love song?", "Who was the other person's first kiss?", "What is the other person's biggest relationship fear?",
+]);
+add('knowme_friends', 4, [
+  "What is the other person's wildest night out?", "What is the other person's most reckless decision?", "What is the other person's weirdest turn-on, PG version?", "What is the other person's most daring dare ever?", "Who here would the other person flirt with, if single?",
+  "What is the other person's most embarrassing morning-after story?", "What is the other person's biggest secret crush?", "What is the other person's worst 'drunk text' story?", "What would the other person never do on a first date?", "Where is the wildest place the other person has kissed someone?",
+  "What does the other person do when they are really attracted to someone?", "What is the other person's biggest bedroom-wall secret, kept PG?", "How many people has the other person kissed, roughly?", "What is the other person's riskiest message ever sent?", "What would the other person do for one night with their crush?",
+]);
+
+/* ---- Know Me: lovers ---- */
+add('knowme_lovers', 1, [
+  "What is the other person's favourite thing you cook?", "What is the other person's favourite song of ours?", "What is the other person's favourite place to be with you?", "What is the other person's favourite nickname for you?", "What is the other person's favourite thing to do together on a weekend?",
+  "What is the other person's first memory of you?", "What was the other person's first impression of you?", "What is the other person's favourite photo of the two of you?", "What is the other person's go-to comfort food?", "What is the other person's favourite holiday memory with you?",
+  "What does the other person say when you do something silly?", "What is the other person's favourite thing about your family?", "What would the other person pick for your anniversary?", "What is the other person's favourite sound you make?", "What is the other person's favourite item of your clothing?",
+]);
+add('knowme_lovers', 2, [
+  "What does the other person fear about the future with you?", "What is the other person's biggest dream for the two of you?", "What does the other person need when they are upset?", "What is the hardest thing the other person has forgiven you for?", "What does the other person wish you did more often?",
+  "What is the other person proudest of in you?", "What is the other person's biggest worry about your relationship?", "What do they want you to say more?", "What does the other person do to show love that you may not notice?", "What would the other person never want to lose?",
+  "What did the other person almost say on your first date?", "What does the other person find hardest to ask you?", "What is the other person's secret wish for you?", "What do they admire most about you?", "What moment did the other person realise they love you?",
+]);
+add('knowme_lovers', 3, [
+  "What is the other person's favourite way to be kissed?", "What outfit of yours does the other person love most?", "What is the other person's favourite thing about how you touch them?", "What is the other person's most romantic memory with you?", "What does the other person find most attractive about you?",
+  "What does the other person whisper to you that you love?", "Where does the other person love to be kissed on the neck or face?", "What song makes the other person think of you?", "What is the other person's favourite place for a date with you?", "What makes the other person blush most?",
+  "What is the other person's favourite thing about your eyes or smile?", "What is the sweetest thing the other person has said to you?", "What nickname does the other person secretly want?", "What is the other person's favourite late-night talk with you?", "What would the other person plan for a surprise night?",
+]);
+add('knowme_lovers', 4, [
+  "What is the other person's favourite way to be teased?", "Where is the other person's favourite spot to be touched, PG version?", "What does the other person love most about being close to you?", "What is the other person's boldest wish for the two of you?", "What is the other person's favourite outfit of theirs that you love?",
+  "What is the sweetest dirty-sounding thing the other person has whispered?", "What does the other person do that always melts you?", "What would the other person never say out loud?", "What is the other person's favourite way to wake up with you?", "Where is the wildest place the other person has kissed you?",
+  "What is the one thing the other person loves you to do more?", "What does the other person do when you wear their favourite thing?", "What is the other person's favourite late-night plan for the two of you?", "What song is the other person's soundtrack to your nights?", "What is the one risk the other person would take with you?",
+]);
+
+/* ---- Know Me: between (two people who know each other a little) ---- */
+add('knowme_between', 1, [
+  "What is the other person's favourite colour?", "What is the other person's favourite sport to watch?", "What is the other person's favourite thing to do on a day off?", "What is the other person's favourite subject at school?", "What is the other person's favourite song right now?",
+  "What is the other person's worst habit?", "What is the other person's hidden talent?", "What is the other person's go-to snack?", "What is the other person's best memory of this year?", "What is the other person's favourite TV character?",
+  "What is the other person's dream trip?", "What is the other person's dream car?", "What is the other person's pet peeve?", "What does the other person do when they are bored?", "What is the other person's favourite food in Zambia?",
+]);
+add('knowme_between', 2, [
+  "What is the other person's biggest regret?", "What does the other person want most this year?", "What is the other person's greatest fear?", "What is the other person's proudest moment?", "Who does the other person look up to most?",
+  "What would the other person change about themselves?", "What is the other person's biggest worry?", "What does the other person like least about their job or course?", "What is the other person's secret ambition?", "What does the other person admire in a friend?",
+  "What is the hardest thing the other person has been through?", "What would the other person do with a million kwacha?", "What does the other person think people misunderstand about them?", "What does the other person want to be remembered for?", "What is the other person's biggest weakness?",
+]);
+add('knowme_between', 3, [
+  "What is the other person's idea of a perfect date?", "What is the other person's biggest turn-off?", "What kind of person does the other person usually go for?", "What is the other person's best chat-up line?", "How would the other person describe their love life?",
+  "Who is the other person's celebrity crush?", "What is the other person's biggest relationship red flag?", "What does the other person find most attractive?", "What is the other person's most romantic memory?", "What does the other person do when they like someone?",
+  "What would the other person wear on a first date?", "Does the other person text first or wait?", "What does the other person like to be called by someone they fancy?", "What is the other person's worst date story?", "What is the other person's relationship deal-breaker?",
+]);
+add('knowme_between', 4, [
+  "What is the wildest thing the other person has done for someone they liked?", "What is the other person's most daring story?", "Who would the other person kiss from this group?", "What would the other person never admit to a crush?", "What is the other person's riskiest text?",
+  "What is the other person's worst morning-after moment?", "What does the other person do after a few drinks?", "What is the other person's boldest move ever?", "What is the other person's secret guilty pleasure?", "What is the most reckless thing the other person has done at night?",
+  "What does the other person do when they cannot stop thinking about someone?", "What would the other person do for a night with their crush?", "What is the other person's craziest party story?", "What would the other person never wear on a date?", "What does the other person find irresistible in a person?",
+]);
+
+/* ---- Hidden Agenda missions (conversational, harmless) ---- */
+const ag = (g, arr) => { CV.AGENDA[g].push(...arr); };
+ag(1, [
+  "Get someone to say 'I love pizza' without you suggesting it.", "Get three people to name the same colour.", "Get someone to tell you their favourite word.", "Make someone laugh using only a pun.", "Get two people to say the same word at the same time.",
+  "Get someone to teach you a dance move.", "Get someone to tell you a joke you have never heard.", "Get someone to recommend a film.", "Get someone to say 'I agree' three times in a row.", "Find out someone's first job.",
+  "Get someone to say your name in a funny voice.", "Get someone to tell you about their worst haircut.",
+]);
+ag(2, [
+  "Get someone to tell you their biggest regret.", "Find out someone's worst job.", "Get someone to admit a lie they have told this month.", "Learn who someone looks up to most.", "Get someone to describe the best day of their life.",
+  "Get two people to share a hard lesson they learned.", "Get someone to say the thing they fear most.", "Get someone to admit a secret talent.", "Get someone to give you honest advice.", "Find out what someone would do with one extra day a week.",
+  "Get someone to tell you their dream, out loud.", "Find out someone's biggest pet peeve about you.",
+]);
+ag(3, [
+  "Get someone to say they find you funny.", "Find out whom someone would date in this group.", "Get someone to tell you their first kiss story.", "Get someone to pay you a compliment on your looks.", "Get three people to say 'you look good tonight'.",
+  "Get someone to tell you their most embarrassing date.", "Get someone to hug you for more than five seconds.", "Find out what someone's love language is.", "Get someone to hold your hand for a moment.", "Get someone to recommend a love song.",
+  "Get someone to blush.", "Get someone to say 'I like your style'.",
+]);
+ag(4, [
+  "Get someone to dare you to do something bold, and do it.", "Get two people to clink glasses with you at the same time.", "Get someone to give you a hug and a cheek kiss.", "Get someone to tell you who they find most attractive here.", "Get someone to whisper something naughty, kept PG, into your ear.",
+  "Get someone to say 'let's get out of here'.", "Get someone to dance with you.", "Get someone to share their wildest party story.", "Get three people to take a shot, or a sip, at the same moment as you.", "Get someone to admit a crush in this room.",
+  "Get someone to lean in as if for a kiss.", "Get someone to say they have a secret about you.",
+]);
+
+/* ---- Icebreakers ---- */
+const ice = (k, arr) => { CV.ICE[k].push(...arr); };
+ice('firstdate', [
+  "What is the most spontaneous thing you have done?", "What is your favourite way to spend a Sunday?", "What is your love language?", "What is a dealbreaker for you?", "What was your most embarrassing moment this year?",
+  "What song describes your week?", "What is your idea of a perfect evening?", "What is the best compliment you have received?", "What are you most excited about this year?", "What is your guilty pleasure?",
+]);
+ice('dinner', [
+  "What was the worst food you have eaten and loved?", "Which two people from history would you invite to dinner?", "What would your last meal be?", "What is the best story you have from a restaurant?", "What is your signature dish?",
+  "What was your funniest travel disaster?", "What would you do with a free year?", "What is the best present you have given?", "What was the most expensive thing you ever regretted buying?", "What did you want to be when you grew up, and what happened?",
+]);
+ice('newgroup', [
+  "What is a skill you have that surprises people?", "Where would you live if you could live anywhere?", "What is the one thing you cannot go a day without?", "What is the worst job you have had?", "What is your hidden talent?",
+  "What was the last thing you binge-watched?", "What is the best compliment someone gave you recently?", "What would you do on your dream day off?", "What is your most irrational fear?", "What would your superpower be?",
+]);
+ice('couples', [
+  "What is something you have never told me?", "What is one thing you would like us to do more of?", "What is your favourite memory of the last year?", "What would you like us to do for our next date?", "What is one thing I do that makes you feel loved?",
+  "What is a dream we should chase together?", "What is one thing you would change about our routine?", "What is a moment you were proud of me?", "What does a perfect day with me look like?", "What do you think we will be doing in ten years?",
+]);
+})();
+
+;
+/* ---- js/content-batch7.js ---- */
+/* Content batch 7: word packs (Heads Up / Charades), Taboo, Spelling Bee, Higher or Lower. */
+(function () {
+const W = (k, arr) => { arr.forEach(x => { if (!CV.WORDS[k].includes(x)) CV.WORDS[k].push(x); }); };
+W('animals', ['Lion', 'Hyena', 'Cheetah', 'Gorilla', 'Parrot', 'Snake', 'Spider', 'Bat', 'Eagle', 'Dolphin', 'Shark', 'Crab', 'Frog', 'Camel', 'Wolf', 'Bee', 'Rhino', 'Peacock', 'Ostrich', 'Lizard', 'Whale', 'Owl', 'Mosquito', 'Cow', 'Goat', 'Rooster', 'Squirrel', 'Jellyfish']);
+W('movies', ['The Avengers', 'Mission Impossible', 'Game of Thrones', 'Breaking Bad', 'Titanic', 'Jurassic Park', 'Harry Potter', 'Lord of the Rings', 'The Godfather', 'Lucifer', 'The Office', 'Friends', 'Naruto', 'Dragon Ball', 'Tom and Jerry', 'Toy Story', 'Finding Nemo', 'Mr. Bean', 'Fast and Furious', 'Wakanda Forever', 'Money Heist', 'Prison Break', 'The Lion King', 'Aladdin', 'Cinderella', 'Batman', 'Superman', 'Grey\'s Anatomy']);
+W('food', ['Nshima and kapenta', 'Ifisashi', 'Samp', 'Chicken wings', 'Spaghetti', 'Salad', 'Soup', 'Fish and chips', 'Hotdog', 'Cake', 'Doughnut', 'Fritters', 'Samosa', 'Biryani', 'Rice and beans', 'Sausage', 'Egg', 'Orange juice', 'Tea', 'Milkshake', 'Watermelon', 'Banana', 'Grilled corn', 'Ice lolly', 'Pumpkin leaves', 'Mopane worms', 'Biltong', 'Chapati']);
+W('jobs', ['Doctor', 'Police officer', 'Soldier', 'Firefighter', 'Judge', 'Journalist', 'Dentist', 'Plumber', 'Electrician', 'Bus conductor', 'Cashier', 'Tailor', 'Hairdresser', 'Magician', 'DJ', 'Actor', 'Politician', 'Astronaut', 'Waiter', 'Surgeon', 'Pastor', 'Fisherman', 'Miner', 'Security guard', 'Vet', 'Referee', 'Comedian', 'Boxer']);
+W('places', ['Lusaka', 'Livingstone', 'Kafue', 'Copperbelt', 'Lake Tanganyika', 'Zoo', 'Bank', 'Prison', 'Wedding hall', 'Salon', 'Pharmacy', 'Petrol station', 'Mall', 'Beer garden', 'School', 'Mosque', 'Farm', 'Mountain', 'Desert', 'Island', 'Forest', 'Swimming pool', 'Bus stop', 'Hotel', 'Police station', 'Graveyard', 'Kitchen', 'Bathroom']);
+W('actions', ['Yawning', 'Waving', 'Running', 'Praying', 'Shaving', 'Snoring', 'Juggling', 'Jumping', 'Skipping rope', 'Painting', 'Washing clothes', 'Carrying water', 'Kissing', 'Hugging', 'Shivering', 'Laughing', 'Whistling', 'Playing guitar', 'Riding a horse', 'Climbing a tree', 'Fixing a car', 'Taking a shower', 'Giving a speech', 'Walking a dog', 'Throwing a ball', 'Applying makeup', 'Arguing', 'Falling in love']);
+W('sports', ['Cricket', 'Hockey', 'Badminton', 'Wrestling', 'Karate', 'Archery', 'Gymnastics', 'Marathon', 'Sprinting', 'High jump', 'Long jump', 'Javelin', 'Skiing', 'Surfing', 'Baseball', 'Squash', 'Darts', 'Snooker', 'Chess', 'Weightlifting', 'Handball', 'Rowing', 'Skateboarding', 'Water polo', 'Penalty kick', 'Free kick', 'Corner kick', 'Offside']);
+W('medical', ['Hypertension', 'Diabetes', 'Tuberculosis', 'Cholera', 'Stroke', 'Asthma', 'Anaemia', 'Epilepsy', 'Appendicitis', 'Kidney stones', 'Hepatitis', 'Jaundice', 'Defibrillator', 'Syringe', 'Thermometer', 'Ambulance', 'Plaster cast', 'Blood transfusion', 'Biopsy', 'Ultrasound', 'Pacemaker', 'Vaccine', 'Anatomy', 'Pulse', 'Heart attack', 'Ward round', 'Gloves', 'Surgical mask']);
+const T = (k, arr) => { CV.TABOO[k].push(...arr); };
+T('general', [
+  { w: 'Coffee', ban: ['Cup', 'Caffeine', 'Morning', 'Brew', 'Bean'] }, { w: 'Beach', ban: ['Sand', 'Sea', 'Swim', 'Sun', 'Waves'] }, { w: 'Dentist', ban: ['Teeth', 'Drill', 'Mouth', 'Pain', 'Cavity'] }, { w: 'Selfie', ban: ['Photo', 'Phone', 'Camera', 'Face', 'Instagram'] }, { w: 'Boyfriend', ban: ['Girlfriend', 'Dating', 'Love', 'Partner', 'Relationship'] },
+  { w: 'Hangover', ban: ['Drink', 'Headache', 'Morning', 'Alcohol', 'Party'] }, { w: 'Netflix', ban: ['Movie', 'Series', 'Watch', 'Streaming', 'Chill'] }, { w: 'Wi-Fi', ban: ['Internet', 'Router', 'Password', 'Connection', 'Signal'] }, { w: 'Minibus', ban: ['Taxi', 'Conductor', 'Passengers', 'Transport', 'Fare'] }, { w: 'Funeral', ban: ['Dead', 'Burial', 'Coffin', 'Grave', 'Mourning'] },
+  { w: 'Gym', ban: ['Weights', 'Exercise', 'Muscle', 'Workout', 'Fit'] }, { w: 'Karaoke', ban: ['Sing', 'Song', 'Microphone', 'Lyrics', 'Bar'] }, { w: 'Honeymoon', ban: ['Wedding', 'Trip', 'Married', 'Couple', 'Holiday'] }, { w: 'Graduation', ban: ['Degree', 'University', 'Gown', 'Certificate', 'Cap'] }, { w: 'Power cut', ban: ['Electricity', 'Light', 'ZESCO', 'Dark', 'Load shedding'] },
+  { w: 'Toothbrush', ban: ['Teeth', 'Paste', 'Mouth', 'Brush', 'Clean'] }, { w: 'Barbershop', ban: ['Hair', 'Cut', 'Barber', 'Beard', 'Shave'] }, { w: 'Alarm clock', ban: ['Wake', 'Morning', 'Sleep', 'Ring', 'Time'] }, { w: 'Birthday cake', ban: ['Candles', 'Eat', 'Party', 'Sweet', 'Blow'] }, { w: 'Receipt', ban: ['Shop', 'Pay', 'Proof', 'Paper', 'Bill'] },
+]);
+T('medical', [
+  { w: 'Blood pressure', ban: ['Heart', 'Cuff', 'High', 'Reading', 'Arm'] }, { w: 'Vaccine', ban: ['Injection', 'Immunity', 'Needle', 'Virus', 'Protect'] }, { w: 'X-ray', ban: ['Bone', 'Image', 'Radiation', 'Chest', 'Film'] }, { w: 'Ambulance', ban: ['Emergency', 'Siren', 'Hospital', 'Patient', 'Van'] }, { w: 'Pneumonia', ban: ['Lung', 'Infection', 'Cough', 'Chest', 'Fever'] },
+  { w: 'Surgeon', ban: ['Operation', 'Knife', 'Theatre', 'Doctor', 'Cut'] }, { w: 'Paracetamol', ban: ['Pain', 'Fever', 'Tablet', 'Headache', 'Drug'] }, { w: 'Pulse', ban: ['Heart', 'Wrist', 'Beat', 'Rate', 'Count'] }, { w: 'Dehydration', ban: ['Water', 'Thirst', 'Fluids', 'Dry', 'Drink'] }, { w: 'Cholera', ban: ['Diarrhoea', 'Water', 'Outbreak', 'Dehydration', 'Bacteria'] },
+  { w: 'Stroke', ban: ['Brain', 'Paralysis', 'Clot', 'Face', 'Speech'] }, { w: 'Asthma', ban: ['Inhaler', 'Breath', 'Wheeze', 'Lungs', 'Attack'] }, { w: 'Plaster cast', ban: ['Bone', 'Fracture', 'Arm', 'Break', 'White'] }, { w: 'Epilepsy', ban: ['Seizure', 'Fits', 'Brain', 'Shaking', 'Convulsion'] },
+]);
+// Spelling Bee: [word, definition, sentence]
+const S = (track, lvl, arr) => { CV.SPELL[track][lvl].push(...arr); };
+S('gen', 1, [['house', 'A building where people live.', 'Their house has a red door.'], ['water', 'The clear liquid we drink.', 'Please drink more water.'], ['happy', 'Feeling pleased.', 'She was happy to see us.']]);
+S('gen', 2, [['school', 'A place where children learn.', 'The school opens at seven.'], ['summer', 'The warmest season.', 'We swim a lot in summer.'], ['family', 'A group of related people.', 'My family lives in Ndola.']]);
+S('gen', 3, [['journey', 'A trip from one place to another.', 'The journey took four hours.'], ['neighbour', 'A person who lives near you.', 'Our neighbour waved hello.'], ['holiday', 'A time away from work or school.', 'They spent the holiday at the lake.']]);
+S('gen', 4, [['guarantee', 'A promise that something will happen.', 'The shop gave a one-year guarantee.'], ['definitely', 'Without any doubt.', 'It will definitely rain tonight.'], ['environment', 'The natural world around us.', 'We must protect the environment.']]);
+S('gen', 5, [['accommodation', 'A place to stay.', 'The hotel offers free accommodation.'], ['maintenance', 'Work done to keep something in good condition.', 'The road is closed for maintenance.'], ['occasionally', 'Now and then.', 'He occasionally visits his cousins.']]);
+S('gen', 6, [['exaggerate', 'To say something is bigger than it is.', 'Do not exaggerate the story.'], ['acquaintance', 'Someone you know slightly.', 'He is an acquaintance from work.'], ['parliament', 'The group that makes the laws of a country.', 'Parliament met on Monday.']]);
+S('gen', 7, [['entrepreneur', 'A person who starts a business.', 'She is a young entrepreneur.'], ['conscientious', 'Careful and hard-working.', 'A conscientious student reads every page.'], ['surveillance', 'Close watching of someone or something.', 'The shop uses camera surveillance.']]);
+S('gen', 8, [['miscellaneous', 'Of various kinds.', 'The drawer held miscellaneous items.'], ['quintessential', 'The most perfect example of something.', 'Nshima is the quintessential Zambian meal.'], ['supersede', 'To take the place of.', 'The new rule will supersede the old one.']]);
+S('gen', 9, [['pneumonoultramicroscopic', 'Extremely small, only seen with a microscope.', 'It was a pneumonoultramicroscopic particle.'], ['sesquipedalian', 'Using very long words.', 'His sesquipedalian speech bored the audience.'], ['eleemosynary', 'Relating to charity.', 'It is an eleemosynary organisation.']]);
+S('gen', 10, [['floccinaucinihilipilification', 'The act of judging something as worthless.', 'His floccinaucinihilipilification of the idea was unfair.'], ['antidisestablishmentarianism', 'Opposition to the removal of the established church.', 'Antidisestablishmentarianism is a famously long word.'], ['hippopotomonstrosesquippedaliophobia', 'The fear of long words.', 'The name of the phobia is itself a long word.']]);
+S('med', 1, [['skin', 'The outer covering of the body.', 'The nurse checked her skin.'], ['lung', 'An organ used for breathing.', 'Smoke damages the lung.'], ['pulse', 'The beat of the heart felt in the wrist.', 'He felt her pulse.']]);
+S('med', 2, [['spine', 'The backbone.', 'He injured his spine.'], ['liver', 'A large organ that cleans the blood.', 'The liver makes bile.'], ['fever', 'A high body temperature.', 'The child had a fever.']]);
+S('med', 3, [['kidney', 'An organ that filters blood and makes urine.', 'She has one working kidney.'], ['vaccine', 'A medicine that protects against a disease.', 'The vaccine was given in the arm.'], ['patient', 'A person receiving medical care.', 'The patient was calm.']]);
+S('med', 4, [['antibiotic', 'A medicine that kills bacteria.', 'He took an antibiotic for ten days.'], ['bacteria', 'Tiny living things, some of which cause disease.', 'Bacteria can cause infections.'], ['inflammation', 'Redness and swelling in part of the body.', 'The inflammation was in his knee.']]);
+S('med', 5, [['appendicitis', 'Inflammation of the appendix.', 'She was operated on for appendicitis.'], ['ligament', 'Tissue that connects bone to bone.', 'He tore a ligament playing football.'], ['sphygmomanometer', 'An instrument for measuring blood pressure.', 'The nurse used a sphygmomanometer.']]);
+S('med', 6, [['peritoneum', 'The lining of the abdominal cavity.', 'Infection reached the peritoneum.'], ['hypoglycaemia', 'Abnormally low blood sugar.', 'Hypoglycaemia can cause confusion.'], ['gastrocnemius', 'A large muscle in the calf.', 'The gastrocnemius was strained.']]);
+S('med', 7, [['tachycardia', 'A faster than normal heart rate.', 'The monitor showed tachycardia.'], ['mononucleosis', 'A viral infection known as glandular fever.', 'He missed exams because of mononucleosis.'], ['osteoporosis', 'A condition in which bones become weak.', 'Osteoporosis is common after menopause.']]);
+S('med', 8, [['encephalitis', 'Inflammation of the brain.', 'The child was treated for encephalitis.'], ['hepatosplenomegaly', 'Enlargement of the liver and the spleen.', 'The exam showed hepatosplenomegaly.'], ['myocardial', 'Relating to the heart muscle.', 'A myocardial infarction is a heart attack.']]);
+S('med', 9, [['pheochromocytoma', 'A tumour of the adrenal gland.', 'Pheochromocytoma can cause very high blood pressure.'], ['glomerulonephritis', 'Inflammation of the filters in the kidney.', 'Glomerulonephritis can follow a throat infection.'], ['cholecystectomy', 'Surgical removal of the gallbladder.', 'She had a cholecystectomy last week.']]);
+S('med', 10, [['pseudohypoparathyroidism', 'A disorder in which the body does not respond to parathyroid hormone.', 'Pseudohypoparathyroidism is rare.'], ['electroencephalography', 'Recording of electrical activity in the brain.', 'Electroencephalography is used to study seizures.'], ['immunohistochemistry', 'A lab method that uses antibodies to find proteins in tissue.', 'Immunohistochemistry helped identify the tumour.']]);
+// Higher or Lower: [name, value]. Approximate, widely published figures.
+const H = (k, arr) => { CV.HOL[k].items.push(...arr); };
+H('world', [['Indonesia', 278], ['Pakistan', 240], ['Bangladesh', 173], ['Russia', 144], ['Mexico', 129], ['Ethiopia', 126], ['Philippines', 117], ['DR Congo', 102], ['Tanzania', 67], ['Uganda', 49], ['Ghana', 34], ['Canada', 40], ['France', 68], ['Spain', 48], ['Italy', 59], ['Argentina', 46], ['Australia', 26], ['Zimbabwe', 16], ['Malawi', 21], ['Botswana', 2.6]]);
+H('animals', [['Hare', 70], ['Wildebeest', 80], ['Kangaroo', 70], ['Rhino', 50], ['Hippo', 30], ['Giant tortoise', 0.3], ['Garden snail', 0.05], ['Warthog', 48], ['Gazelle', 80]]);
+H('food', [['Orange', 47], ['Cheese pizza', 266], ['Cooked pasta', 131], ['Peanuts', 567], ['Honey', 304], ['Plain yoghurt', 61], ['Salmon', 208], ['Olive oil', 884], ['Sweet potato', 86], ['Broccoli', 34], ['Watermelon', 30], ['Mango', 60], ['Groundnuts roasted', 585], ['White sugar', 387], ['Oats', 389]]);
+})();
 
 ;
 /* ---- js/core.js ---- */
@@ -1066,7 +1356,8 @@ CV.ICE = {
   'use strict';
   const CV = window.CV, S = CV.S, A = CV.A, $ = CV.$, esc = CV.esc;
   const R = CV.R = {};
-  CV.go = (n, ...a) => { if (R[n]) R[n](...a); };
+  CV.enter = () => { const sc = document.getElementById('screen'); if (!sc) return; sc.classList.remove('enter'); void sc.offsetWidth; sc.classList.add('enter'); clearTimeout(CV._en); CV._en = setTimeout(() => sc.classList.remove('enter'), 600); };
+  CV.go = (n, ...a) => { if (R[n]) { R[n](...a); CV.enter(); } };
   CV.lastTab = 'home';
   A.tab = v => { CV.lastTab = v; CV.go(v); };
   A.back = () => CV.go(CV.lastTab || 'home');
@@ -2296,7 +2587,7 @@ CV.ICE = {
   const T = {}; let cur = null;
   const th = t => `<div class="head"><button class="icb" data-a="tab" data-v="tools" aria-label="Back">${CV.ic('back')}</button><h1>${esc(t)}</h1><span class="icb ph"></span></div>`;
   const show = (id, html, o = {}) => { cur = id; CV.view(html, Object.assign({ tab: 'tools' }, o)); };
-  A.tool = id => { T[id](); };
+  A.tool = id => { T[id](); CV.enter(); };
   const num = (id, d) => { const v = parseFloat(($(id) || {}).value); return isNaN(v) ? d : v; };
   const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
@@ -2340,28 +2631,51 @@ CV.ICE = {
   const DT = { d6: [1, 2, 3, 4, 5, 6], speed: [1, 2, 3, 'Next', 'Next', 'Bus'], d3: [0, 1, 2], d2: [0, 1], d4: [1, 2, 3, 4], d8: [1, 2, 3, 4, 5, 6, 7, 8], d10: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], d12: Array.from({ length: 12 }, (_, i) => i + 1), d20: Array.from({ length: 20 }, (_, i) => i + 1) };
   const D = { n: 2, t: 'd6', custom: 'Yes, No, Maybe', vals: [] };
   const faces = () => D.t === 'custom' ? D.custom.split(',').map(s => s.trim()).filter(Boolean) : DT[D.t];
+  const PIPS = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
+  const dieHTML = v => (D.t === 'd6' && typeof v === 'number' && PIPS[v]) ? `<span class="pg">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(c => `<i class="${PIPS[v].includes(c) ? 'on' : ''}"></i>`).join('')}</span>` : esc(v);
   T.dice = () => {
     const tot = D.vals.every(v => typeof v === 'number') && D.vals.length ? D.vals.reduce((a, b) => a + b, 0) : null;
     show('dice', `${th('Dice')}<h3>Type</h3><div class="chips">${[['d6', 'Standard'], ['speed', 'Speed die'], ['d3', '0-1-2'], ['d2', '0-1'], ['d4', 'd4'], ['d8', 'd8'], ['d10', 'd10'], ['d12', 'd12'], ['d20', 'd20'], ['custom', 'Custom']].map(([v, l]) => `<button class="chip ${D.t === v ? 'on' : ''}" data-a="dicet" data-v="${v}">${l}</button>`).join('')}</div>
       ${D.t === 'custom' ? `<input id="dcus" value="${esc(D.custom)}" placeholder="Faces, separated by commas" style="width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;outline:0;margin-top:8px">` : ''}
       <h3>How many</h3>${CV.seg([1, 2, 3, 4, 5, 6].map(n => [n, n]), D.n, 'diceN')}
-      <div class="dice" id="dv">${D.vals.map(v => `<div class="die">${esc(v)}</div>`).join('') || '<p class="mu center">Tap Roll.</p>'}</div>${tot !== null ? `<h1 class="center">Total ${tot}</h1>` : ''}
+      <div class="dice" id="dv">${D.vals.map(v => `<div class="die ${D.t === 'd6' ? 'pipd' : ''}">${dieHTML(v)}</div>`).join('') || '<p class="mu center">Tap Roll.</p>'}</div>${tot !== null ? `<h1 class="center" id="dtot">Total ${tot}</h1>` : ''}
       ${CV.btn('Roll', 'diceroll', '', 'primary big')}`);
   };
   A.dicet = v => { D.t = v; D.vals = []; T.dice(); };
   A.diceN = v => { D.n = +v; D.vals = []; T.dice(); };
   A.diceroll = () => {
     if (D.t === 'custom' && $('#dcus')) D.custom = $('#dcus').value;
-    const f = faces(); if (!f.length) return; let k = 0;
-    const id = setInterval(() => { D.vals = Array.from({ length: D.n }, () => CV.pick(f)); k++; CV.tone(300 + Math.random() * 300, 0.04); if (k > 8) { clearInterval(id); CV.vib(30); } T.dice(); }, 70);
-    CV.onLeave(() => clearInterval(id));
+    const f = faces(); if (!f.length) return;
+    const fin = Array.from({ length: D.n }, () => CV.pick(f)); D.vals = fin;
+    T.dice();
+    const els = [...document.querySelectorAll('#dv .die')], tot = $('#dtot'), t0 = Date.now();
+    if (tot) tot.style.opacity = 0;
+    const ends = els.map((_, i) => 1050 + i * 140), done = els.map(() => false);
+    els.forEach((el, i) => {
+      const turns = (Math.random() < 0.5 ? -1 : 1) * (2 + Math.floor(Math.random() * 2)) * 360, dx = (Math.random() - 0.5) * 70;
+      el.animate([
+        { transform: `translate(${dx}px,-170px) rotate(0deg) scale(1.3)`, offset: 0 },
+        { transform: `translate(0,0) rotate(${turns * 0.55}deg) scale(1)`, offset: 0.5 },
+        { transform: `translate(${-dx / 4}px,-42px) rotate(${turns * 0.8}deg) scale(1.06)`, offset: 0.68 },
+        { transform: `translate(0,0) rotate(${turns * 0.93}deg) scale(1)`, offset: 0.84 },
+        { transform: `translate(0,-10px) rotate(${turns}deg)`, offset: 0.92 },
+        { transform: `translate(0,0) rotate(${turns}deg)`, offset: 1 }], { duration: ends[i], easing: 'ease-out' });
+    });
+    const id = CV.every(65, () => {
+      const t = Date.now() - t0; let all = true;
+      els.forEach((el, i) => {
+        if (done[i]) return;
+        if (t >= ends[i]) { done[i] = true; el.innerHTML = dieHTML(fin[i]); CV.tone(170, 0.07, 'triangle', 0.3); CV.vib(18); } else { all = false; el.innerHTML = dieHTML(CV.pick(f)); if (i === 0) CV.tone(260 + Math.random() * 260, 0.025, 'square', 0.05); }
+      });
+      if (all) { clearInterval(id); if (tot) tot.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.15)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 380, fill: 'forwards' }); CV.tone(880, 0.12); }
+    });
   };
 
   // ---------- Random number ----------
   const R = { min: 1, max: 100, n: 1, uniq: true, out: [] };
   T.rng = () => {
     show('rng', `${th('Random number')}<div class="row2"><label class="mu small">From<input id="rmin" type="number" value="${R.min}" class="num"></label><label class="mu small">To<input id="rmax" type="number" value="${R.max}" class="num"></label><label class="mu small">How many<input id="rn" type="number" min="1" max="20" value="${R.n}" class="num"></label></div>
-      ${CV.switchRow('No repeats', R.uniq, 'rnguniq', '')}<div class="wordbig" style="color:var(--ac)">${R.out.length ? R.out.join(' · ') : '–'}</div>${CV.btn('Generate', 'rnggo', '', 'primary big')}`);
+      ${CV.switchRow('No repeats', R.uniq, 'rnguniq', '')}<div class="reels" id="rr">${R.out.length ? R.out.map(v => `<div class="reel">${v}</div>`).join('') : '<div class="reel">–</div>'}</div>${CV.btn('Generate', 'rnggo', '', 'primary big')}`);
   };
   A.rnguniq = () => { R.uniq = !R.uniq; keepR(); T.rng(); };
   const keepR = () => { R.min = num('#rmin', R.min); R.max = num('#rmax', R.max); R.n = Math.min(20, Math.max(1, num('#rn', R.n))); };
@@ -2369,7 +2683,20 @@ CV.ICE = {
     keepR(); const lo = Math.min(R.min, R.max), hi = Math.max(R.min, R.max), span = hi - lo + 1, out = [];
     const n = R.uniq ? Math.min(R.n, span) : R.n;
     while (out.length < n) { const v = lo + CV.rnd(span); if (!R.uniq || !out.includes(v)) out.push(v); }
-    R.out = out; CV.tone(700, 0.08); T.rng();
+    R.out = out; T.rng();
+    const els = [...document.querySelectorAll('#rr .reel')], t0 = Date.now(), ends = els.map((_, i) => 1500 + i * 220), done = els.map(() => false);
+    els.forEach(el => el.classList.add('rolling'));
+    let last = 0;
+    const id = CV.every(55, () => {
+      const t = Date.now() - t0; let all = true;
+      els.forEach((el, i) => {
+        if (done[i]) return;
+        if (t >= ends[i]) { done[i] = true; el.textContent = out[i]; el.classList.remove('rolling'); el.animate([{ transform: 'scale(1.35)' }, { transform: 'scale(.94)' }, { transform: 'scale(1)' }], { duration: 420 }); CV.tone(880 + i * 90, 0.14, 'triangle', 0.25); CV.vib(25); }
+        else { all = false; el.textContent = lo + CV.rnd(span); }
+      });
+      if (t - last > 90 + t / 14 && !all) { last = t; CV.tone(300 + Math.random() * 400, 0.03, 'square', 0.05); }
+      if (all) clearInterval(id);
+    });
   };
 
   // ---------- Spin the wheel ----------
@@ -2403,7 +2730,27 @@ CV.ICE = {
   const BALL = ['Yes', 'No', 'Definitely', 'Not a chance', 'Ask again', 'Most likely', 'Very doubtful', 'Without a doubt', 'Better not say', 'Signs point to yes'];
   T.decide = () => show('decide', `${th('Decide')}${CV.seg([['coin', 'Coin'], ['ball', '8-ball']], DC.mode, 'decmode')}<div class="coin ${DC.out ? 'shown' : ''}" id="dco"><span>${esc(DC.out || '?')}</span></div>${CV.btn(DC.mode === 'coin' ? 'Flip' : 'Ask', 'decgo', '', 'primary big')}`);
   A.decmode = v => { DC.mode = v; DC.out = ''; T.decide(); };
-  A.decgo = () => { const e = $('#dco'); e.classList.remove('shown'); e.classList.add('spin'); CV.tone(500, 0.05); CV.after(700, () => { DC.out = DC.mode === 'coin' ? CV.pick(['Heads', 'Tails']) : CV.pick(BALL); CV.tone(800, 0.15); CV.vib(40); T.decide(); }); };
+  A.decgo = () => {
+    if (DC.busy) return; DC.busy = true;
+    const e = $('#dco'), res = DC.mode === 'coin' ? CV.pick(['Heads', 'Tails']) : CV.pick(BALL);
+    e.classList.remove('shown'); e.firstElementChild.textContent = DC.mode === 'coin' ? '' : '8';
+    let anim;
+    if (DC.mode === 'coin') {
+      const turns = 6 + (res === 'Heads' ? 0 : 0.5);   // half turn shows the other face
+      anim = e.animate([
+        { transform: 'perspective(700px) translateY(0) rotateX(0deg) scale(1)', offset: 0 },
+        { transform: `perspective(700px) translateY(-190px) rotateX(${turns * 360 * 0.5}deg) scale(1.5)`, offset: 0.45 },
+        { transform: `perspective(700px) translateY(0) rotateX(${turns * 360 * 0.95}deg) scale(1)`, offset: 0.85 },
+        { transform: `perspective(700px) translateY(-26px) rotateX(${turns * 360}deg) scale(1.05)`, offset: 0.93 },
+        { transform: `perspective(700px) translateY(0) rotateX(${turns * 360}deg) scale(1)`, offset: 1 }], { duration: 1700, easing: 'ease-out' });
+      for (let i = 0; i < 14; i++) CV.after(i * 110, () => CV.tone(1400 - i * 40, 0.03, 'triangle', 0.08));
+    } else {
+      anim = e.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: 'translate(-16px,6px) rotate(-8deg)' }, { transform: 'translate(16px,-6px) rotate(8deg)' }, { transform: 'translate(-14px,-8px) rotate(-6deg)' }, { transform: 'translate(14px,8px) rotate(6deg)' }, { transform: 'translate(-8px,0) rotate(-3deg)' }, { transform: 'translate(0,0) rotate(0)' }], { duration: 1500, easing: 'ease-in-out' });
+      for (let i = 0; i < 12; i++) CV.after(i * 120, () => CV.tone(120 + (i % 2) * 60, 0.05, 'sawtooth', 0.08));
+    }
+    anim.onfinish = () => { DC.busy = false; DC.out = res; CV.tone(900, 0.2); CV.tone(1300, 0.25, 'triangle', 0.2, 0.1); CV.vib(45); T.decide(); const c = $('#dco'); if (c) c.animate([{ transform: 'scale(.7)', opacity: 0.4 }, { transform: 'scale(1.12)', opacity: 1 }, { transform: 'scale(1)' }], { duration: 450 }); };
+    CV.onLeave(() => { DC.busy = false; });
+  };
 
   // ---------- Timers (several at once) ----------
   const TM = []; let tmId = 1;
@@ -2443,7 +2790,7 @@ CV.ICE = {
   const SK = {}, LF = { start: 20, round: 1 };
   T.score = () => {
     const nm = names();
-    show('score', `${th('Scorekeeper')}<p class="mu small">A separate tally. It does not touch the party scoreboard.</p>${peopleHTML()}${nm.map(n => `<div class="row"><b>${esc(n)}</b><div class="row2" style="flex:none;align-items:center"><button class="icb" data-a="skadd" data-v="${esc(n)}|-1">−</button><b style="min-width:34px;text-align:center;font-size:22px;color:var(--ac)">${SK[n] || 0}</b><button class="icb" data-a="skadd" data-v="${esc(n)}|1">+</button></div></div>`).join('')}${CV.btn('Reset scores', 'skreset', '', 'ghost big')}`);
+    show('score', `${th('Scorekeeper')}<p class="mu small">A separate tally. It does not touch the party scoreboard.</p>${peopleHTML()}${nm.map(n => `<div class="row"><b>${esc(n)}</b><div class="row2" style="flex:none;align-items:center"><button class="icb" data-a="skadd" data-v="${esc(n)}|-1">−</button><b class="npop" style="min-width:34px;text-align:center;font-size:22px;color:var(--ac)">${SK[n] || 0}</b><button class="icb" data-a="skadd" data-v="${esc(n)}|1">+</button></div></div>`).join('')}${CV.btn('Reset scores', 'skreset', '', 'ghost big')}`);
   };
   A.skadd = v => { const [n, d] = v.split('|'); SK[n] = (SK[n] || 0) + +d; T.score(); };
   A.skreset = () => { Object.keys(SK).forEach(k => delete SK[k]); T.score(); };
@@ -2453,7 +2800,7 @@ CV.ICE = {
     const nm = names();
     show('life', `${th('Life and round counter')}<div class="center"><div class="eyebrow">Round</div><div class="row2" style="justify-content:center;align-items:center"><button class="icb" data-a="rnd" data-v="-1">−</button><h1 class="huge">${LF.round}</h1><button class="icb" data-a="rnd" data-v="1">+</button></div></div>
       <h3>Start from</h3>${CV.seg([[20, '20'], [40, '40'], [100, '100']], LF.start, 'lifestart')}${peopleHTML()}
-      ${nm.map(n => { const v = LF[n] === undefined ? LF.start : LF[n]; return `<div class="row"><b>${esc(n)}</b><div class="row2" style="flex:none;align-items:center"><button class="icb" data-a="lf" data-v="${esc(n)}|-1">−</button><b style="min-width:44px;text-align:center;font-size:26px;color:${v <= 0 ? 'var(--danger)' : 'var(--ac)'}">${v}</b><button class="icb" data-a="lf" data-v="${esc(n)}|1">+</button></div></div>`; }).join('')}${CV.btn('Reset', 'lifereset', '', 'ghost big')}`);
+      ${nm.map(n => { const v = LF[n] === undefined ? LF.start : LF[n]; return `<div class="row"><b>${esc(n)}</b><div class="row2" style="flex:none;align-items:center"><button class="icb" data-a="lf" data-v="${esc(n)}|-1">−</button><b class="npop" style="min-width:44px;text-align:center;font-size:26px;color:${v <= 0 ? 'var(--danger)' : 'var(--ac)'}">${v}</b><button class="icb" data-a="lf" data-v="${esc(n)}|1">+</button></div></div>`; }).join('')}${CV.btn('Reset', 'lifereset', '', 'ghost big')}`);
   };
   A.rnd = v => { LF.round = Math.max(1, LF.round + +v); T.life(); };
   A.lf = v => { const [n, d] = v.split('|'); LF[n] = (LF[n] === undefined ? LF.start : LF[n]) + +d; T.life(); };
@@ -2464,7 +2811,7 @@ CV.ICE = {
   const TMK = { n: 2, bal: true, res: null };
   T.teams = () => {
     show('teams', `${th('Team maker')}${peopleHTML()}${need(2)}<h3>Teams</h3>${CV.seg([2, 3, 4, 5].map(n => [n, n]), TMK.n, 'tmkn')}${CV.switchRow('Balance men and women', TMK.bal, 'tmkbal', '')}
-      ${TMK.res ? TMK.res.map((t, i) => `<div class="row col"><b>Team ${String.fromCharCode(65 + i)}</b><small>${t.map(esc).join(', ') || 'empty'}</small></div>`).join('') : ''}${CV.btn(TMK.res ? 'Shuffle again' : 'Make teams', 'tmkgo', '', 'primary big')}`);
+      ${TMK.res ? TMK.res.map((t, i) => `<div class="row col tpop" style="animation-delay:${i * 0.14}s"><b>Team ${String.fromCharCode(65 + i)}</b><small>${t.map(esc).join(', ') || 'empty'}</small></div>`).join('') : ''}${CV.btn(TMK.res ? 'Shuffle again' : 'Make teams', 'tmkgo', '', 'primary big')}`);
   };
   A.tmkn = v => { TMK.n = +v; TMK.res = null; T.teams(); };
   A.tmkbal = () => { TMK.bal = !TMK.bal; T.teams(); };
