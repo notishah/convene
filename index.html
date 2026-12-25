@@ -1242,6 +1242,100 @@ add('nhie', 4, [
 })();
 
 ;
+/* ---- js/content-batch9.js ---- */
+/* Content batch 9: 5 more cards per deck per grade for Truth, Dare and Never Have I Ever. */
+(function () {
+const add = (deck, g, arr) => { const d = CV.DECKS[deck][g]; arr.forEach(x => { if (!d.includes(x)) d.push(x); }); };
+// ---------- TRUTH ----------
+add('truth', 1, [
+  'What is the biggest secret you have kept from your parents, and are you still keeping it?',
+  'Who in this room have you talked about behind their back, and what did you say?',
+  'What is the most childish thing you still do?',
+  'What is a compliment you gave that you did not mean?',
+  'What is the one thing you would delete from your search history if everyone here picked up your phone?',
+]);
+add('truth', 2, [
+  'Tell us about the first time you got caught doing something you should not have been doing.',
+  'Who in this room do you think is the most fake, and what gives it away?',
+  'What is the most embarrassing text you have sent to the wrong person?',
+  'What is the worst date you have ever planned or been on?',
+  'What is one thing you pretend to like just to fit in?',
+]);
+add('truth', 3, [
+  'Who in this room would you most want to be stuck in a lift with, and why?',
+  'Tell us about your biggest crush that never went anywhere.',
+  'What is the boldest message you have ever sent to someone you liked?',
+  'What do you notice first about someone you are attracted to?',
+  'Tell us about a time you were caught staring at someone.',
+]);
+add('truth', 4, [
+  'What is the most reckless thing you have done for someone you were attracted to?',
+  'Who here would you swap places with for one night, and what would you do?',
+  'Tell us the most scandalous thing you have heard about someone in this room.',
+  'What is the wildest rumour that has ever been told about you, and how much of it was true?',
+  'Tell us about your most unforgettable night, and leave out only the names.',
+]);
+// ---------- DARE ----------
+add('dare', 1, [
+  'Speak only in questions until your next turn.',
+  'Do your best impression of the person on your left until someone guesses who it is.',
+  'Let the group pick a new name for you that you must answer to for the rest of the game.',
+  'Sing the chorus of a song of the group\'s choice at full volume.',
+  'Give the person on your right a dramatic ten second speech about why they are your hero.',
+]);
+add('dare', 2, [
+  'Let the group send one message from your phone to anyone in your last five chats.',
+  'Do a runway walk across the room and strike a pose at the end.',
+  'Call a friend and tell them you have just won something amazing, then refuse to say what.',
+  'Post a selfie with the silliest face you can make as your story.',
+  'Say something nice about everyone in the room in a dramatic movie trailer voice.',
+]);
+add('dare', 3, [
+  'Whisper something flirty into the ear of the person the group chooses.',
+  'Give the person on your left your best seductive stare for ten seconds without laughing.',
+  'Read your last romantic text out loud in a sultry voice.',
+  'Let someone choose a pickup line and deliver it to the person they pick.',
+  'Describe your ideal date in full detail while holding eye contact with someone.',
+]);
+add('dare', 4, [
+  'Let the group pick someone to give you a ten second shoulder massage while you tell them what you really think of them.',
+  'Swap one item of clothing with the person the group chooses and wear it for the next three rounds.',
+  'Let the group go through your camera roll and pick one photo to explain in detail.',
+  'Dance as seductively as you can for twenty seconds in front of everyone.',
+  'Confess the one thing you have been dying to say to someone in this room.',
+]);
+// ---------- NEVER HAVE I EVER ----------
+add('nhie', 1, [
+  'Never have I ever pretended to be sick to skip something.',
+  'Never have I ever laughed so hard I cried at the wrong moment.',
+  'Never have I ever lied about my age.',
+  'Never have I ever walked into a glass door.',
+  'Never have I ever kept a gift I did not like and said I loved it.',
+]);
+add('nhie', 2, [
+  'Never have I ever sent a text to the wrong person and had to pretend it was on purpose.',
+  'Never have I ever been caught sneaking out of somewhere.',
+  'Never have I ever read someone else\'s messages without them knowing.',
+  'Never have I ever ghosted someone who did not deserve it.',
+  'Never have I ever cried over someone who never knew.',
+]);
+add('nhie', 3, [
+  'Never have I ever had a crush on a friend\'s partner.',
+  'Never have I ever kissed someone on the first date.',
+  'Never have I ever had a dream about someone in this room.',
+  'Never have I ever sent a flirty message and instantly regretted it.',
+  'Never have I ever pretended to be single when I was not.',
+]);
+add('nhie', 4, [
+  'Never have I ever been caught in a compromising situation by someone I knew.',
+  'Never have I ever kept a secret that could have ended a friendship.',
+  'Never have I ever lost track of the night and woken up unsure of how I got home.',
+  'Never have I ever had feelings for two people at once.',
+  'Never have I ever done something on a dare that I still think about.',
+]);
+})();
+
+;
 /* ---- js/core.js ---- */
 /* Convene core: helpers, storage, audio, router, UI primitives. */
 (function () {
@@ -2596,7 +2690,7 @@ add('nhie', 4, [
     const [a, b] = G.range.split('-').map(Number), d = (a + Math.random() * (b - a)) * 1000;
     CV.view(`<div class="center pen" style="background:#000"><div class="eyebrow">Wait for it</div><h1>Phone face down</h1><p class="mu">Everyone hands near the cups.</p></div>`, { bar: false, cls: 'dark' });
     CV.awake();
-    CV.after(d, () => { CV.alarm(); CV.vib([300, 100, 300, 100, 300]); CV.view(`<div class="center pen" style="background:var(--ac);color:var(--onac)"><h1 style="font-size:64px">GRAB</h1>${CV.btn('Who got the cup?', 'cgwho', '', 'dark big')}</div>`, { bar: false }); });
+    CV.after(d, () => { CV.alarm(); CV.vib([300, 100, 300, 100, 300]); CV.view(`<div class="center pen" style="background:var(--ac);color:var(--onac)"><h1 style="font-size:64px">GRAB</h1>${CV.btn('Who got the cup?', 'cgwho', '', 'dark big')}</div>`, { bar: false }); const gb = $('.pen h1'); if (gb) { gb.animate([{ transform: 'perspective(500px) translateZ(-400px) scale(.2)', opacity: 0 }, { transform: 'perspective(500px) translateZ(60px) scale(1.25)', opacity: 1, offset: .6 }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.2,1)' }); gb.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 500, delay: 450, iterations: Infinity }); } });
   };
   function cgWho() {
     const ok = G.groups.every((g, i) => G.win[i].length === g.length - 1);
