@@ -273,6 +273,9 @@ input.num{width:100%;background:var(--sf);border:1px solid var(--ln);border-radi
 @keyframes mdone{0%{transform:scale(1)}40%{transform:scale(1.14);box-shadow:0 0 28px var(--ac)}100%{transform:scale(1)}}
 .pcard{box-shadow:0 22px 36px rgba(0,0,0,.55),inset 0 -5px 0 rgba(0,0,0,.1)}
 .rank,.row{transition:transform .2s}.row:active{transform:scale(.985)}
+.tbar{height:6px;border-radius:99px;background:#222;margin-top:8px;overflow:hidden;width:150px}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#6f9a14,var(--ac));border-radius:99px;transition:width .25s linear}
+.tmbig.low{color:var(--danger);animation:tlow 1s ease-in-out infinite}@keyframes tlow{50%{transform:scale(1.12)}}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tchip{background:var(--ac);color:var(--onac);font-weight:700;border-radius:99px;padding:5px 12px;font-size:14px;animation:popn .45s cubic-bezier(.2,1.5,.4,1) both;box-shadow:0 4px 0 #7da81f}
 </style>
 <style>
 #splash{position:fixed;inset:0;background:#000;z-index:100;display:grid;place-items:center;transition:opacity .5s}
@@ -1269,6 +1272,7 @@ CV.HOL.body = { label: 'Body', metric: 'typical adult length in cm', items: [['S
     const seen = (S.seen[deck] = S.seen[deck] || {});
     const mix = CV.MIX[grade], gs = Object.keys(mix).map(Number);
     const all = gs.flatMap(g => cardsOf(deck, g));
+    ((S.mine && S.mine[deck]) || []).forEach((tx, i) => all.push({ id: 'u' + deck[0] + i + '-' + tx.length, t: tx, g: grade }));
     if (!all.length) return { id: 'none', t: 'No cards yet.', g: grade };
     const fresh = all.filter(c => !present.some(p => seen[c.id] && seen[c.id][p]));
     let card;
@@ -1545,10 +1549,24 @@ CV.HOL.body = { label: 'Body', metric: 'typical adult length in cm', items: [['S
   };
   R.packs = () => {
     CV.lastTab = 'packs';
-    CV.view(`${CV.head('Packs', { menu: true })}<p class="mu">Word packs, topic packs and your own cards will live here.</p>
-      <div class="tile soon wide"><b>My cards</b><small>Add your own truths, dares and statements</small><span class="soonb">Soon</span></div>
-      <div class="tile soon wide"><b>Medical packs</b><small>Drugs, diseases, microorganisms, bones and more</small><span class="soonb">Soon</span></div>${foot()}`, { tab: 'packs' });
+    const n = ['truth', 'dare', 'nhie'].reduce((a, k) => a + ((S.mine && S.mine[k]) || []).length, 0);
+    CV.view(`${CV.head('Packs', { menu: true })}<p class="mu">Your own cards and the topic packs.</p>
+      <button class="tile wide accent" data-a="mycards"><b>My cards</b><small>${n ? n + ' of your own cards in play' : 'Add your own truths, dares and statements'}</small></button>
+      <div class="tile wide"><b>Medical packs</b><small>Pick Medical in Heads Up, Charades, Taboo, Spelling Bee and Higher or Lower</small></div>
+      <div class="tile wide"><b>Word packs</b><small>Animals, Movies, Food, Jobs, Places, Actions, Sports and Medical, 40 words each</small></div>${foot()}`, { tab: 'packs' });
   };
+  const MY = { k: 'truth' };
+  const MYN = { truth: 'Truth', dare: 'Dare', nhie: 'Never have I ever' };
+  A.mycards = () => {
+    S.mine = S.mine || { truth: [], dare: [], nhie: [] }; const l = S.mine[MY.k] = S.mine[MY.k] || [];
+    CV.view(`${CV.head('My cards', { back: 'back', noboard: true })}<p class="mu">Your cards are mixed in with the built-in ones at every grade. Use {opp} for another player's name.</p>
+      ${CV.seg(Object.entries(MYN), MY.k, 'mykind')}
+      <textarea id="mytx" rows="3" placeholder="Write a card…" style="width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;outline:0;margin:10px 0;color:var(--tx);font:inherit"></textarea>${CV.btn('Add card', 'myadd', '', 'primary big')}
+      <h3>${l.length} ${MYN[MY.k]} card${l.length === 1 ? '' : 's'}</h3>${l.map((x, i) => `<div class="row"><span style="flex:1">${esc(x)}</span><button class="icb" data-a="mydel" data-v="${i}" aria-label="Delete">${CV.ic('x')}</button></div>`).join('') || '<p class="mu small">None yet.</p>'}`, { tab: 'packs' });
+  };
+  A.mykind = v => { MY.k = v; A.mycards(); };
+  A.myadd = () => { const el = $('#mytx'), tx = el && el.value.trim(); if (!tx) return CV.toast('Write something first'); S.mine = S.mine || { truth: [], dare: [], nhie: [] }; (S.mine[MY.k] = S.mine[MY.k] || []).unshift(tx); CV.save(); CV.tone(700, 0.08, 'triangle', 0.2); A.mycards(); };
+  A.mydel = v => { S.mine[MY.k].splice(+v, 1); CV.save(); A.mycards(); };
 
   // ---------- drawer ----------
   A.drawer = () => {
@@ -2190,7 +2208,7 @@ CV.HOL.body = { label: 'Body', metric: 'typical adult length in cm', items: [['S
     CV.view(`<div class="play">${hd('Check the words', 'wdquit')}
       ${G.cur.cards.map((c, i) => `<div class="row col"><b>${esc(c.w)}</b>${CV.seg([['g', 'Got it'], ['s', 'Skipped'], ['b', 'Buzzed']], G.mark[i], 'tbmark').replace(/data-v="(.)"/g, (m, v) => `data-v="${i}:${v}"`)}</div>`).join('')}
       ${skip > 2 ? `<div class="note">${skip} skipped. The limit is 2 per turn.</div>` : ''}
-      <div class="stack" style="margin-top:12px">${CV.btn(`Confirm · ${got - (G.buzz ? buzz : 0)} points`, 'tbconfirm', '', 'primary big')}</div></div>`, { bar: false });
+      <div class="stack" style="margin-top:12px">${skip > 2 ? '<button class="btn big" disabled>Too many skips: change a card to Got it or Buzzed</button>' : CV.btn(`Confirm · ${got - (G.buzz ? buzz : 0)} points`, 'tbconfirm', '', 'primary big')}</div></div>`, { bar: false });
   }
   A.tbcheck = () => checkView();
   A.tbmark = v => { const [i, m] = v.split(':'); G.mark[+i] = m; checkView(); };
@@ -2823,11 +2841,11 @@ CV.HOL.body = { label: 'Body', metric: 'typical adult length in cm', items: [['S
   // ---------- Timers (several at once) ----------
   const TM = []; let tmId = 1;
   T.timer = () => {
-    show('timer', `${th('Timer')}<div id="tml">${TM.map(t => `<div class="row"><div><b>${esc(t.label)}</b><div class="tmbig" id="t${t.id}" style="${t.left <= 0 ? 'color:var(--danger)' : ''}">${mmss(t.left)}</div></div><div class="row2" style="flex:none"><button class="btn" data-a="tmrun" data-v="${t.id}">${t.run ? 'Pause' : 'Start'}</button><button class="icb" data-a="tmdel" data-v="${t.id}" aria-label="Remove">${CV.ic('x', 18)}</button></div></div>`).join('') || '<p class="mu center">No timers yet.</p>'}</div>
+    show('timer', `${th('Timer')}<div id="tml">${TM.map(t => `<div class="row"><div><b>${esc(t.label)}</b><div class="tmbig" id="t${t.id}" style="${t.left <= 0 ? 'color:var(--danger)' : ''}">${mmss(t.left)}</div><div class="tbar"><i id="tb${t.id}" style="width:${Math.max(0, Math.min(100, t.left / t.total * 100))}%"></i></div></div><div class="row2" style="flex:none"><button class="btn" data-a="tmrun" data-v="${t.id}">${t.run ? 'Pause' : 'Start'}</button><button class="icb" data-a="tmdel" data-v="${t.id}" aria-label="Remove">${CV.ic('x', 18)}</button></div></div>`).join('') || '<p class="mu center">No timers yet.</p>'}</div>
       <h3>Add a timer</h3><div class="chips">${[[30, '30s'], [60, '1 min'], [120, '2 min'], [300, '5 min'], [600, '10 min']].map(([s, l]) => `<button class="chip" data-a="tmadd" data-v="${s}">${l}</button>`).join('')}</div>
       <div class="row2" style="margin-top:8px"><input id="tmc" type="number" min="1" placeholder="Minutes" class="num"><input id="tml2" placeholder="Label" class="num" style="flex:2">${CV.btn('Add', 'tmcustom', '', 'ghost')}</div>`);
     CV.every(250, () => {
-      TM.forEach(t => { if (t.run) { t.left = (t.end - Date.now()) / 1000; if (t.left <= 0) { t.run = false; t.left = 0; CV.alarm(); CV.vib([400, 150, 400]); CV.toast(t.label + ' is up'); T.timer(); return; } } const e = $('#t' + t.id); if (e) e.textContent = mmss(t.left); });
+      TM.forEach(t => { if (t.run) { t.left = (t.end - Date.now()) / 1000; if (t.left <= 0) { t.run = false; t.left = 0; CV.alarm(); CV.vib([400, 150, 400]); CV.toast(t.label + ' is up'); T.timer(); return; } } const e = $('#t' + t.id); if (e) { const sec = Math.ceil(t.left); e.textContent = mmss(t.left); e.classList.toggle('low', t.run && t.left <= 10); if (t.run && t.left <= 5 && sec !== t.lastTick) { t.lastTick = sec; CV.tone(700 + (5 - sec) * 90, 0.08, 'square', 0.12); CV.vib(15); } } const b = $('#tb' + t.id); if (b) b.style.width = Math.max(0, Math.min(100, t.left / t.total * 100)) + '%'; });
     });
   };
   A.tmadd = v => { TM.push({ id: tmId++, label: mmss(+v), total: +v, left: +v, run: false }); T.timer(); };
@@ -2879,7 +2897,7 @@ CV.HOL.body = { label: 'Body', metric: 'typical adult length in cm', items: [['S
   const TMK = { n: 2, bal: true, res: null };
   T.teams = () => {
     show('teams', `${th('Team maker')}${peopleHTML()}${need(2)}<h3>Teams</h3>${CV.seg([2, 3, 4, 5].map(n => [n, n]), TMK.n, 'tmkn')}${CV.switchRow('Balance men and women', TMK.bal, 'tmkbal', '')}
-      ${TMK.res ? TMK.res.map((t, i) => `<div class="row col tpop" style="animation-delay:${i * 0.14}s"><b>Team ${String.fromCharCode(65 + i)}</b><small>${t.map(esc).join(', ') || 'empty'}</small></div>`).join('') : ''}${CV.btn(TMK.res ? 'Shuffle again' : 'Make teams', 'tmkgo', '', 'primary big')}`);
+      ${TMK.res ? TMK.res.map((t, i) => `<div class="row col tpop" style="animation-delay:${i * 0.3}s"><b>Team ${String.fromCharCode(65 + i)}</b><div class="tchips">${t.map((n, k) => `<span class="tchip" style="animation-delay:${i * 0.3 + k * 0.1 + 0.2}s">${esc(n)}</span>`).join('') || '<small>empty</small>'}</div></div>`).join('') : ''}${CV.btn(TMK.res ? 'Shuffle again' : 'Make teams', 'tmkgo', '', 'primary big')}`);
   };
   A.tmkn = v => { TMK.n = +v; TMK.res = null; T.teams(); };
   A.tmkbal = () => { TMK.bal = !TMK.bal; T.teams(); };
@@ -2887,7 +2905,7 @@ CV.HOL.body = { label: 'Body', metric: 'typical adult length in cm', items: [['S
     const mem = CV.active().filter(m => !PP.off.has(m.pid)), teams = Array.from({ length: TMK.n }, () => []);
     const place = list => CV.shuffle(list).forEach((n, i) => { const k = teams.map((t, j) => [t.length, j]).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0][1]; teams[k].push(n); });
     if (TMK.bal) { place(mem.filter(m => CV.gender(m.pid) === 'm').map(m => CV.name(m.pid))); place(mem.filter(m => CV.gender(m.pid) !== 'm').map(m => CV.name(m.pid))); place(PP.custom); } else place(names());
-    TMK.res = teams; T.teams();
+    TMK.res = teams; T.teams(); teams.forEach((tm, i) => { for (let k = 0; k <= tm.length; k++) CV.after(i * 300 + k * 100 + 200, () => CV.tone(500 + k * 80 + i * 120, 0.06, 'triangle', 0.14)); }); CV.vib(30);
   };
 
   // ---------- Tournament bracket ----------
@@ -2895,7 +2913,7 @@ CV.HOL.body = { label: 'Body', metric: 'typical adult length in cm', items: [['S
   T.bracket = () => {
     if (!BR) return show('bracket', `${th('Tournament bracket')}${peopleHTML()}${need(3)}${names().length >= 3 ? CV.btn('Build the bracket', 'brgo', '', 'primary big') : ''}`);
     const m = BR.rounds[BR.r];
-    show('bracket', `${th('Tournament bracket')}${BR.champ ? `<div class="center" style="margin:30px 0"><div class="eyebrow">Champion</div><h1 class="huge">${esc(BR.champ)}</h1></div>${CV.btn('New bracket', 'brnew', '', 'primary big')}` : `<div class="eyebrow">Round ${BR.r + 1}</div><p class="mu small">Tap the winner of each match.</p>${m.map((x, i) => `<div class="row col"><div class="row2">${x.map((p, k) => p === null ? '<span class="mu">bye</span>' : `<button class="btn ${x.w === k ? 'primary' : 'ghost'}" data-a="brwin" data-v="${i}:${k}">${esc(p)}</button>`).join('')}</div></div>`).join('')}${m.every(x => x.w !== undefined) ? CV.btn('Next round', 'brnext', '', 'primary big') : ''}`}`);
+    show('bracket', `${th('Tournament bracket')}${BR.champ ? `<div class="center" style="margin:30px 0"><div class="eyebrow">Champion</div><img class="trophy" src="${CV.art('trophy')}" alt="" style="height:140px;display:block;margin:10px auto;animation:popn .7s cubic-bezier(.2,1.5,.4,1) both"><h1 class="huge">${esc(BR.champ)}</h1></div>${CV.btn('New bracket', 'brnew', '', 'primary big')}` : `<div class="eyebrow">Round ${BR.r + 1}</div><p class="mu small">Tap the winner of each match.</p>${m.map((x, i) => `<div class="row col"><div class="row2">${x.map((p, k) => p === null ? '<span class="mu">bye</span>' : `<button class="btn ${x.w === k ? 'primary' : 'ghost'}" data-a="brwin" data-v="${i}:${k}">${esc(p)}</button>`).join('')}</div></div>`).join('')}${m.every(x => x.w !== undefined) ? CV.btn('Next round', 'brnext', '', 'primary big') : ''}`}`);
   };
   A.brgo = () => { const ps = CV.shuffle(names()), size = 2 ** Math.ceil(Math.log2(ps.length)), arr = [...ps, ...Array(size - ps.length).fill(null)]; const ms = []; for (let i = 0; i < size; i += 2) ms.push([arr[i], arr[size - 1 - i === i ? i + 1 : i + 1]]); const seeded = []; const real = ps.concat(Array(size - ps.length).fill(null)); for (let i = 0; i < size / 2; i++) seeded.push([real[i], real[size - 1 - i]]); seeded.forEach(x => { if (x[0] === null) x.w = 1; else if (x[1] === null) x.w = 0; }); BR = { rounds: [seeded], r: 0, champ: null }; T.bracket(); };
   A.brwin = v => { const [i, k] = v.split(':'); BR.rounds[BR.r][+i].w = +k; T.bracket(); };
@@ -2911,7 +2929,7 @@ CV.HOL.body = { label: 'Body', metric: 'typical adult length in cm', items: [['S
     show('pair', PU.show ? `<div class="center pen"><div class="eyebrow">${esc(n)}, your person is</div><h1 class="huge">${esc(PU.to[PU.i])}</h1>${CV.btn('Hide and pass on', 'punext', '', 'primary big')}</div>` : `<div class="center pen"><h1>Pass to ${esc(n)}</h1>${CV.btn('Show', 'pushow', '', 'primary big')}</div>`, { bar: false });
   };
   A.pugo = () => { const ns = CV.shuffle(names()); PU = { ns, to: ns.map((_, i) => ns[(i + 1) % ns.length]), i: 0, show: false }; T.pair(); };
-  A.pushow = () => { PU.show = true; T.pair(); };
+  A.pushow = () => { PU.show = true; T.pair(); CV.tone(660, 0.12, 'triangle', 0.2); CV.tone(990, 0.2, 'triangle', 0.2, 0.1); const e = document.querySelector('.pen .huge'); if (e) e.animate([{ transform: 'perspective(600px) rotateX(90deg)', opacity: 0 }, { transform: 'perspective(600px) rotateX(0)', opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
   A.punext = () => { PU.show = false; PU.i++; T.pair(); };
   A.pudone = () => { PU = null; T.pair(); };
 
