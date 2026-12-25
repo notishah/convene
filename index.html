@@ -155,6 +155,16 @@ h1.big{font-size:34px}
 .mid{display:flex;justify-content:center;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
 .mid.col{flex-direction:column;padding:12px 0}
 .wd{min-height:100%}
+.rotate-need{display:none}
+@media (orientation:portrait){.wd.land .rotate-need{display:flex;position:fixed;inset:0;z-index:250;background:#000;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:20px;color:var(--ac)}}
+.wd.land .wordbig{font-size:min(20vh,8vw);padding:6px 0;word-break:normal;overflow-wrap:break-word}
+.wd.land .tmpill{position:absolute;top:8px;right:16px;margin:0;padding:2px 16px;font-size:22px}
+.wd.land .mu.small{display:none}
+.wd.land .btn.big{padding:12px 10px;font-size:16px}
+.flashov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;text-align:center;font-size:min(16vh,10vw);font-weight:800;pointer-events:none;animation:fo .8s ease forwards;color:#fff;line-height:1.05;padding:20px}
+.flashov small{font-size:.35em;opacity:.85;letter-spacing:.2em;text-transform:uppercase}
+.flashov.ok{background:#16b34a}.flashov.no{background:#e11d2e}
+@keyframes fo{0%{opacity:0}8%{opacity:1}70%{opacity:1}100%{opacity:0}}
 .tmpill{align-self:center;background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:6px 22px;font-size:28px;font-weight:800;color:var(--ac);margin:6px 0 10px}
 .wordbig{font-size:46px;font-weight:800;letter-spacing:-.03em;text-align:center;line-height:1.05;margin:auto 0;padding:20px 0;word-break:break-word}
 .flip.taboo{background:#fff;color:#000;min-height:340px;align-items:center;text-align:center;justify-content:center;gap:10px}
@@ -164,7 +174,7 @@ h1.big{font-size:34px}
 .mcell{aspect-ratio:1;background:var(--sf);border:1px solid var(--ln);border-radius:12px;display:grid;place-items:center;color:var(--ac)}
 .mcell.up{background:#1d1d1d;border-color:var(--ac)}.mcell.done{opacity:.4}
 input.num{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-top:4px;outline:0}
-.fate{flex:1;position:relative;min-height:340px;border:1px dashed #333;border-radius:20px;touch-action:none;overflow:hidden;user-select:none}
+.fate{flex:1;position:relative;min-height:calc(100dvh - 210px);border:1px dashed #333;border-radius:20px;touch-action:none;overflow:hidden;user-select:none}
 .fhint{position:absolute;left:0;right:0;top:40%;text-align:center;color:var(--mu);padding:0 20px;pointer-events:none}
 .ftouch{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:var(--ac);opacity:.85;transition:transform .4s,opacity .4s;pointer-events:none}
 .ftouch.win{transform:scale(2.4);box-shadow:0 0 60px var(--ac)}.ftouch.lose{opacity:.12;transform:scale(.6)}
@@ -1723,8 +1733,10 @@ CV.ICE = {
     CV.view(`<div class="play">${hd(NAMES[G.id])}${CV.strip()}<div class="who">${CV.avatar(G.p, 80)}<h2>${esc(CV.name(G.p))}</h2><p class="mu">${G.mode === 'teams' || G.id === 'taboo' ? G.u.label + ' · ' : ''}Round ${G.round}</p></div>
       <p class="center">${how}</p>${official}<div class="stack">${CV.btn('Start', 'wdstart', '', 'primary big')}</div></div>`, { bar: false });
   }
+  const exitFS = () => { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} };
   A.wdstart = async () => {
-    if (G.id === 'heads' && typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) { try { await DeviceOrientationEvent.requestPermission(); } catch (e) {} }
+    if (G.id === 'heads') { try { const el = document.documentElement; if (el.requestFullscreen) await el.requestFullscreen(); if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (e) {} }
+    if (G.id === 'heads' &&typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) { try { await DeviceOrientationEvent.requestPermission(); } catch (e) {} }
     let n = 3;
     CV.view(`<div class="center pen"><div class="count" id="cd">3</div><p class="mu">Get ready</p></div>`, { bar: false });
     CV.tone(500, 0.1);
@@ -1735,7 +1747,7 @@ CV.ICE = {
   function play() {
     G.stage = 'play'; G.cur = { right: [], pass: [], left: G.secs, w: drawWord(), armed: true, t0: Date.now() };
     const heads = G.id === 'heads';
-    CV.view(`<div class="play wd"><button class="icb" data-a="wdquit" aria-label="Leave game" style="margin-left:-8px">${CV.ic('x')}</button><div class="tmpill" id="tm">${G.secs}</div><div class="wordbig" id="wd">${esc(G.cur.w)}</div>
+    CV.view(`<div class="play wd ${heads ? 'land' : ''}">${heads ? '<div class="rotate-need"><div style="font-size:54px">&#8635;</div><p>Turn your phone sideways</p></div>' : ''}<button class="icb" data-a="wdquit" aria-label="Leave game" style="margin-left:-8px">${CV.ic('x')}</button><div class="tmpill" id="tm">${G.secs}</div><div class="wordbig" id="wd">${esc(G.cur.w)}</div>
       <div class="mu center small">${heads ? 'Tilt down: correct · Tilt up: pass' : 'Act it out. No talking.'}</div>
       <div class="row2" style="margin-top:auto"><button class="btn big ghost" data-a="wdpass">Pass</button><button class="btn big primary" data-a="wdright">${heads ? 'Correct' : 'Got it'}</button></div></div>`, { bar: false });
     CV.awake();
@@ -1751,11 +1763,12 @@ CV.ICE = {
     }
   }
   const nextWord = () => { G.cur.w = drawWord(); const e = $('#wd'); if (e) e.textContent = G.cur.w; };
-  A.wdright = () => { if (G.stage !== 'play') return; G.cur.right.push(G.cur.w); CV.tone(880, 0.12); CV.vib(30); nextWord(); };
-  A.wdpass = () => { if (G.stage !== 'play') return; G.cur.pass.push(G.cur.w); CV.tone(300, 0.12); nextWord(); };
+  const flash = (ok, word) => { const d = document.createElement('div'); d.className = 'flashov ' + (ok ? 'ok' : 'no'); d.innerHTML = `<div><small>${ok ? 'Correct' : 'Pass'}</small><br>${esc(word)}</div>`; document.body.appendChild(d); setTimeout(() => d.remove(), 800); };
+  A.wdright = () => { if (G.stage !== 'play') return; const w = G.cur.w; G.cur.right.push(w); CV.tone(1568, 0.12, 'sine', 0.35); CV.tone(2093, 0.28, 'sine', 0.3, 0.07); CV.vib(40); flash(true, w); nextWord(); };
+  A.wdpass = () => { if (G.stage !== 'play') return; const w = G.cur.w; G.cur.pass.push(w); CV.tone(120, 0.45, 'sawtooth', 0.35); CV.tone(95, 0.45, 'square', 0.2); CV.vib([120, 60, 120]); flash(false, w); nextWord(); };
 
   function turnResult() {
-    G.stage = 'result';
+    G.stage = 'result'; exitFS();
     const n = G.cur.right.length; CV.award(G.p, n); G.tot[G.u.id] += n;
     showResult(n, G.cur.right, G.cur.pass);
   }
@@ -1785,7 +1798,7 @@ CV.ICE = {
     CV.chain(pids, () => CV.endGame(id, ''));
   };
   A.wdquit = () => CV.sheet(`<h2>Leave this game?</h2><p class="mu">Scores so far are kept.</p><div class="row2">${CV.btn('Keep playing', 'closesheet', '', 'ghost')}${CV.btn('Leave', 'wdleave', '', 'primary')}</div>`);
-  A.wdleave = () => { A.closesheet(); const id = G.id; G = null; CV.endGame(id, ''); };
+  A.wdleave = () => { A.closesheet(); exitFS(); const id = G.id; G = null; CV.endGame(id, ''); };
 
   // ---------- Taboo ----------
   function tabooPlay() {
@@ -2147,7 +2160,7 @@ CV.ICE = {
 
   // Word Duel
   let DICT = null;
-  fetch('js/dict.txt').then(r => r.ok ? r.text() : null).then(t => { if (t) DICT = new Set(t.split(/\r?\n/).map(w => w.trim().toLowerCase())); }).catch(() => {});
+  fetch('dict.txt').then(r => r.ok ? r.text() : null).then(t => { if (t) DICT = new Set(t.split(/\r?\n/).map(w => w.trim().toLowerCase())); }).catch(() => {});
   function wRound(fresh) {
     if (fresh) { G.used = []; G.letter = String.fromCharCode(97 + CV.rnd(26)); if ('xzqjvk'.includes(G.letter)) G.letter = 's'; G.turn = 0; G.round++; if (G.mode === 'duel') G.order = CV.shuffle(G.pids); else G.order = CV.shuffle(G.alive); }
     wView();
@@ -2308,7 +2321,7 @@ CV.ICE = {
     const hint = t => { const h = $('#fh'); if (h) h.textContent = t; };
     const upd = () => {
       clearTimeout(timer); if (done) return;
-      if (pts.size > 8) hint('Too many fingers. Try the wheel.'); else if (pts.size >= 2) { hint('Hold still…'); timer = setTimeout(pick, 2000 + Math.random() * 3000); } else hint('Everyone put one finger on the screen and hold.');
+      if (pts.size > 8) hint('Too many fingers. Try the wheel.'); else if (pts.size >= 2) { hint('Hold still…'); timer = setTimeout(pick, 2000 + Math.random() * 1000); } else hint('Everyone put one finger on the screen and hold.');
     };
     const pick = () => {
       done = true; const ids = CV.shuffle([...pts.keys()]), w = new Set(ids.slice(0, Math.min(F.n, ids.length - 1)));
