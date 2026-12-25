@@ -266,6 +266,13 @@ input.num{width:100%;background:var(--sf);border:1px solid var(--ln);border-radi
 .btn.primary{box-shadow:0 5px 0 #7da81f,0 12px 22px rgba(198,255,61,.18)}
 .btn.primary:active{transform:translateY(4px) scale(.99);box-shadow:0 1px 0 #7da81f,0 4px 10px rgba(198,255,61,.15)}
 .gc{box-shadow:0 14px 26px rgba(0,0,0,.5)}
+.mcell{transform-style:preserve-3d;box-shadow:0 8px 14px rgba(0,0,0,.45);transition:transform .15s}.mcell:active{transform:scale(.94)}
+.mcell.fresh{animation:mflip .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mflip{from{transform:perspective(500px) rotateY(180deg) scale(.9)}to{transform:perspective(500px) rotateY(0) scale(1)}}
+.mcell.done{animation:mdone .6s ease both}
+@keyframes mdone{0%{transform:scale(1)}40%{transform:scale(1.14);box-shadow:0 0 28px var(--ac)}100%{transform:scale(1)}}
+.pcard{box-shadow:0 22px 36px rgba(0,0,0,.55),inset 0 -5px 0 rgba(0,0,0,.1)}
+.rank,.row{transition:transform .2s}.row:active{transform:scale(.985)}
 </style>
 <style>
 #splash{position:fixed;inset:0;background:#000;z-index:100;display:grid;place-items:center;transition:opacity .5s}
@@ -1097,8 +1104,10 @@ const H = (k, arr) => { CV.HOL[k].items.push(...arr); };
 H('world', [['Indonesia', 278], ['Pakistan', 240], ['Bangladesh', 173], ['Russia', 144], ['Mexico', 129], ['Ethiopia', 126], ['Philippines', 117], ['DR Congo', 102], ['Tanzania', 67], ['Uganda', 49], ['Ghana', 34], ['Canada', 40], ['France', 68], ['Spain', 48], ['Italy', 59], ['Argentina', 46], ['Australia', 26], ['Zimbabwe', 16], ['Malawi', 21], ['Botswana', 2.6]]);
 H('animals', [['Hare', 70], ['Wildebeest', 80], ['Kangaroo', 70], ['Rhino', 50], ['Hippo', 30], ['Giant tortoise', 0.3], ['Garden snail', 0.05], ['Warthog', 48], ['Gazelle', 80]]);
 H('food', [['Orange', 47], ['Cheese pizza', 266], ['Cooked pasta', 131], ['Peanuts', 567], ['Honey', 304], ['Plain yoghurt', 61], ['Salmon', 208], ['Olive oil', 884], ['Sweet potato', 86], ['Broccoli', 34], ['Watermelon', 30], ['Mango', 60], ['Groundnuts roasted', 585], ['White sugar', 387], ['Oats', 389]]);
+CV.HOL.planets = { label: 'Planets', metric: 'distance from the Sun in million km', items: [['Mercury', 58], ['Venus', 108], ['Earth', 150], ['Mars', 228], ['Jupiter', 778], ['Saturn', 1434], ['Uranus', 2871], ['Neptune', 4495]] };
+CV.HOL.heights = { label: 'Heights', metric: 'height in metres', items: [['Mount Everest', 8849], ['Kilimanjaro', 5895], ['Mont Blanc', 4808], ['Mount Kenya', 5199], ['Table Mountain', 1086], ['Burj Khalifa', 828], ['Eiffel Tower', 330], ['Big Ben tower', 96], ['Statue of Liberty', 93], ['Victoria Falls', 108]] };
+CV.HOL.body = { label: 'Body', metric: 'typical adult length in cm', items: [['Small intestine', 600], ['Large intestine', 150], ['Femur', 48], ['Spinal cord', 45], ['Tibia', 38], ['Humerus', 33], ['Oesophagus', 25], ['Trachea', 11]] };
 })();
-
 ;
 /* ---- js/core.js ---- */
 /* Convene core: helpers, storage, audio, router, UI primitives. */
@@ -2568,11 +2577,11 @@ H('food', [['Orange', 47], ['Cheese pizza', 266], ['Cooked pasta', 131], ['Peanu
   function memView() {
     const p = G.pids[G.cur % 2];
     CV.view(`<div class="play">${H()}<div class="strip">${G.pids.map(x => `<span>${nm(x)} <b>${G.m[x]}</b></span>`).join('')}</div><div class="center mu" style="margin:6px 0">${nm(p)}'s turn</div>
-      <div class="mgrid" style="grid-template-columns:repeat(${G.cols},1fr)">${G.cards.map((c, i) => `<button class="mcell ${c.up || c.done ? 'up' : ''} ${c.done ? 'done' : ''}" data-a="memflip" data-v="${i}" aria-label="Card">${c.up || c.done ? CV.ic(c.i, G.cols === 6 ? 22 : 30) : ''}</button>`).join('')}</div></div>`, { bar: false });
+      <div class="mgrid" style="grid-template-columns:repeat(${G.cols},1fr)">${G.cards.map((c, i) => `<button class="mcell ${c.up || c.done ? 'up' : ''} ${c.done ? 'done' : ''} ${G.fresh === i && c.up ? 'fresh' : ''}" data-a="memflip" data-v="${i}" aria-label="Card">${c.up || c.done ? CV.ic(c.i, G.cols === 6 ? 22 : 30) : ''}</button>`).join('')}</div></div>`, { bar: false });
   }
   A.memflip = v => {
     const i = +v, c = G.cards[i]; if (G.lock || c.up || c.done) return;
-    c.up = true; G.pick.push(i); CV.tone(500, 0.06);
+    c.up = true; G.fresh = i; G.pick.push(i); CV.tone(500, 0.06);
     if (G.pick.length < 2) return memView();
     G.lock = true; memView(); const [a, b] = G.pick, p = G.pids[G.cur % 2];
     setTimeout(() => {
