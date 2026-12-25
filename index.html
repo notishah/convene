@@ -1579,7 +1579,6 @@ add('nhie', 4, [
   // ---------- game cards ----------
   CV.cov = (id, top) => `background-image:linear-gradient(180deg,rgba(0,0,0,${top || 0.05}) 30%,rgba(0,0,0,.88)),url('${(window.CV_COV && window.CV_COV[id]) || 'assets/covers/' + id + '.jpg'}');background-size:cover;background-position:center`;
   const gameCard = (g, i) => `<button class="gc has-cov ${g.built ? '' : 'soon'}" style="${CV.cov(g.id)}" data-a="gdetail" data-v="${g.id}">
-      <span class="gc-n">${String(CV.GAMES.indexOf(g) + 1).padStart(2, '0')}</span>
       <b class="gc-t">${esc(g.n)}</b>
       <span class="gc-m">${g.min === g.max ? g.min : g.min + '–' + g.max} players${g.grade ? ' · ' + CV.flames(2) : ''}</span>
       ${g.built ? '' : '<span class="soonb">Soon</span>'}</button>`;
@@ -1607,8 +1606,6 @@ add('nhie', 4, [
         <button class="tile" data-a="quick">${CV.ic('bolt', 22)}<b>Quick play</b><small>Surprise me</small></button>
         <button class="tile accent" data-a="mystery">${CV.ic('star', 22)}<b>Mystery mode</b><small>The app runs the night</small></button>
       </div>
-      ${rowOf(P ? `Perfect for ${act.length} players` : 'Games', P ? fit : vis.slice(0, 8))}
-      ${rowOf('Recently played', recents)}${rowOf('Favourites', favs)}
       <div class="shelf"><h3>Toolkit</h3><div class="chips">${['Fate', 'Dice', 'Spin the wheel', 'Timer', 'Decide'].map(t => `<button class="chip" data-a="tab" data-v="tools">${t}</button>`).join('')}</div></div>
       <button class="linkrow" data-a="howto">${CV.ic('help')}<span>How to play</span></button>
       ${foot()}`, { tab: 'home' });
@@ -1651,7 +1648,7 @@ add('nhie', 4, [
     GD = { id, grade: CV.gradeFor(id), pen: P ? (P.penBy && P.penBy[id] !== undefined ? P.penBy[id] : P.penalties) : true };
     const fav = S.favs.includes(id);
     CV.view(`<div class="head"><button class="icb" data-a="back" aria-label="Back">${CV.ic('back')}</button><h1></h1><button class="icb ${fav ? 'lime' : ''}" data-a="fav" data-v="${id}" aria-label="Favourite">${CV.ic('heart')}</button></div>
-      <div class="cover has-cov" style="${CV.cov(g.id, 0.0)};min-height:240px"><span class="gc-n">${String(CV.GAMES.indexOf(g) + 1).padStart(2, '0')}</span><h1>${esc(g.n)}</h1></div>
+      <div class="cover has-cov" style="${CV.cov(g.id, 0.0)};min-height:240px"><h1>${esc(g.n)}</h1></div>
       <div class="chips meta"><span class="chip">${g.min === g.max ? g.min : g.min + '–' + g.max} players</span><span class="chip">About ${g.mins} min</span>${g.grade ? '<span class="chip">Uses grades</span>' : ''}</div>
       <h3>How to play</h3><ol class="how">${g.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol>
       ${g.grade ? `<h3>Grade</h3><div class="seg grades">${CV.GRADES.map(x => `<button class="${GD.grade === x.n ? 'on' : ''}" data-a="gdgrade" data-v="${x.n}">${CV.flames(x.n)}<span>${x.name}</span></button>`).join('')}</div><p class="mu small" id="gblurb">${CV.GRADES[GD.grade - 1].blurb}</p>` : ''}
