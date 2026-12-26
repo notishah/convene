@@ -89,7 +89,7 @@ footer b{color:#fff}
   <h1>Pass the phone. <em>Start the night.</em></h1>
   <p class="lead">Cahoots turns one phone into the host of your party. Truth or dare, Heads Up, Taboo, Mafia, spelling bees and more, with four heat levels from warm to chaos.</p>
   <div class="cta">
-    <a class="btn main apkdl" id="dlbtn" href="app/convene-1.bin"><span>Download for Android<small>Free · about 9 MB · no account</small></span></a>
+    <a class="btn main apkdl" id="dlbtn" href="app/cahoots-1.bin"><span>Download for Android<small>Free · about 9 MB · no account</small></span></a>
     <a class="btn alt" href="play/"><span>Play in your browser<small>Works on any phone or laptop</small></span></a>
   </div>
   <p class="note">Android: tap the file when it finishes, allow the install, done. iPhone: use the browser version and add it to your home screen.</p>
@@ -140,7 +140,7 @@ footer b{color:#fff}
     <div class="eyebrow">Android</div>
     <h2 style="margin-bottom:8px">Cahoots for Android</h2>
     <p style="color:#cfcfcf;max-width:30em;margin:0 auto 16px">The full game, installed on your phone. Works offline once it is installed.</p>
-    <a class="btn main apkdl" href="app/convene-1.bin"><span>Download Cahoots.apk<small>Version 1.9 · about 9 MB</small></span></a>
+    <a class="btn main apkdl" href="app/cahoots-1.bin"><span>Download Cahoots.apk<small>Version 2.0 · about 9 MB</small></span></a>
   </div>
   <div class="steps" style="margin-top:22px">
     <div class="step"><b>Download the file</b><span>Tap the button above on your Android phone.</span></div>
@@ -171,7 +171,7 @@ footer b{color:#fff}
 (function(){
   var ua=navigator.userAgent||'', ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(ios){document.documentElement.classList.add('is-ios');document.querySelectorAll('.btn.main').forEach(function(b){b.setAttribute('href','play/');b.removeAttribute('download');var s=b.querySelector('span');if(s)s.innerHTML='Play in your browser<small>Best on iPhone: Share, then Add to Home Screen</small>'})}
-  var PARTS=['app/convene-1.bin','app/convene-2.bin'];
+  var PARTS=['app/cahoots-1.bin','app/cahoots-2.bin'];
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('.apkdl'); if(!a||ios) return; e.preventDefault();
     var s=a.querySelector('small'), old=s?s.textContent:''; if(a.dataset.busy) return; a.dataset.busy=1; if(s) s.textContent='Downloading… 0%';
