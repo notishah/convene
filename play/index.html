@@ -3703,6 +3703,270 @@ xeroderma|A condition of very dry skin.|Xeroderma pigmentosum increases cancer r
 })();
 
 ;
+/* ---- js/content-batch24.js ---- */
+/* Content batch 24: duplicate cards replaced in place (ids stay the same), plus top-ups for the thinnest decks:
+   Higher or Lower sets, medical Taboo and word packs, general medical words, Ice-breakers. */
+(function () {
+const D = CV.DECKS;
+const fix = (deck, g, i, t) => { if (D[deck] && D[deck][g] && D[deck][g][i] !== undefined) D[deck][g][i] = t; };
+
+// ---- 1. the same card sitting at two heat levels: swap the later copy for a new card ----
+fix('truth', 2, 110, 'What is the most awkward thing you have said out loud by accident?');
+fix('nhie', 4, 2, 'kissed someone in a parked car.');
+fix('nhie', 4, 43, 'slid into someone\'s DMs and been left on read.');
+fix('nhie', 4, 68, 'been caught staring at someone across the room.');
+fix('flag', 4, 24, 'They remember tiny details you only mentioned once.');
+fix('showphone', 2, 0, 'The newest contact you saved.');
+fix('showphone', 2, 1, 'Your most-used sticker or GIF.');
+fix('showphone', 2, 4, 'The app you open most when you are bored.');
+fix('showphone', 2, 19, 'Your most recently played playlist.');
+fix('showphone', 2, 26, 'Your most recent photo of food.');
+fix('herd', 2, 74, 'Name a reason people cancel plans at the last minute.');
+fix('herd', 3, 15, 'Name something you pretend not to care about but do.');
+fix('herd', 4, 67, 'Name a pickup line you have actually heard.');
+fix('knowme_friends', 1, 52, 'What is the other person\'s favourite thing to do on a weekend?');
+fix('knowme_friends', 2, 20, 'What does the other person order most often at a restaurant?');
+fix('knowme_friends', 2, 29, 'What is the other person\'s dream holiday destination?');
+fix('knowme_friends', 3, 5, 'What is the other person\'s guilty-pleasure song?');
+fix('knowme_friends', 3, 23, 'What would the other person pick as a perfect date night?');
+fix('knowme_friends', 4, 17, 'What is the most daring thing the other person has done for a bet?');
+fix('knowme_friends', 4, 52, 'Would the other person send the risky text first? Yes or no?');
+fix('knowme_lovers', 4, 54, 'What is the other person\'s favourite thing to be called in private?');
+fix('knowme_between', 2, 18, 'What is the other person\'s go-to comfort food?');
+fix('knowme_between', 2, 24, 'What is the other person\'s most annoying texting habit?');
+
+// ---- helpers that only ever add, never remove ----
+const key = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const W = (pack, list) => { const a = CV.WORDS[pack]; if (!a) return; list.split(',').map(x => x.trim()).filter(Boolean).forEach(w => { if (!a.some(y => key(y) === key(w))) a.push(w); }); };
+const T = (pack, txt) => { const a = CV.TABOO[pack]; if (!a) return; txt.trim().split('\n').forEach(l => { const p = l.split('|'); const w = p[0] && p[0].trim(); if (!w || !p[1]) return; const ban = p[1].split(',').map(x => x.trim()).filter(Boolean); if (!a.some(y => key(y.w) === key(w))) a.push({ w, ban }); }); };
+const H = (k, items) => { const a = CV.HOL[k] && CV.HOL[k].items; if (!a) return; items.forEach(it => { if (!a.some(y => key(y[0]) === key(it[0]))) a.push(it); }); };
+const I = (k, qs) => { const a = CV.ICE[k]; if (!a) return; qs.forEach(q => { if (!a.includes(q)) a.push(q); }); };
+
+// ---- 2. Higher or Lower sets ----
+H('planets', [['Ceres', 414], ['Pluto', 5906], ['Eris', 10180]]);
+H('heights', [['Mount Fuji', 3776], ['Ben Nevis', 1345], ['Empire State Building', 443], ['Taipei 101', 508], ['CN Tower', 553], ['Mount Olympus', 2917], ['Mount Cameroon', 4040], ['Margherita Peak', 5109], ['Angel Falls', 979], ['Sydney Opera House', 65], ['Leaning Tower of Pisa', 56], ['Mount Meru', 4562], ['Mount Rainier', 4392], ['Mount Kosciuszko', 2228]]);
+H('body', [['Vertebral column', 70], ['Fibula', 36], ['Aorta', 30], ['Ulna', 27], ['Radius', 24], ['Sternum', 17], ['Clavicle', 15], ['Spleen', 12], ['Appendix', 9], ['Gallbladder', 8], ['Ear canal', 2.5]]);
+H('organs', [['Muscle (all of it)', 28000], ['Skeleton', 10000], ['Blood (all of it)', 5000], ['Spinal cord', 35], ['Ovary', 8], ['Adrenal gland', 5], ['Pituitary gland', 0.5]]);
+H('sports', [['Dragon boat paddlers', 20], ['Artistic swimming team', 8], ['Touch rugby', 6], ['Underwater hockey', 6], ['Beach handball', 4], ['Team pursuit cycling', 4], ['Rowing four', 4], ['3x3 basketball', 3], ['Rowing pair', 2]]);
+H('rivers', [['Missouri', 3767], ['Brahmaputra', 2900], ['Sao Francisco', 2914], ['Tocantins', 2639], ['Dnieper', 2290], ['Orinoco', 2250], ['Irrawaddy', 2170], ['Yukon', 3190], ['Columbia', 2000], ['Don', 1870], ['Snake', 1735], ['Ohio', 1579], ['St. Lawrence', 1197], ['Vistula', 1047], ['Tagus', 1007], ['Loire', 1006], ['Po', 652]]);
+H('lifespan', [['Ocean quahog clam', 500], ['Greenland shark', 272], ['Bowhead whale', 200], ['Walrus', 40], ['Rhinoceros', 40], ['Sloth', 30], ['Seal', 25], ['Polar bear', 25], ['Brown bear', 25], ['Panda', 20], ['Kangaroo', 20], ['Buffalo', 20], ['Koala', 13], ['Squirrel', 9], ['Wolf', 8], ['Crow', 8], ['Fox', 5], ['Hedgehog', 5]]);
+
+// ---- 3. Ice-breakers (12 more in each set) ----
+I('firstdate', ['What is a small thing that always makes your day better?', 'Are you a morning person or a night owl?', 'What is the last thing that made you laugh out loud?', 'What is a place you would go back to in a heartbeat?', 'What is your most unusual talent?', 'What did you want to be when you were ten?', 'What song do you know every word of?', 'What is your go-to comfort food?', 'Do you prefer planned trips or spontaneous ones?', 'What is the best compliment you have ever received?', 'What is something you are proud of that few people know?', 'What are you most looking forward to this year?']);
+I('dinner', ['What was your favourite meal growing up?', 'What dish do you make best?', 'What is the most unusual thing you have ever eaten?', 'What food could you never give up?', 'Which restaurant would you take everyone to right now?', 'What is a food you hated as a child but love now?', 'What is the best street food you have ever had?', 'What snack do you always keep at home?', 'Who taught you to cook?', 'What is your cure-all meal after a rough night?', 'Sweet or savoury, and why?', 'If this table could pick the next topic, what should it be?']);
+I('newgroup', ['What is the strangest job you have ever had?', 'What is something you learned recently?', 'What is the best trip you have ever taken?', 'What is a hobby you would love to start?', 'What is your most useless talent?', 'What was the last thing you binge watched?', 'What small thing always makes you smile?', 'Which three words describe you best?', 'What movie will you never get tired of?', 'What is the best gift you have ever given?', 'What is something you are weirdly good at?', 'Where would you live if money did not matter?']);
+I('couples', ['What is your favourite memory of us?', 'What did you first notice about me?', 'What is one thing you want us to try together this year?', 'What is a small thing I do that you love?', 'Where should our next trip be?', 'What song reminds you of us?', 'What do you admire in me that you have never said out loud?', 'What is a tradition you want us to start?', 'What was your first impression of me?', 'What is the best date we have ever had?', 'What is one thing we should do more often?', 'What are you most grateful for about us?']);
+
+// ---- 4. Taboo: medical packs ----
+T('medical', `
+Thermometer|Temperature,Fever,Mercury,Digital,Armpit
+Syringe|Needle,Injection,Jab,Plunger,Vaccine
+Hospital|Doctor,Nurse,Ward,Sick,Patient
+Bandage|Wrap,Wound,Gauze,Cut,Plaster
+Blood transfusion|Donor,Bag,Drip,Blood,Match
+Cancer|Tumour,Chemotherapy,Lump,Cells,Oncologist
+Pregnancy|Baby,Womb,Bump,Nine months,Antenatal
+Wheelchair|Wheels,Disabled,Push,Chair,Mobility
+Hearing aid|Ear,Deaf,Sound,Device,Hear
+Spectacles|Glasses,Eyes,Lens,See,Frame
+Dentist|Teeth,Drill,Cavity,Brush,Mouth
+Sterilisation|Germs,Clean,Autoclave,Boil,Instruments
+Blood sugar|Glucose,Diabetes,Insulin,Level,Sweet
+Diarrhoea|Stomach,Loose,Toilet,Dehydration,Runs
+Jaundice|Yellow,Liver,Eyes,Bilirubin,Newborn
+`);
+T('med_drugs', `
+Tramadol|Opioid,Pain,Painkiller,Tablet,Strong
+Codeine|Opioid,Cough,Pain,Morphine,Weak
+Hydrocortisone|Steroid,Cream,Cortisol,Adrenal,Inflammation
+Dexamethasone|Steroid,Brain,Nausea,Covid,Swelling
+Gentamicin|Antibiotic,Injection,Kidney,Hearing,Aminoglycoside
+Ceftriaxone|Antibiotic,Injection,Cephalosporin,Meningitis,Gonorrhoea
+Azithromycin|Antibiotic,Macrolide,Chlamydia,Zithromax,Three days
+Doxycycline|Antibiotic,Tetracycline,Malaria,Acne,Sunlight
+Fluconazole|Antifungal,Thrush,Candida,Capsule,Yeast
+Albendazole|Worms,Deworming,Tablet,Parasite,Child
+Ivermectin|Parasite,River blindness,Scabies,Worms,Horse
+Phenytoin|Epilepsy,Seizure,Anticonvulsant,Gum,Level
+Haloperidol|Antipsychotic,Schizophrenia,Psychosis,Dopamine,Injection
+Fluoxetine|Antidepressant,Prozac,SSRI,Mood,Serotonin
+Levothyroxine|Thyroid,Hormone,Tablet,Hypothyroidism,Thyroxine
+Clopidogrel|Antiplatelet,Stent,Clot,Heart,Blood thinner
+Atorvastatin|Statin,Cholesterol,Lipid,Liver,Heart
+Loperamide|Diarrhoea,Imodium,Stop,Gut,Constipation
+Ondansetron|Nausea,Vomiting,Antiemetic,Chemo,Zofran
+Misoprostol|Abortion,Ulcer,Labour,Induce,Prostaglandin
+`);
+T('med_diseases', `
+Dengue|Mosquito,Fever,Aedes,Platelets,Tropical
+Mumps|Swollen,Cheeks,Gland,Vaccine,Jaw
+Rubella|German measles,Rash,Pregnancy,Vaccine,Fever
+Influenza|Flu,Fever,Winter,Vaccine,Virus
+Bronchitis|Cough,Chest,Mucus,Airways,Smoker
+Emphysema|Lungs,Smoking,Alveoli,Breathless,COPD
+Heart failure|Pump,Swollen ankles,Breathless,Cardiac,Weak
+Angina|Chest pain,Heart,Exertion,Nitrate,Coronary
+Gastritis|Stomach,Lining,Pain,Burning,Helicobacter
+Peptic ulcer|Stomach,Pain,Helicobacter,Burning,Duodenum
+Gallstones|Gallbladder,Pain,Bile,Stones,Cholecystectomy
+Psoriasis|Skin,Scaly,Plaques,Itchy,Autoimmune
+Dysentery|Bloody,Diarrhoea,Amoeba,Shigella,Stool
+Sepsis|Infection,Blood,Shock,Fever,Antibiotics
+Pre-eclampsia|Pregnancy,Blood pressure,Protein,Swelling,Seizure
+Depression|Sad,Mood,Low,Therapy,Antidepressant
+Leprosy|Skin,Nerves,Numb,Mycobacterium,Colony
+Trachoma|Eye,Blindness,Chlamydia,Eyelid,Flies
+`);
+T('med_micro', `
+Shigella|Dysentery,Bacteria,Bloody,Stool,Gut
+Listeria|Pregnancy,Cheese,Bacteria,Food,Meningitis
+Neisseria meningitidis|Meningitis,Bacteria,Rash,Glass test,Diplococcus
+Clostridium tetani|Tetanus,Spores,Lockjaw,Wound,Soil
+Treponema pallidum|Syphilis,Spirochaete,Sexual,Chancre,Penicillin
+Plasmodium falciparum|Malaria,Severe,Mosquito,Parasite,Red cells
+Pneumocystis|Fungus,HIV,Pneumonia,Lungs,Opportunistic
+Cryptococcus|Fungus,Meningitis,HIV,India ink,Yeast
+Schistosoma|Fluke,Snail,Bilharzia,Freshwater,Worm
+Ebola virus|Haemorrhagic,Outbreak,Bats,Fever,Africa
+Dengue virus|Aedes,Mosquito,Fever,Breakbone,Flavivirus
+Human papillomavirus|HPV,Warts,Cervical,Vaccine,Cancer
+Norovirus|Vomiting,Cruise ship,Winter,Stomach,Bug
+Poliovirus|Paralysis,Vaccine,Drops,Gut,Eradication
+Bacteriophage|Virus,Bacteria,Infect,Phage,Therapy
+Lactobacillus|Probiotic,Yoghurt,Gut,Good bacteria,Acid
+`);
+T('med_bones', `
+Maxilla|Upper jaw,Teeth,Face,Bone,Palate
+Hyoid|Neck,Tongue,Horseshoe,Throat,Bone
+Sacrum|Spine,Pelvis,Triangle,Lower back,Bone
+Atlas|Neck,Skull,First,Vertebra,Nod
+Talus|Ankle,Foot,Bone,Tibia,Joint
+Metacarpals|Hand,Palm,Bones,Knuckles,Five
+Phalanges|Fingers,Toes,Bones,Digits,Small
+Ilium|Pelvis,Hip,Wing,Bone,Crest
+Zygomatic bone|Cheekbone,Face,Orbit,Bone,Cheek
+Stapes|Ear,Smallest,Stirrup,Ossicle,Hearing
+Osteoblast|Bone,Builds,Cell,Forms,Osteoclast
+Greenstick fracture|Child,Bend,Break,Incomplete,Young
+Colles fracture|Wrist,Radius,Fall,Outstretched,Fracture
+Intervertebral disc|Spine,Cushion,Slipped,Vertebrae,Gel
+Bursa|Fluid,Sac,Joint,Cushion,Inflammation
+Periosteum|Bone,Covering,Membrane,Outer,Layer
+`);
+T('med_muscles', `
+Sartorius|Longest,Thigh,Tailor,Muscle,Cross-legged
+Soleus|Calf,Lower leg,Muscle,Walking,Deep
+Latissimus dorsi|Back,Wing,Pull-up,Swimmer,Lats
+Rectus abdominis|Six-pack,Abs,Stomach,Muscle,Core
+Orbicularis oculi|Eye,Blink,Muscle,Close,Wink
+Sternocleidomastoid|Neck,Turn,Muscle,Head,Torticollis
+Intercostal muscles|Ribs,Breathing,Between,Chest,Muscle
+Supraspinatus|Shoulder,Rotator cuff,Tear,Arm,Lift
+Gastrocnemius|Calf,Leg,Muscle,Cramp,Tiptoe
+Iliopsoas|Hip,Flexor,Deep,Back,Muscle
+Tibialis anterior|Shin,Foot,Lift,Muscle,Splints
+Atrophy|Wasting,Muscle,Disuse,Shrink,Bedridden
+Hypertrophy|Growth,Muscle,Gym,Bigger,Enlarge
+Myosin|Protein,Filament,Contraction,Actin,Muscle
+Whiplash|Neck,Car,Accident,Strain,Rear-end
+Myasthenia gravis|Weakness,Eyelids,Autoimmune,Fatigue,Thymus
+`);
+T('med_nerves', `
+Cerebrum|Brain,Largest,Thinking,Hemispheres,Cortex
+Medulla|Brainstem,Breathing,Heartbeat,Oblongata,Base
+Amygdala|Fear,Emotion,Brain,Almond,Anxiety
+Frontal lobe|Brain,Decision,Planning,Front,Personality
+Occipital lobe|Vision,Brain,Back,Sight,Cortex
+Axon|Neuron,Long,Signal,Myelin,Fibre
+Dendrite|Neuron,Branch,Receive,Signal,Tree
+Myelin|Sheath,Insulation,Nerve,Fast,Coating
+Acetylcholine|Neurotransmitter,Muscle,Memory,Nerve,Chemical
+Ulnar nerve|Funny bone,Elbow,Little finger,Tingling,Arm
+Radial nerve|Arm,Wrist drop,Humerus,Nerve,Extension
+Femoral nerve|Thigh,Leg,Quadriceps,Groin,Nerve
+Carpal tunnel|Wrist,Median nerve,Numb,Typing,Hand
+Cerebrospinal fluid|CSF,Brain,Spine,Lumbar puncture,Clear
+Glasgow coma scale|Consciousness,Score,Eyes,Verbal,Motor
+EEG|Brain,Waves,Electrodes,Epilepsy,Scalp
+Neuralgia|Nerve,Pain,Face,Sharp,Trigeminal
+`);
+T('med_vessels', `
+Carotid artery|Neck,Brain,Pulse,Blood,Stroke
+Jugular vein|Neck,Vein,Pressure,Blood,Head
+Femoral artery|Groin,Leg,Pulse,Bleed,Catheter
+Coronary artery|Heart,Blockage,Supply,Attack,Stent
+Arteriole|Small,Artery,Resistance,Blood pressure,Branch
+Mitral valve|Heart,Left,Atrium,Murmur,Bicuspid
+Tricuspid valve|Heart,Right,Three,Atrium,Flap
+Left ventricle|Heart,Pump,Body,Strong,Chamber
+Pericardium|Heart,Sac,Covering,Fluid,Membrane
+Systolic|Pressure,Top number,Contraction,Heart,Beat
+Diastolic|Pressure,Bottom number,Relaxation,Heart,Rest
+Plaque|Artery,Cholesterol,Fatty,Blockage,Teeth
+Atherosclerosis|Arteries,Hardening,Cholesterol,Plaque,Narrowing
+Angiogram|Dye,X-ray,Vessels,Heart,Catheter
+Haematoma|Bruise,Blood,Collection,Swelling,Under skin
+Thrombus|Clot,Blood,Vein,Block,Stuck
+Embolus|Travelling,Clot,Lung,Block,Moves
+Haemorrhage|Bleeding,Blood loss,Heavy,Shock,Bleed
+`);
+T('med_depts', `
+Neurosurgery|Brain,Surgeon,Operation,Skull,Spine
+Neonatology|Newborn,Premature,Baby,Incubator,Unit
+Hepatology|Liver,Hepatitis,Cirrhosis,Doctor,Specialty
+Endocrinology|Hormones,Diabetes,Thyroid,Glands,Insulin
+Rheumatology|Joints,Arthritis,Autoimmune,Lupus,Pain
+Otolaryngology|Ear,Nose,Throat,ENT,Tonsils
+High dependency unit|HDU,Monitor,Between,Ward,Intensive
+Recovery room|After,Surgery,Wake,Anaesthesia,Nurse
+Labour ward|Birth,Midwife,Contractions,Delivery,Mother
+Antenatal clinic|Pregnant,Check-up,Scan,Mother,Baby
+Occupational therapy|Daily living,Rehab,Skills,Injury,Hands
+Dietetics|Food,Nutrition,Diet,Meal plan,Weight
+Orthodontics|Braces,Teeth,Straighten,Dentist,Retainer
+Plastic surgery|Cosmetic,Burns,Reconstruction,Surgeon,Nose
+Geriatrics|Elderly,Old,Ageing,Care,Doctor
+Infectious diseases|Germs,Outbreak,Isolation,Specialist,Fever
+Public health|Population,Prevention,Community,Epidemic,Policy
+Forensic medicine|Crime,Autopsy,Police,Cause of death,Evidence
+Radiotherapy|Cancer,Beams,Radiation,Treatment,Machine
+Day surgery|Home,Same day,Operation,Minor,Admitted
+`);
+T('med_labs', `
+Full blood count|FBC,Blood,Cells,Haemoglobin,Platelets
+Creatinine|Kidney,Blood test,Waste,Muscle,Function
+Liver function tests|LFT,Bilirubin,Enzymes,Blood,Hepatic
+Lipid profile|Cholesterol,Fats,Blood,Heart,Triglycerides
+D-dimer|Clot,Embolism,Blood test,Thrombosis,Fibrin
+INR|Warfarin,Clotting,Blood test,Ratio,Thin
+Dipstick|Urine,Strip,Colour,Test,Protein
+Ziehl-Neelsen stain|TB,Acid-fast,Sputum,Red,Microscope
+CD4 count|HIV,Immune,Cells,Blood,Viral
+Widal test|Typhoid,Salmonella,Antibodies,Blood,Agglutination
+Histology|Tissue,Slides,Pathologist,Biopsy,Microscope
+Echocardiogram|Heart,Ultrasound,Echo,Valves,Scan
+Peak flow|Asthma,Breath,Meter,Blow,Lungs
+Tumour marker|Cancer,Blood,PSA,Protein,Screening
+Thyroid function test|TSH,Hormone,Blood,Neck,T4
+Glucose tolerance test|Diabetes,Sugar,Drink,Pregnancy,Fasting
+Fundoscopy|Eye,Retina,Light,Back,Ophthalmoscope
+Bronchoscopy|Lungs,Tube,Camera,Airways,Scope
+`);
+
+// ---- 5. Heads Up / Charades word packs ----
+W('medical', 'Nurse, Doctor, Midwife, Paramedic, Pharmacist, Dentist, Hospital, Clinic, Stretcher, Wheelchair, Crutches, Bandage, Sling, First aid kit, Hearing aid, Spectacles, Hand sanitiser, Pregnancy test, Sick note, Waiting room, Flu jab, Medicine bottle, Dressing, Hot water bottle, Eye drops, Inhaler');
+W('med_drugs', 'Co-amoxiclav, Flucloxacillin, Trimethoprim, Clarithromycin, Linezolid, Meropenem, Amphotericin, Nystatin, Terbinafine, Lamivudine, Zidovudine, Nevirapine, Dolutegravir, Artesunate, Lumefantrine, Bisoprolol, Ramipril, Nifedipine, Glyceryl trinitrate, Rivaroxaban, Tranexamic acid, Phytomenadione, Pethidine, Midazolam, Suxamethonium, Neostigmine, Ephedrine, Noradrenaline, Hydralazine, Methyldopa, Labetalol, Carbimazole, Sitagliptin, Montelukast, Beclometasone, Ipratropium, Aminophylline, Promethazine, Prochlorperazine, Domperidone, Bisacodyl, Senna, Sodium bicarbonate, Potassium chloride, Dextrose, Normal saline, Ringer\'s lactate');
+W('med_diseases', 'Hand foot and mouth disease, Whooping cough, Diphtheria, Scarlet fever, Glandular fever, Shingles, Lyme disease, Yellow fever, Zika, Chikungunya, Typhus, Plague, Leishmaniasis, Sleeping sickness, River blindness, Elephantiasis, Amoebiasis, Giardiasis, Hypothyroidism, Hyperthyroidism, Cushing\'s syndrome, Addison\'s disease, Lupus, Rheumatoid arthritis, Coeliac disease, Crohn\'s disease, Ulcerative colitis, Irritable bowel syndrome, Pancreatitis, Peritonitis, Nephrotic syndrome, Pyelonephritis, Hypoglycaemia, Diabetic ketoacidosis, Anaphylaxis, Hay fever, Croup, Bronchiolitis, Pleural effusion, Pneumothorax, Pulmonary oedema, Atrial fibrillation, Cardiomyopathy, Endocarditis, Rheumatic fever, Guillain-Barre syndrome');
+W('med_micro', 'Bacillus cereus, Campylobacter, Yersinia pestis, Brucella, Mycoplasma pneumoniae, Proteus, Enterococcus, Acinetobacter, Trichomonas, Cryptosporidium, Taenia solium, Strongyloides, Loa loa, Wuchereria, Hantavirus, Marburg virus, Lassa virus, Chikungunya virus, West Nile virus, Hepatitis A virus, Respiratory syncytial virus, Rhinovirus, Smallpox virus, Monkeypox virus');
+W('med_bones', 'Cuboid, Navicular, Cuneiform, Trapezium, Capitate, Hamate, Pisiform, Triquetrum, Vomer, Palatine bone, Lacrimal bone, Mastoid process, Foramen magnum, Acromion, Olecranon, Styloid process, Greater trochanter, Tibial tuberosity, Malleolus, Costal cartilage, Xiphoid process, Epiphysis, Diaphysis, Growth plate, Bone density');
+W('med_muscles', 'Peroneus longus, Flexor carpi radialis, Popliteus, Teres major, Levator scapulae, Buccinator, Biceps femoris, Rectus femoris, Vastus lateralis, Transversus abdominis, Serratus anterior, Psoas major, Piriformis, Gracilis, Pronator teres, Gluteus medius, Muscle tone');
+W('med_nerves', 'Cerebral cortex, Basal ganglia, Pituitary gland, Pineal gland, Broca\'s area, Wernicke\'s area, Limbic system, Glial cell, Schwann cell, Nerve root, Brachial plexus, Lumbar plexus, Cauda equina, Tibial nerve, Peroneal nerve, Oculomotor nerve, Glossopharyngeal nerve, Hypoglossal nerve, Tendon reflex, Babinski sign, Dura mater');
+W('med_vessels', 'Brachiocephalic artery, Superior vena cava, Inferior vena cava, Great saphenous vein, Basilic vein, Cephalic vein, Dorsalis pedis artery, Posterior tibial artery, Coronary sinus, Sinoatrial node, Atrioventricular node, Purkinje fibres, Bundle of His, Ductus arteriosus, Foramen ovale, Cardiac output, Stroke volume, Heart rate, Mean arterial pressure, Capillary refill');
+W('med_depts', 'Anatomical pathology, Clinical chemistry, Microbiology lab, Haematology lab, Transfusion medicine, Nuclear medicine, Interventional radiology, Cardiac catheter lab, Endoscopy unit, Stroke unit, Coronary care unit, Neonatal intensive care, Paediatric ward, Bone marrow transplant, Transplant unit, Spinal injuries unit, Rehabilitation unit, Sexual health clinic, Travel clinic, Occupational health, Hospice, Medical records, Central sterile supply');
+W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood urea nitrogen, Albumin, Amylase, Lipase, Alkaline phosphatase, Ferritin, Vitamin B12 level, Folate level, Urine protein, Throat swab, Wound swab, Skin scraping, Fine needle aspiration, Bone marrow biopsy, Karyotype, PCR test, ELISA, Rapid diagnostic test, Western blot, Mantoux test, Skin prick test, Sweat test');
+})();
+
+;
 /* ---- js/core.js ---- */
 /* Convene core: helpers, storage, audio, router, UI primitives. */
 (function () {
@@ -5859,7 +6123,7 @@ xeroderma|A condition of very dry skin.|Xeroderma pigmentosum increases cancer r
 /* Check for updates: compares this build with version.json on the website. Needs internet only when tapped. */
 (function () {
   const A = CV.A;
-  CV.VERSION = { code: 12, name: '2.1' };
+  CV.VERSION = { code: 13, name: '2.2' };
   const SITE = 'https://notishah.github.io/convene/';
   const ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>';
   const native = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -5969,7 +6233,7 @@ xeroderma|A condition of very dry skin.|Xeroderma pigmentosum increases cancer r
         if (/bigcard|wordbig/.test(html)) CV.sfx('card', 0.45);
         const prev = over;
         if (/Doctor saves/.test(html)) over = 'tense';
-        else if (over && !/data-a="mf/.test(html)) over = '';
+        else if (over) over = ''; // morning, day and vote screens go back to the normal music
         if (over !== prev) setTimeout(() => CV.music(), 0);
       }
     } catch (e) {}
