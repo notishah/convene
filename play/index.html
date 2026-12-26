@@ -305,7 +305,7 @@ input.num{width:100%;background:var(--sf);border:1px solid var(--ln);border-radi
 .numk.wide{grid-column:span 5;font-size:16px}.numk small{display:block;font-size:11px;font-weight:500;opacity:.6}
 /* Heads Up: if the phone stays in portrait (rotation locked), turn the stage sideways ourselves */
 @media (orientation:portrait){
-  .wd.land.forcerot{inset:auto;top:0;left:100vw;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+  .wd.land.forcerot{inset:auto;top:0;left:100vw;width:100dvh;height:100vw;min-height:0;max-height:100vw;transform-origin:0 0;transform:rotate(90deg)}
   .wd.land.forcerot .rotate-need{display:none!important}
 }
 /* ===== Polish: entrance animations for score, recap, result and hero screens ===== */
@@ -331,8 +331,8 @@ input.num{width:100%;background:var(--sf);border:1px solid var(--ln);border-radi
 .wordbig{animation:slamin .45s cubic-bezier(.2,.9,.2,1) both}
 @media (prefers-reduced-motion:reduce){.rank,.award,.row,.list>*,.hero-card,.tile,.recap *,.center *,.wordbig{animation:none!important}}
 /* Flag button + review */
-#flagbtn{position:fixed;right:14px;top:calc(var(--sat,0px) + 64px);width:40px;height:40px;border-radius:50%;display:none;place-items:center;z-index:40;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#8A8A8A;backdrop-filter:blur(6px)}
-#flagbtn.on{background:#C6FF3D;color:#0A1200;border-color:#C6FF3D}
+#flagbtn{position:fixed;right:14px;top:calc(var(--sat,0px) + 64px);width:40px;height:40px;border-radius:50%;display:none;place-items:center;z-index:40;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.35);color:#E6E6E6;backdrop-filter:blur(6px)}
+#flagbtn.on{background:#fff;color:#d6001c;border-color:#fff}
 .fg{margin:20px 4px 8px;font-size:15px;color:#C6FF3D}.fg span{font-weight:400;margin-left:6px}
 .fr{display:flex;align-items:flex-start;gap:8px;background:#141414;border-radius:14px;padding:12px 6px 12px 14px;margin-bottom:8px}.fr p{flex:1;margin:0;font-size:14px;line-height:1.45}
 
@@ -4160,7 +4160,7 @@ xeroderma|A condition of very dry skin.|Xeroderma pigmentosum increases cancer r
     <h3>Grades</h3>${CV.GRADES.map(x => `<div class="row"><div><b>${CV.flames(x.n)} ${x.name}</b><small>${x.blurb}</small></div></div>`).join('')}
     <h3>Penalties</h3><p class="mu">When someone skips or loses, they pick water, shots or a plank, then draw from a normal deck. Face cards are a free pass. Switch penalties off for any game.</p>
     <h3>Games</h3>${CV.GAMES.map(g => `<div class="row col"><b>${esc(g.n)}</b><small>${g.how.map(esc).join(' ')}</small></div>`).join('')}${foot()}`, { bar: false });
-  R.about = () => CV.view(`${CV.head('About', { back: 'back', noboard: true })}<div class="center"><div class="wm lg">convene<i>.</i></div><p class="mu">Version 0.1 · foundation build</p><p class="mu">Everything stays on this phone. No accounts, no internet needed.</p></div>${foot()}`, { bar: false });
+  R.about = () => CV.view(`${CV.head('About', { back: 'back', noboard: true })}<div class="center"><div class="wm lg">convene<i>.</i></div><p class="mu">Version ${CV.VERSION ? CV.VERSION.name : '1.2'}</p><p class="mu">Everything stays on this phone. No accounts, no internet needed.</p></div>${foot()}`, { bar: false });
   R.history = () => CV.view(`${CV.head('Past parties', { back: 'back', noboard: true })}${S.archive.length ? S.archive.map((a, i) => `<button class="row btnrow" data-a="arch" data-v="${i}"><div><b>${esc(a.name)}</b><small>${dateStr(a.at)} · ${a.players.length} players · ${esc(a.winner || '')}</small></div>${CV.ic('back', 16)}</button>`).join('') : '<p class="mu center">No past parties yet.</p>'}`, { bar: false });
   A.history = () => R.history();
   A.arch = i => { const a = S.archive[+i]; CV.sheet(`<h2>${esc(a.name)}</h2><p class="mu">${dateStr(a.at)} · ${a.games} games played</p>${a.players.map((p, k) => `<div class="rank"><span class="pos">${k + 1}</span><b>${esc(p.name)}</b><em>${p.score} pts</em></div>`).join('')}${CV.btn('Close', 'closesheet', '', 'primary big')}`); };
@@ -4302,7 +4302,9 @@ xeroderma|A condition of very dry skin.|Xeroderma pigmentosum increases cancer r
     <p class="lab">Gender</p>${CV.seg(CV.GENDERS.map(g => [g.id, g.name]), NP.gender, 'npg')}
     <p class="lab">Avatar</p><div class="avgrid">${Array.from({ length: CV.AVATAR_COUNT }, (_, i) => `<button class="avb ${NP.avatar === i + 1 ? 'on' : ''}" data-a="npav" data-v="${i + 1}">${CV.avatar({ name: NP.name || '?', avatar: i + 1 }, 46)}</button>`).join('')}</div>
     <div class="row2">${CV.btn(NP.pid ? 'Save' : 'Add', 'npsave', '', 'primary')}${NP.pid ? CV.btn('Delete', 'npdel', '', 'danger') : CV.btn('Cancel', 'closesheet', '', 'ghost')}</div>`);
-  A.newperson = () => { NP = { name: '', gender: 'm', avatar: 1 + CV.rnd(CV.AVATAR_COUNT) }; personSheet(); };
+  // pick an avatar nobody in the list already uses, so new players never look identical
+  const freeAvatar = () => { const used = new Set((S.people || []).map(p => p.avatar)); const free = Array.from({ length: CV.AVATAR_COUNT }, (_, i) => i + 1).filter(i => !used.has(i)); return free.length ? CV.pick(free) : 1 + CV.rnd(CV.AVATAR_COUNT); };
+  A.newperson = () => { NP = { name: '', gender: 'm', avatar: freeAvatar() }; personSheet(); };
   A.editperson = pid => { const p = CV.person(pid); NP = { pid, name: p.name, gender: p.gender, avatar: p.avatar }; personSheet(); };
   A.npg = v => { NP.name = $('#npn').value; NP.gender = v; personSheet(); };
   A.npav = v => { NP.name = $('#npn').value; NP.avatar = +v; personSheet(); };
@@ -4321,7 +4323,7 @@ xeroderma|A condition of very dry skin.|Xeroderma pigmentosum increases cancer r
     CV.sheet(`<h2>Add a player</h2><p class="mu">They start on 0 points.</p>${avail.length ? `<div class="stack">${avail.map(p => `<button class="prow" data-a="addpick" data-v="${p.pid}">${CV.avatar(p, 36)}<b>${esc(p.name)}</b></button>`).join('')}</div>` : ''}${CV.btn('New player', 'newmid', '', 'ghost')}${CV.btn('Close', 'closesheet', '', 'ghost')}`);
   };
   A.addpick = pid => { if (CV.active().length >= 20) { CV.toast('Max 20 players'); return; } CV.party().players.push({ pid, status: 'active', score: 0, drinks: 0, water: 0, planks: 0, dares: 0, skips: 0, truths: 0 }); CV.save(); A.closesheet(); R.party(); };
-  A.newmid = () => { NP = { name: '', gender: 'm', avatar: 1 + CV.rnd(CV.AVATAR_COUNT), mid: true }; personSheet(); };
+  A.newmid = () => { NP = { name: '', gender: 'm', avatar: freeAvatar(), mid: true }; personSheet(); };
   const origSave = A.npsave;
   A.npsave = () => {
     const wasNew = !NP.pid, had = new Set(S.people.map(p => p.pid)); origSave();
@@ -4758,7 +4760,6 @@ xeroderma|A condition of very dry skin.|Xeroderma pigmentosum increases cancer r
   function tabooPlay() {
     G.stage = 'play'; G.cur = { cards: [drawWord()], i: 0, left: G.secs };
     tabooCard();
-    if (heads && matchMedia('(orientation:portrait)').matches) { const w0 = $('.wd'); if (w0) w0.classList.add('forcerot'); }
     CV.awake();
     CV.every(1000, () => { G.cur.left--; const e = $('#tm'); if (e) e.textContent = G.cur.left; if (G.cur.left <= 3 && G.cur.left > 0) CV.tone(600, 0.08); if (G.cur.left <= 0) { CV.alarm('bell'); CV.vib([200, 100, 200]); official(); } });
   }
@@ -5716,7 +5717,12 @@ xeroderma|A condition of very dry skin.|Xeroderma pigmentosum increases cancer r
   function gameName() { const h = document.querySelector('#screen .head h1'); return h ? clean(h.textContent) || 'Game' : 'Game'; }
   function cardText() {
     const sc = document.querySelector('#screen'); if (!sc) return '';
-    for (const s of ['.bigcard', '.wordbig', '.txt', '.card']) { const e = sc.querySelector(s); if (e && clean(e.innerText)) return clean(e.innerText); }
+    for (const s of ['.bigcard', '.wordbig', '.txt', '.card']) {
+      const e = sc.querySelector(s); if (!e) continue;
+      // drop the card's heading ("NEVER HAVE I EVER", flames) so only the card text is saved
+      const c = e.cloneNode(true); c.querySelectorAll('.kind,.flames,.eyebrow').forEach(n => n.remove());
+      const t = clean(c.textContent); if (t) return t;
+    }
     const c = sc.cloneNode(true);
     c.querySelectorAll('button,.head,.who,.rt,.banner,nav,.stack,.icb,.row2').forEach(n => n.remove());
     return clean(c.textContent);
@@ -5790,7 +5796,7 @@ xeroderma|A condition of very dry skin.|Xeroderma pigmentosum increases cancer r
 /* Check for updates: compares this build with version.json on the website. Needs internet only when tapped. */
 (function () {
   const A = CV.A;
-  CV.VERSION = { code: 3, name: '1.2' };
+  CV.VERSION = { code: 4, name: '1.3' };
   const SITE = 'https://notishah.github.io/convene/';
   const ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>';
   const native = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -5818,6 +5824,53 @@ xeroderma|A condition of very dry skin.|Xeroderma pigmentosum increases cancer r
     const dr = document.querySelector('#drawer .dr'); if (!dr) return;
     const b = document.createElement('button'); b.dataset.a = 'updcheck'; b.innerHTML = ICON + 'Check for updates';
     dr.insertBefore(b, dr.querySelector('.foot'));
+  };
+})();
+
+;
+/* ---- js/back.js ---- */
+/* Convene: Android back button and swipe-back.
+   The Android app (MainActivity) calls window.CVBack() on every Back press.
+   Return true = handled here; false = let the app close.
+   Order: close a sheet, close the menu, leave a game (asks first), step back out of a sub-screen,
+   go Home, and from Home only exit on a second press within 2 seconds. */
+(function () {
+  'use strict';
+  var exitArmed = false, timer = null;
+
+  function vis(el) { return !!el && el.offsetParent !== null; }
+
+  function handle() {
+    var modal = document.getElementById('modal');
+    if (modal && modal.innerHTML.trim()) { modal.innerHTML = ''; return true; }
+
+    var ov = document.querySelector('#drawer [data-a="closedrawer"]');
+    if (ov && window.CV && CV.A && CV.A.closedrawer) { CV.A.closedrawer(null, ov, { target: ov }); return true; }
+
+    var sc = document.getElementById('screen'); if (!sc) return false;
+    var btns = Array.prototype.slice.call(sc.querySelectorAll('[data-a]'));
+    var quit = btns.filter(function (b) { return vis(b) && /quit$|^(cend|qend)$/.test(b.getAttribute('data-a')); })[0];
+    if (quit) { quit.click(); return true; }
+
+    var back = btns.filter(function (b) { return vis(b) && b.getAttribute('data-a') === 'back'; })[0];
+    if (back) { back.click(); return true; }
+
+    // inside a game with no exit button on screen (e.g. passing the phone): do nothing rather than lose the game
+    if (sc.querySelector('.play')) { if (window.CV && CV.toast) CV.toast('Use the \u2715 to leave the game'); return true; }
+
+    var tab = window.CV && CV.lastTab;
+    if (tab && tab !== 'home' && CV.go) { CV.go('home'); return true; }
+    return false;
+  }
+
+  window.CVBack = function () {
+    if (handle()) return true;
+    if (exitArmed) return false;
+    exitArmed = true;
+    if (window.CV && CV.toast) CV.toast('Press back again to exit');
+    clearTimeout(timer);
+    timer = setTimeout(function () { exitArmed = false; }, 2000);
+    return true;
   };
 })();
 
