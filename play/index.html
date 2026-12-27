@@ -503,6 +503,16 @@ input#pname,input#gname,input#npn{padding:17px 18px;border-radius:16px}
 .bar-bottom{padding-top:34px;background:linear-gradient(transparent,#000 42%)}
 .rank b{min-width:0;overflow:hidden;text-overflow:ellipsis}.rank em,.pts,.rank i{white-space:nowrap}
 .prow b{min-width:0;overflow-wrap:anywhere}
+.rank.rk{animation:rkin .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes rkin{from{opacity:0;transform:translateX(-24px)}}
+.rank.champ{background:linear-gradient(90deg,rgba(198,255,61,.16),transparent);border-radius:18px;box-shadow:inset 0 0 0 1.5px rgba(198,255,61,.5)}
+.rank.champ .pos{color:var(--ac)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;opacity:0;animation:cfall var(--dr) ease-in var(--dl) forwards}
+@keyframes cfall{10%{opacity:1}to{opacity:0;transform:translateY(105vh) rotate(var(--rot))}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
+.rank.champ{padding-left:14px;padding-right:12px}
+@media (max-height:520px){.btn{min-height:44px}.btn.big{min-height:50px}.chip{min-height:40px}.seg{min-height:44px}.tile{min-height:88px}.pk{min-height:84px}.hero-card{padding:16px 20px}}
 </style>
 <style>
 #splash{position:fixed;inset:0;background:#000;z-index:100;display:grid;place-items:center;transition:opacity .5s}
@@ -584,7 +594,7 @@ CV.GAMES = [
   { id: 'twotruths', n: 'Two Truths and a Lie', sec: 'vote', min: 3, max: 20, mins: 15, grade: 0, pen: 1, built: 1, how: ['Players pair up and take turns.', 'A moderator holds the written truth pattern.', 'Guess the lie of your partner.'] },
   { id: 'cups', n: 'Cup Grab', sec: 'reflex', min: 2, max: 20, mins: 10, grade: 0, pen: 1, built: 1, how: ['Players pair up with one cup between each pair.', 'When the alarm rings, grab the cup.', 'The field halves each round.'] },
   { id: 'numberduel', n: 'Number Duel', sec: 'duel', min: 2, max: 20, mins: 10, grade: 0, pen: 1, built: 1, how: ['Add or multiply the numbers shown.', 'First correct answer scores.', 'Group mode eliminates the slowest.'] },
-  { id: 'wordduel', n: 'Word Duel', sec: 'duel', min: 2, max: 20, mins: 10, grade: 0, pen: 1, built: 1, how: ['The phone spins a start letter and an end letter for everyone to see.', 'First to buzz and say a real word that starts and ends that way wins the round.', 'The other player judges the word. First to 3 wins.'] },
+  { id: 'wordduel', n: 'Word Duel', sec: 'duel', min: 2, max: 20, mins: 10, grade: 0, pen: 1, built: 1, how: ['The phone spins a start letter and an end letter for everyone to see.', 'Two players: first to buzz and say a real word wins the round, the other judges. First to 3 wins.', 'Groups: everyone shouts words, tap players in the order they spoke, then judge each word.', 'Valid words score 3, 2 and 1 points in order. First to 10 wins. Doubt a word? Check the dictionary.'] },
   { id: 'hol', n: 'Higher or Lower', sec: 'duel', min: 2, max: 2, mins: 10, grade: 0, pen: 0, built: 1, how: ['Guess if the next number is higher or lower.', 'Correct guesses keep your turn.', 'Topics from world facts to medicine.'] },
   { id: 'memory', n: 'Memory Match', sec: 'duel', min: 2, max: 2, mins: 10, grade: 0, pen: 1, built: 1, how: ['Flip two cards each turn.', 'A match scores and gives another turn.', 'Pick a small, medium or large grid.'] },
   { id: 'spelling', n: 'Spelling Bee', sec: 'duel', min: 2, max: 20, mins: 15, grade: 0, pen: 1, built: 1, how: ['A moderator reads each word.', 'Spell it out loud.', 'Levels 1 to 10, plus Med-school hard.'] },
@@ -6531,7 +6541,7 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
 /* Check for updates: compares this build with version.json on the website. Needs internet only when tapped. */
 (function () {
   const A = CV.A;
-  CV.VERSION = { code: 15, name: '2.4' };
+  CV.VERSION = { code: 16, name: '2.5' };
   const SITE = 'https://notishah.github.io/convene/';
   const ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>';
   const native = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -6876,7 +6886,30 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
     const first = document.querySelector('#drawer .dr button');
     if (first) first.insertAdjacentHTML('beforebegin', `<button data-a="dgo" data-v="stats">${CV.ic('trophy')}Your stats</button>`);
   };
-})();
+
+  // ---------- livelier recap: winner crown, count-up scores, confetti ----------
+  const board0 = R['board-full'];
+  R['board-full'] = function () {
+    board0.apply(this, arguments);
+    const rows = [...document.querySelectorAll('.rank')]; if (!rows.length) return;
+    const top = rows[0], em = top.querySelector('em'), best = parseInt(em && em.textContent, 10) || 0;
+    const tied = rows.filter(r => parseInt((r.querySelector('em') || {}).textContent, 10) === best).length;
+    rows.forEach((r, i) => { r.style.setProperty('--d', (i * 70) + 'ms'); r.classList.add('rk'); });
+    if (best > 0) {
+      top.classList.add('champ');
+      const h = document.querySelector('.center h1'); if (h) h.textContent = tied > 1 ? 'A tie at the top' : 'We have a winner';
+    }
+    rows.forEach(r => {
+      const e = r.querySelector('em'), n = parseInt(e && e.textContent, 10); if (!e || !n) return;
+      const t0 = performance.now();
+      (function tick(now) { const k = Math.min(1, (now - t0) / 900); e.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + ' pts'; if (k < 1) requestAnimationFrame(tick); })(t0);
+    });
+    if (best > 0) {
+      const w = document.createElement('div'); w.className = 'confetti'; w.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 28; i++) { const s = document.createElement('i'); s.style.cssText = `left:${Math.random() * 100}%;--dl:${Math.random() * 500}ms;--dr:${1400 + Math.random() * 1200}ms;--rot:${Math.random() * 720 - 360}deg;background:${['#C6FF3D', '#fff', '#8A8A8A', '#E6FF9A'][i % 4]}`; w.appendChild(s); }
+      document.body.appendChild(w); setTimeout(() => w.remove(), 3200);
+    }
+  };})();
 
 ;
 /* ---- js/audio2.js ---- */
