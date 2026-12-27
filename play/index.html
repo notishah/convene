@@ -389,6 +389,120 @@ input.num{width:100%;background:var(--sf);border:1px solid var(--ln);border-radi
 .wxtop>span:first-child{min-width:0;max-width:78%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wxn{display:inline-block;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.wxres h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .wxch{display:inline-block;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.wx.group .wxtop{align-items:flex-start}.wx.group .wxsc{flex:1;min-width:0}
 
+/* ===== v2.4 app feel: bigger touch targets, depth, motion ===== */
+body::before{content:"";position:fixed;left:-30%;right:-30%;top:-18%;height:55%;background:radial-gradient(closest-side,rgba(198,255,61,.075),transparent);pointer-events:none;z-index:0;animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(8%) translateY(4%)}}
+#app{position:relative;z-index:1}
+.btn,.chip,.tile,.pk,.opt,.prow,.seg button,.gc,.tab,.numk{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:rgba(198,255,61,.3);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+.btn.primary .rip{background:rgba(10,18,0,.22)}.tile.accent .rip{background:rgba(10,18,0,.2)}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.btn{min-height:54px;font-size:16px;border-radius:999px}
+.btn.big{min-height:62px;font-size:18px;letter-spacing:-.01em}
+.btn.chipbtn{min-height:40px}
+.chip{min-height:48px;padding:0 20px;font-size:15px;border-width:1.5px;font-weight:500;transition:transform .15s,background .2s,border-color .2s,box-shadow .25s}
+.chip.on{animation:chipon .32s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 22px rgba(198,255,61,.28)}
+@keyframes chipon{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.meta .chip,.chip.ghostchip,.chips.peek .chip{min-height:36px;padding:0 14px;font-size:13px;font-weight:500}
+.chip.ghostchip{border-color:var(--ln);color:#cfcfcf;pointer-events:none}
+.chips{gap:10px}
+.seg{border-radius:18px;padding:4px}.seg button{padding:15px 6px;font-size:15px;border-radius:14px;min-height:52px;justify-content:center;transition:background .25s,color .25s,transform .15s}
+.seg button.on{box-shadow:0 6px 16px rgba(198,255,61,.22)}
+.head{min-height:52px}.head h1{font-size:22px}.icb{width:48px;height:48px}
+h3{margin:30px 0 12px}
+.tile{min-height:116px;border-radius:22px;padding:18px;background:linear-gradient(160deg,#1a1a1a,#0d0d0d);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.tile>.ic:first-child{margin-bottom:auto;color:var(--ac)}.tile.accent>.ic:first-child{color:var(--onac)}
+.tile b{font-size:17px}.tile small{font-size:13px}
+.tile.accent{background:linear-gradient(150deg,#d9ff74,#C6FF3D 55%,#a6e320);box-shadow:0 14px 30px rgba(198,255,61,.2)}
+.tile.bigtile{min-height:128px}
+.hero-card{border-radius:26px;padding:24px;background:radial-gradient(120% 130% at 100% 0%,rgba(198,255,61,.11),transparent 55%),var(--sf)}
+.hero-card.lime{background:linear-gradient(150deg,#d9ff74,#C6FF3D 55%,#a6e320)}
+.gc{width:168px;min-height:176px;border-radius:22px}
+.gc-t{font-size:18px}
+.linkrow{padding:20px 6px;font-size:16px}
+.prow{padding:12px 14px;border-radius:18px;min-height:64px}
+.row{padding:16px 0}
+.swt{width:58px;height:34px}.swt i{width:28px;height:28px}.swt.on i{left:27px}
+.search{height:54px}
+input#pname,input#gname,input#npn{padding:17px 18px;border-radius:16px}
+/* tab bar: floating active pill and a bouncing icon */
+#tabbar{background:rgba(10,10,10,.94);backdrop-filter:blur(14px);border-top:1px solid #1f1f1f}
+.tab{padding:10px 0 9px;font-size:12px;font-weight:600;gap:4px;overflow:visible;transition:color .25s}
+.tab>*{position:relative;z-index:1}
+.tab::before{content:"";position:absolute;top:5px;left:50%;width:58px;height:32px;margin-left:-29px;border-radius:99px;background:rgba(198,255,61,.15);transform:scale(.4);opacity:0;transition:transform .3s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.tab.on::before{transform:scale(1);opacity:1}
+.tab .ic{transition:transform .3s cubic-bezier(.3,1.7,.5,1);width:25px;height:25px}
+.tab.on .ic{transform:translateY(-1px) scale(1.12)}
+.tab:active .ic{transform:scale(.85)}
+/* pack tiles */
+.pkgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+.pk{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:122px;padding:16px;border-radius:22px;background:linear-gradient(160deg,#1b1b1b,#0e0e0e);border:1.5px solid var(--ln);text-align:left;box-shadow:0 10px 22px rgba(0,0,0,.4);transition:transform .15s,border-color .2s,box-shadow .25s,background .25s;animation:pkin .5s cubic-bezier(.2,.9,.3,1) both}
+.pk:nth-child(2){animation-delay:.04s}.pk:nth-child(3){animation-delay:.08s}.pk:nth-child(4){animation-delay:.12s}.pk:nth-child(5){animation-delay:.16s}.pk:nth-child(6){animation-delay:.2s}.pk:nth-child(n+7){animation-delay:.24s}
+@keyframes pkin{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+.pk:active{transform:scale(.95)}
+.pk.wide{grid-column:span 2;flex-direction:row;align-items:center;min-height:92px;gap:16px}
+.pkic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:rgba(198,255,61,.12);color:var(--ac);flex:none;transition:transform .3s cubic-bezier(.3,1.7,.5,1),background .25s}
+.pkic.big{width:56px;height:56px;border-radius:18px}
+.pk:active .pkic{transform:scale(1.15) rotate(-6deg)}
+.pkt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.pkt b{font-size:17px;line-height:1.15;letter-spacing:-.01em}.pkt small{color:var(--mu);font-size:13px;line-height:1.3}
+.pkchk{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:var(--onac);color:var(--ac);display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.pk.wide .pkchk{top:50%;right:16px;margin-top:-13px}
+.pk.on{background:linear-gradient(150deg,#d9ff74,#C6FF3D 55%,#a6e320);color:var(--onac);border-color:var(--ac);box-shadow:0 12px 28px rgba(198,255,61,.25)}
+.pk.on .pkic{background:rgba(10,18,0,.14);color:var(--onac)}.pk.on .pkt small{color:var(--onac);opacity:.75}.pk.on .pkchk{transform:scale(1)}
+.pkgo{color:var(--mu);transform:rotate(180deg);flex:none}
+.pk.med.on .pkgo{display:none}
+.pk.med{border-color:#2f3a14}
+.sheethd{display:flex;align-items:center;gap:14px;margin-bottom:14px}.sheethd h2{margin:0}.sheethd p{margin:2px 0 0}
+.sheet .pkgrid{margin-bottom:4px}
+/* stats */
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
+.stat{background:linear-gradient(160deg,#1b1b1b,#0e0e0e);border:1px solid var(--ln);border-radius:20px;padding:16px 10px;text-align:center}
+.stat b{display:block;font-size:34px;color:var(--ac);letter-spacing:-.04em;font-variant-numeric:tabular-nums}.stat small{color:var(--mu);font-size:12px}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:104px 1fr 34px;align-items:center;gap:10px;font-size:14px}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who2{display:flex;align-items:center;gap:8px}
+.bar em{font-style:normal;color:var(--ac);font-weight:800;text-align:right}
+.bt2{height:14px;background:#1a1a1a;border-radius:99px;overflow:hidden}
+.bt2 i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#6f9a14,var(--ac));transform-origin:left;animation:grow .9s cubic-bezier(.2,.9,.3,1) both;animation-delay:var(--d,0ms)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.toast{animation:toastin .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,16px) scale(.9)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){body::before,.pk,.chip.on,.bt2 i,.toast{animation:none!important}.rip{display:none}}
+/* Word Duel v2: anticipation, order, challenge */
+.wx.spinning .wxr{animation:wxglow 1.1s ease-in-out infinite alternate}
+.wxr.landed{animation:wxland .5s cubic-bezier(.2,1.6,.4,1) both;border-color:var(--ac);box-shadow:0 0 26px rgba(198,255,61,.28)}
+@keyframes wxglow{from{border-color:var(--ln);box-shadow:0 0 0 rgba(198,255,61,0)}to{border-color:#3d5210;box-shadow:0 0 22px rgba(198,255,61,.16)}}
+@keyframes wxland{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+.wxwait small{display:block;font-size:12px;opacity:.7;margin-top:3px;font-weight:600}
+.wxrd2{font-size:13px;color:var(--mu);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.wxchips{gap:8px;justify-content:center}.wxchips .chip{min-height:46px}
+.wxord{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.wxo{display:inline-flex;align-items:center;gap:6px;background:var(--sf2);border:1px solid #3a4a10;border-radius:99px;padding:3px 12px 3px 4px;font-size:13px;font-weight:600;animation:chipon .3s cubic-bezier(.3,1.6,.5,1)}
+.wxo i{width:22px;height:22px;border-radius:50%;background:var(--ac);color:var(--onac);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.wxprog{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:2px}
+.wxcheck{align-self:center;display:inline-flex;align-items:center;gap:6px;color:var(--mu);font-size:13px;padding:8px 14px;border-radius:99px;border:1px solid var(--ln)}
+.wxcheck:active{color:var(--ac)}
+.wxrows{display:flex;flex-direction:column;gap:6px;margin:4px 0}
+.wxrow{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:8px 14px;animation:rise3d .4s cubic-bezier(.2,.8,.2,1) both}
+.wxrow i{font-style:normal;color:var(--mu);font-weight:800;width:30px}.wxrow b{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wxrow em{font-style:normal;font-weight:800;font-size:18px}.wxrow.ok em{color:var(--ac)}.wxrow.no{opacity:.55}.wxrow.no em{color:var(--danger)}
+.wxinput{width:100%;background:var(--sf);border:1.5px solid var(--ln);border-radius:16px;padding:16px 18px;font-size:20px;outline:0;margin:6px 0 10px}
+.wxverdict{min-height:46px;padding:12px 14px;border-radius:14px;background:var(--sf);color:var(--mu);margin-bottom:12px;font-size:15px;font-weight:600}
+.wxverdict.good{background:rgba(198,255,61,.14);color:var(--ac)}.wxverdict.bad{background:rgba(255,90,77,.12);color:var(--danger)}
+.wx.group .wxact{min-height:0;gap:10px}
+.tile.wide{width:100%;display:flex}.tile.wide.accent{margin-bottom:6px}
+
+.wx.group .wxreels{flex:1;height:auto;max-height:46vh}
+.wx.group .wxh{padding-bottom:18px}.wx.group .wxact{margin-top:auto;min-height:150px;justify-content:flex-end}
+.wxjudge{display:flex;flex-direction:column;gap:12px}
+.wxjudge .wxq{font-size:16px}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:36px 12px 10px}
+.emptyic{width:92px;height:92px;border-radius:30px;display:grid;place-items:center;background:rgba(198,255,61,.1);color:var(--ac);animation:floaty 3.2s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-8px) rotate(-3deg)}}
+.empty .btn{margin-top:14px}
+.bar-bottom{padding-top:34px;background:linear-gradient(transparent,#000 42%)}
+.rank b{min-width:0;overflow:hidden;text-overflow:ellipsis}.rank em,.pts,.rank i{white-space:nowrap}
+.prow b{min-width:0;overflow-wrap:anywhere}
 </style>
 <style>
 #splash{position:fixed;inset:0;background:#000;z-index:100;display:grid;place-items:center;transition:opacity .5s}
@@ -5000,14 +5114,15 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
   function setup() {
     const packs = G.id === 'taboo' ? (CV.TABOOPACKS || [['general', 'General'], ['medical', 'Medical']]) : [...CV.WORDPACKS, ['everything', 'Everything']];
     CV.view(`<div class="play">${hd(NAMES[G.id])}
-      <h3>Word pack</h3><div class="chips">${packs.map(([v, l]) => `<button class="chip ${G.pack === v ? 'on' : ''}" data-a="wdpack" data-v="${v}">${l}</button>`).join('')}</div>
+      <h3>${G.id === 'taboo' ? 'Taboo pack' : 'Pick a category'}</h3>${CV.packPicker(G.pack, 'wdpack', { taboo: G.id === 'taboo', everything: G.id !== 'taboo' })}
       ${G.id === 'taboo' ? '' : `<h3>Play as</h3>${CV.seg([['solo', 'Solo'], ['teams', 'Two teams']].filter(x => x[0] === 'solo' || G.pids.length >= 4), G.mode, 'wdmode')}`}
-      <h3>Round time</h3>${CV.seg([[30, '30s'], [60, '60s'], [90, '90s'], [120, '2 min']], G.secs, 'wdsecs')}
+      ${G.id === 'heads' ? '<h3>Tilt sensitivity</h3>' + CV.seg([['low', 'Gentle'], ['normal', 'Normal'], ['high', 'Sharp']], CV.S.settings.tilt || 'normal', 'wdtilt') + '<p class=\"mu small\">Sharp reacts to a small tilt. Gentle needs a bigger tilt.</p>' : ''}<h3>Round time</h3>${CV.seg([[30, '30s'], [60, '60s'], [90, '90s'], [120, '2 min']], G.secs, 'wdsecs')}
       ${G.id === 'taboo' ? CV.switchRow('A buzz costs a point', G.buzz, 'wdbuzz', '') : ''}
       <div class="bar-bottom">${CV.btn('Start', 'wdbegin', '', 'primary big')}</div></div>`, { bar: false });
   }
   A.wdpack = v => { G.pack = v; setup(); };
   A.wdmode = v => { G.mode = v; setup(); };
+  A.wdtilt = v => { CV.S.settings.tilt = v; CV.save(); setup(); };
   A.wdsecs = v => { G.secs = +v; if (G.stage === 'roundend') roundEnd(); else setup(); };
   A.wdbuzz = () => { G.buzz = !G.buzz; setup(); };
 
@@ -5072,7 +5187,7 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
         if (G.stage !== 'play' || e.beta == null || Date.now() - G.cur.t0 < 800 || Date.now() - (G.cur.cool || 0) < 450) return;
         const r = Math.PI / 180, t = Math.cos(e.beta * r) * Math.cos((e.gamma || 0) * r);
         if (!G.cur.armed) { if (Math.abs(t) < 0.25) G.cur.armed = true; return; }
-        if (t < -0.55) { G.cur.armed = false; A.wdright(); } else if (t > 0.55) { G.cur.armed = false; A.wdpass(); }
+        const th = { low: 0.72, normal: 0.55, high: 0.38 }[CV.S.settings.tilt || 'normal']; if (t < -th) { G.cur.armed = false; A.wdright(); } else if (t > th) { G.cur.armed = false; A.wdpass(); }
       };
       window.addEventListener('deviceorientation', fn); CV.onLeave(() => { window.removeEventListener('deviceorientation', fn); nativeLand(false); });
     }
@@ -5299,7 +5414,7 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
   // ---------- Imposter ----------
   CV.games.imposter = { start: ({ pids }) => {
     G = { id: 'imposter', pids };
-    CV.view(`<div class="play">${hd('Imposter', quit)}<h3>Category</h3><div class="chips">${[...CV.WORDPACKS.map(([v, l]) => [v, l]), ['random', 'Random']].map(([v, l]) => `<button class="chip" data-a="impack" data-v="${v}">${l}</button>`).join('')}</div></div>`, { bar: false });
+    CV.view(`<div class="play">${hd('Imposter', quit)}<h3>Pick a category</h3>${CV.packPicker('', 'impack', { random: true })}</div>`, { bar: false });
   } };
   A.impack = v => {
     const n = G.pids.length, k = n <= 8 ? 1 : n <= 14 ? 2 : 3;
@@ -5621,60 +5736,61 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
 
 ;
 /* ---- js/games/wordclash.js ---- */
-/* Word Duel (new): the phone picks a START letter and an END letter, both players see them, and the first to
-   say a real word that starts and ends that way wins the round. Two players face each other (the top half is
-   upside down for the person opposite); three or more share one screen. */
+/* Word Duel: the phone spins a START letter and an END letter for everyone to see, and players race to say a real
+   word that starts and ends that way. Two players sit face to face (the top half is upside down for the person
+   opposite) and play first to 3 rounds. Three or more share one screen: tap players in the order they spoke, the
+   room judges each word, and points go 3-2-1 by order (first to 10). */
 (function () {
   'use strict';
   const CV = window.CV, A = CV.A, esc = CV.esc, $ = CV.$;
-  let G = null, DICT = null, COUNTS = null;
-  const NAME = 'Word Duel', WIN = 3, LIVE_SECS = 25, SAY_SECS = 8;
+  let G = null, DICT = null, DSET = null;
+  const NAME = 'Word Duel', WIN = 3, TARGET = 10, LIVE_SECS = 25, SAY_SECS = 8, PTS = [3, 2, 1];
+  const SPIN1 = 3600, SPIN2 = 4900, SPIN_END = 5200; // the reels land one after the other, about five seconds in total
 
-  // dictionary: used to pick letter pairs that have plenty of answers and to show example words afterwards
   fetch('dict.txt').then(r => r.ok ? r.text() : null).then(t => {
     if (!t) return;
-    DICT = t.split(/\r?\n/).map(w => w.trim().toLowerCase()).filter(w => /^[a-z]{4,10}$/.test(w));
-    COUNTS = {}; DICT.forEach(w => { const k = w[0] + w[w.length - 1]; COUNTS[k] = (COUNTS[k] || 0) + 1; });
+    DICT = t.split(/\r?\n/).map(w => w.trim().toLowerCase()).filter(w => /^[a-z]{4,16}$/.test(w));
+    DSET = new Set(DICT);
   }).catch(() => {});
 
   const nm = p => esc(CV.name(p));
-  const FALL_EASY = ['se', 'te', 'ce', 'pe', 'be', 'de', 'ge', 'me', 'ne', 're', 'ss', 'ts', 'cs', 'ps', 'ms', 'rs', 'ld', 'rd', 'nd', 'st', 'ct', 'nt', 'rt', 'ly', 'ry', 'ny', 'sy', 'sg', 'ng', 'ca', 'ma', 'ta', 'pa', 'ba'];
-  const FALL_HARD = ['bk', 'fl', 'hn', 'gm', 'pm', 'wn', 'fk', 'cn', 'sm', 'tm', 'dn', 'kn', 'wy', 'fy', 'by', 'gy', 'hy', 'wd', 'bd', 'gd'];
-
+  const ord = n => ['1st', '2nd', '3rd'][n] || (n + 1) + 'th';
+  const minLen = () => (G && G.diff === 'long') ? 7 : 4;
+  const FALL = { easy: ['se', 'te', 'ce', 'pe', 'be', 'de', 'ge', 'me', 'ne', 're', 'ss', 'ts', 'ps', 'ms', 'rs', 'ld', 'rd', 'nd', 'st', 'ct', 'nt', 'rt', 'ly', 'ry', 'ny', 'sy', 'ng', 'ca', 'ma', 'ta', 'pa', 'ba'], hard: ['bk', 'fl', 'hn', 'gm', 'pm', 'wn', 'fk', 'cn', 'sm', 'tm', 'dn', 'kn', 'wy', 'fy', 'by', 'gy', 'hy', 'wd', 'bd', 'gd'], long: ['se', 'te', 'ce', 'ge', 'de', 'ts', 'ss', 'ng', 'ly', 'ry', 'nt', 'st', 'cs', 'ns', 'rs', 'ed'] };
+  const cache = {};
+  const countsFor = len => {
+    if (!DICT) return null;
+    if (!cache[len]) { const c = {}; DICT.forEach(w => { if (w.length >= len) { const k = w[0] + w[w.length - 1]; c[k] = (c[k] || 0) + 1; } }); cache[len] = Object.entries(c).sort((a, b) => b[1] - a[1]); }
+    return cache[len];
+  };
   function pickPair() {
-    let pool;
-    if (COUNTS) {
-      const ent = Object.entries(COUNTS).filter(([k, n]) => n >= 6).sort((a, b) => b[1] - a[1]);
-      const easy = ent.slice(0, Math.ceil(ent.length * 0.3)).map(e => e[0]);
-      const hard = ent.slice(Math.ceil(ent.length * 0.3), Math.ceil(ent.length * 0.75)).map(e => e[0]);
-      pool = G.diff === 'easy' ? easy : hard;
-    } else pool = G.diff === 'easy' ? FALL_EASY : FALL_HARD;
-    const fresh = pool.filter(k => !G.recent.includes(k));
-    const k = CV.pick(fresh.length ? fresh : pool);
-    G.recent.push(k); if (G.recent.length > 12) G.recent.shift();
+    const ent = countsFor(minLen()); let pool;
+    if (ent) {
+      const ok = ent.filter(([, n]) => n >= (G.diff === 'long' ? 4 : 6)), cut = Math.ceil(ok.length * 0.3), end = Math.ceil(ok.length * 0.75);
+      pool = (G.diff === 'easy' ? ok.slice(0, cut) : G.diff === 'hard' ? ok.slice(cut, end) : ok.slice(0, Math.ceil(ok.length * 0.6))).map(e => e[0]);
+    } else pool = FALL[G.diff];
+    const fresh = pool.filter(k => !G.recent.includes(k)), k = CV.pick(fresh.length ? fresh : pool);
+    G.recent.push(k); if (G.recent.length > 14) G.recent.shift();
     return [k[0], k[1]];
   }
-  const examples = (a, b) => {
-    if (!DICT) return [];
-    const m = DICT.filter(w => w[0] === a && w[w.length - 1] === b && w.length <= 8);
-    return CV.shuffle(m).slice(0, 4);
-  };
-  const strip = target => { const al = 'abcdefghijklmnopqrstuvwxyz'; const s = []; for (let i = 0; i < 24; i++) s.push(al[CV.rnd(26)]); s.push(target); return s; };
+  const examples = (a, b) => DICT ? CV.shuffle(DICT.filter(w => w[0] === a && w[w.length - 1] === b && w.length >= minLen() && w.length <= 10)).slice(0, 4) : [];
+  const strip = target => { const al = 'abcdefghijklmnopqrstuvwxyz', s = []; for (let i = 0; i < 30; i++) s.push(al[CV.rnd(26)]); s.push(target); return s; };
   const reelHTML = (label, arr) => `<div class="wxr"><small>${label}</small><div class="wxwin"><div class="wxstrip">${arr.map(c => `<div>${c.toUpperCase()}</div>`).join('')}</div></div></div>`;
 
   // ---------- setup ----------
   CV.games.wordduel = {
     start: ({ pids }) => {
-      G = { id: 'wordduel', pids: [...pids], mode: pids.length === 2 ? 'duel' : 'group', sc: {}, diff: 'easy', round: 0, recent: [], ph: 'setup' };
+      G = { id: 'wordduel', pids: [...pids], mode: pids.length === 2 ? 'duel' : 'group', sc: {}, diff: 'easy', round: 0, recent: [], ph: 'setup', order: [] };
       pids.forEach(p => { G.sc[p] = 0; });
       setup();
     }
   };
   function setup() {
+    const duel = G.mode === 'duel';
     CV.view(`<div class="play">${CV.hd(NAME, 'wxquit')}
-      <p class="mu">${G.mode === 'duel' ? 'Put the phone flat between you. The phone spins a start letter and an end letter. First to buzz and say a real word that starts and ends that way wins the round. First to 3 wins.' : 'Put the phone in the middle. The phone spins a start letter and an end letter. The first player to say a real word that starts and ends that way wins the round. First to 3 wins.'}</p>
-      <h3>Letters</h3>${CV.seg([['easy', 'Easy'], ['hard', 'Hard']], G.diff, 'wxdiff')}
-      <p class="note">Easy picks common letter pairs. Hard picks trickier ones. The other player judges every word. If the time runs out, nobody scores.</p>
+      <p class="mu">${duel ? 'Put the phone flat between you. The phone spins a start letter and an end letter. First to buzz and say a real word that starts and ends that way wins the round. First to 3 rounds wins.' : 'Put the phone in the middle. The phone spins a start letter and an end letter. Tap players in the order they say a word, then the room judges each word. First word 3 points, second 2, third 1. First to 10 wins.'}</p>
+      <h3>Letters</h3>${CV.seg([['easy', 'Easy'], ['hard', 'Hard'], ['long', '7+ letters']], G.diff, 'wxdiff')}
+      <p class="note">${G.diff === 'easy' ? 'Common letter pairs. Words need 4 or more letters.' : G.diff === 'hard' ? 'Trickier letter pairs. Words need 4 or more letters.' : 'Long words only. Every word needs 7 or more letters.'} Not sure about a word? Use the dictionary check.</p>
       <div class="bar-bottom">${CV.btn('Start', 'wxgo', '', 'primary big')}</div></div>`, { bar: false });
   }
   A.wxdiff = v => { G.diff = v; setup(); };
@@ -5682,70 +5798,89 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
 
   // ---------- one round ----------
   function round() {
-    G.round++; G.ph = 'spin'; G.lock = []; G.holder = null; G.winner = null; G.noteTxt = '';
+    G.round++; G.ph = 'spin'; G.lock = []; G.holder = null; G.winner = null; G.noteTxt = ''; G.order = []; G.valid = []; G.ji = 0; G.gain = {};
     const [a, b] = pickPair(); G.a = a; G.b = b; G.strips = [strip(a), strip(b)];
     G.t = LIVE_SECS; G.sayT = SAY_SECS;
     CV.view(shell(), { bar: false });
     paintAct(); spin();
     CV.every(1000, tick);
   }
+  const goal = () => G.mode === 'duel' ? `First to ${WIN}` : `First to ${TARGET}`;
   const half = (i, rot) => {
     const p = i === 'g' ? null : G.pids[i];
-    const top = p ? `<div class="wxtop"><span>${CV.avatar(p, 30)} ${nm(p)}</span><b data-sc="${p}">${G.sc[p]}</b></div>` : `<div class="wxtop"><span>Round ${G.round}</span><span class="wxsc">${G.pids.map(q => `<span class="wxch">${esc(CV.name(q).split(/[\s-]/)[0])}</span> <b data-sc="${q}">${G.sc[q]}</b>`).join(' · ')}</span></div>`;
+    const top = p ? `<div class="wxtop"><span>${CV.avatar(p, 30)} ${nm(p)}</span><b data-sc="${p}">${G.sc[p]}</b></div>`
+      : `<div class="wxtop"><span class="wxrd2">${goal()}</span><span class="wxsc">${G.pids.map(q => `<span class="wxch">${esc(CV.name(q).split(/[\s-]/)[0])}</span> <b data-sc="${q}">${G.sc[q]}</b>`).join(' · ')}</span></div>`;
     return `<div class="wxh ${rot ? 'top' : ''}" data-i="${i}">${top}<div class="wxreels">${reelHTML('STARTS WITH', G.strips[0])}${reelHTML('ENDS WITH', G.strips[1])}</div><div class="wxact" data-act="${i}"></div></div>`;
   };
-  const shell = () => `<div class="wx ${G.mode}" id="wx">${G.mode === 'duel' ? half(1, true) : ''}
-    <div class="wxmid"><button class="icb" data-a="wxquit" aria-label="Leave game">${CV.ic('x')}</button><div class="tmpill" id="wxt">${LIVE_SECS}</div><span class="wxrd">Round ${G.round}</span></div>
+  const shell = () => `<div class="wx ${G.mode} spinning" id="wx">${G.mode === 'duel' ? half(1, true) : ''}
+    <div class="wxmid"><button class="icb" data-a="wxquit" aria-label="Leave game">${CV.ic('x')}</button><div class="tmpill" id="wxt">•</div><span class="wxrd">Round ${G.round}</span></div>
     ${G.mode === 'duel' ? half(0, false) : half('g', false)}</div>`;
 
   function spin() {
-    const strips = document.querySelectorAll('#wx .wxstrip');
-    strips.forEach((s, k) => {
-      const n = s.children.length, dur = (k % 2 ? 2700 : 1900);
-      s.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-100 * (n - 1) / n}%)` }], { duration: dur, easing: 'cubic-bezier(.1,.75,.12,1)', fill: 'forwards' });
+    document.querySelectorAll('#wx .wxstrip').forEach((s, k) => {
+      const n = s.children.length, dur = k % 2 ? SPIN2 : SPIN1;
+      s.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-100 * (n - 1) / n}%)` }], { duration: dur, easing: 'cubic-bezier(.12,.7,.15,1)', fill: 'forwards' });
     });
-    // ticking that slows down like a slot machine
-    let t = 0; for (let i = 0; i < 22; i++) { t += 40 + i * i * 1.15; const at = t; CV.after(at, () => { if (G && G.ph === 'spin') CV.tone(700 + (i % 4) * 60, 0.03, 'square', 0.06); }); }
-    CV.after(2800, () => { if (!G || G.ph !== 'spin') return; G.ph = 'live'; G.t = LIVE_SECS; CV.tone(880, 0.1, 'triangle', 0.3); CV.tone(1320, 0.18, 'triangle', 0.3, 0.09); CV.vib(30); paintAct(); setClock(); });
+    // slot-machine ticks that slow down with the reels; each reel lands with a thunk
+    let t = 0; for (let i = 0; i < 40; i++) { t += 36 + Math.pow(i, 2) * 0.62; const at = t, up = i % 4; if (at < SPIN2) CV.after(at, () => { if (G && G.ph === 'spin') CV.tone(640 + up * 55, 0.025, 'square', 0.05); }); }
+    const thunk = f => { CV.tone(f, 0.12, 'triangle', 0.35); CV.tone(f / 2, 0.2, 'sine', 0.3, 0.02); CV.vib(30); };
+    CV.after(SPIN1, () => { if (G && G.ph === 'spin') { thunk(330); const e = document.querySelectorAll('#wx .wxr'); e.forEach((x, i) => { if (i % 2 === 0) x.classList.add('landed'); }); } });
+    CV.after(SPIN2, () => { if (G && G.ph === 'spin') { thunk(262); document.querySelectorAll('#wx .wxr').forEach(x => x.classList.add('landed')); } });
+    CV.after(SPIN_END, () => {
+      if (!G || G.ph !== 'spin') return;
+      G.ph = 'live'; G.t = LIVE_SECS; const w = $('#wx'); if (w) w.classList.remove('spinning');
+      CV.tone(880, 0.1, 'triangle', 0.3); CV.tone(1320, 0.2, 'triangle', 0.3, 0.09); CV.vib([30, 40, 30]); paintAct(); setClock();
+    });
   }
 
   const hold = () => !!document.querySelector('#modal .sheet');
-  function setClock() { const e = $('#wxt'); if (!e) return; const v = G.ph === 'say' ? G.sayT : G.ph === 'live' ? G.t : ''; e.textContent = G.ph === 'say' || G.ph === 'live' ? v : '•'; e.classList.toggle('hot', (G.ph === 'live' && G.t <= 8) || (G.ph === 'say' && G.sayT <= 3)); }
+  function setClock() { const e = $('#wxt'); if (!e) return; const live = G.ph === 'live', say = G.ph === 'say'; e.textContent = live ? G.t : say ? G.sayT : '•'; e.classList.toggle('hot', (live && G.t <= 8) || (say && G.sayT <= 3)); }
   function tick() {
     if (!G || hold()) return;
-    if (G.ph === 'live') { G.t--; setClock(); if (G.t > 0 && G.t <= 5) CV.tone(600, 0.06, 'square', 0.1); if (G.t <= 0) { CV.alarm('bell'); G.noteTxt = 'Time is up.'; result(null); } }
-    else if (G.ph === 'say') { G.sayT--; setClock(); if (G.sayT > 0 && G.sayT <= 3) CV.tone(600, 0.06, 'square', 0.1); if (G.sayT <= 0) judge('no', true); }
+    if (G.ph === 'live') {
+      G.t--; setClock(); if (G.t > 0 && G.t <= 5) CV.tone(600, 0.06, 'square', 0.1);
+      if (G.t <= 0) { CV.alarm('bell'); if (G.mode === 'group' && G.order.length) { toJudge(); } else { G.noteTxt = 'Time is up.'; result(null); } }
+    } else if (G.ph === 'say') { G.sayT--; setClock(); if (G.sayT > 0 && G.sayT <= 3) CV.tone(600, 0.06, 'square', 0.1); if (G.sayT <= 0) judge('no', true); }
   }
 
-  // ---------- buzzing and judging ----------
-  const otherIdx = i => 1 - i;
-  function paintAct() {
-    document.querySelectorAll('#wx [data-act]').forEach(el => { el.innerHTML = actHTML(el.dataset.act); });
-    setClock();
-  }
+  // ---------- what each half shows ----------
+  function paintAct() { document.querySelectorAll('#wx [data-act]').forEach(el => { el.innerHTML = actHTML(el.dataset.act); }); setClock(); }
+  const se = () => `starts with <b>${G.a.toUpperCase()}</b>, ends with <b>${G.b.toUpperCase()}</b>`;
+  const judgeBtns = () => `<div class="row2"><button class="btn big ghost" data-a="wxjudge" data-v="no">✗ Not valid</button><button class="btn big primary" data-a="wxjudge" data-v="ok">✓ Good word</button></div><button class="wxcheck" data-a="wxcheck">${CV.ic('search', 16)} Check the dictionary</button>`;
   function actHTML(i) {
     const duel = G.mode === 'duel', me = duel ? G.pids[+i] : null;
-    const se = `starts with <b>${G.a.toUpperCase()}</b>, ends with <b>${G.b.toUpperCase()}</b>`;
-    if (G.ph === 'spin') return '<div class="wxbuz off">Get ready…</div>';
+    if (G.ph === 'spin') return `<div class="wxbuz off wxwait">Get ready…<small>${esc(G.diff === 'long' ? '7+ letters' : 'Words need 4+ letters')}</small></div>`;
     if (G.ph === 'live') {
-      if (duel) return G.lock.includes(me) ? '<div class="wxbuz off">You are out this round</div>' : '<div class="wxbuz" data-buz="' + i + '">BUZZ<small>I have a word</small></div>';
-      const left = G.pids.filter(p => !G.lock.includes(p));
-      return `<p class="wxq">Who said a word first?</p><div class="chips">${left.map(p => `<button class="chip" data-a="wxwho" data-v="${p}">${nm(p)}</button>`).join('')}</div>${CV.btn('Nobody', 'wxnone', '', 'ghost')}`;
+      if (duel) return G.lock.includes(me) ? '<div class="wxbuz off">You are out this round</div>' : `<div class="wxbuz" data-buz="${i}">BUZZ<small>I have a word</small></div>`;
+      const left = G.pids.filter(p => !G.order.includes(p));
+      const orderRow = G.order.length ? `<div class="wxord">${G.order.map((p, k) => `<span class="wxo"><i>${k + 1}</i>${esc(CV.name(p).split(/[\s-]/)[0])}</span>`).join('')}</div>` : '';
+      return `<p class="wxq">${G.order.length ? 'Who spoke next?' : 'Tap players in the order they say a word'}</p>${orderRow}<div class="chips wxchips">${left.map(p => `<button class="chip" data-a="wxwho" data-v="${p}">${nm(p)}</button>`).join('')}</div>
+        <div class="row2">${G.order.length ? CV.btn('Undo', 'wxundo', '', 'ghost') : CV.btn('Nobody', 'wxnone', '', 'ghost')}${CV.btn(G.order.length ? 'Judge ' + G.order.length + ' word' + (G.order.length > 1 ? 's' : '') : 'Judge', 'wxjudgego', '', 'primary')}</div>`;
     }
     if (G.ph === 'say') {
       if (duel) {
-        if (G.holder === me) return `<div class="wxsay"><h2>Say your word!</h2><p class="mu">${se}</p></div>`;
-        return `<div class="wxjudge"><p class="wxq">Is it a real word? ${se}</p><div class="row2"><button class="btn big ghost" data-a="wxjudge" data-v="no">✗ Not valid</button><button class="btn big primary" data-a="wxjudge" data-v="ok">✓ Good word</button></div></div>`;
+        if (G.holder === me) return `<div class="wxsay"><h2>Say your word!</h2><p class="mu">${se()}</p></div>`;
+        return `<div class="wxjudge"><p class="wxq">Is it a real word? ${se()}</p>${judgeBtns()}</div>`;
       }
-      return `<div class="wxjudge"><p class="wxq"><b class="wxn">${nm(G.holder)}</b> answers: ${se}. Everyone else, is it real?</p><div class="row2"><button class="btn big ghost" data-a="wxjudge" data-v="no">✗ Not valid</button><button class="btn big primary" data-a="wxjudge" data-v="ok">✓ Good word</button></div></div>`;
+    }
+    if (G.ph === 'judge') {
+      const p = G.order[G.ji];
+      return `<div class="wxjudge"><p class="wxq"><span class="wxprog">Word ${G.ji + 1} of ${G.order.length}</span><b class="wxn">${nm(p)}</b> says a word that ${se()}. Is it real?</p>${judgeBtns()}</div>`;
     }
     if (G.ph === 'result') {
       const w = G.winner, ex = G.examples && G.examples.length ? `<p class="mu small">Words like: ${G.examples.map(esc).join(', ')}</p>` : '';
-      const done = w && G.sc[w] >= WIN;
-      return `<div class="wxres"><h2>${w ? '+1 ' + nm(w) : 'Nobody scores'}</h2>${G.noteTxt ? `<p class="mu small">${esc(G.noteTxt)}</p>` : ''}${ex}${CV.btn(done ? 'See the result' : 'Next round', 'wxnext', '', 'primary big')}</div>`;
+      const done = G.mode === 'duel' ? (w && G.sc[w] >= WIN) : topDone();
+      let head, body = '';
+      if (G.mode === 'duel') head = w ? '+1 ' + nm(w) : 'Nobody scores';
+      else {
+        const rows = G.order.map((p, k) => { const g = G.gain[p]; return `<div class="wxrow ${g ? 'ok' : 'no'}"><i>${ord(k)}</i><b>${nm(p)}</b><em>${g ? '+' + g : '✗'}</em></div>`; }).join('');
+        head = Object.keys(G.gain).length ? 'Round scores' : 'Nobody scores'; body = rows ? `<div class="wxrows">${rows}</div>` : '';
+      }
+      return `<div class="wxres"><h2>${head}</h2>${body}${G.noteTxt ? `<p class="mu small">${esc(G.noteTxt)}</p>` : ''}${ex}${CV.btn(done ? 'See the result' : 'Next round', 'wxnext', '', 'primary big')}</div>`;
     }
     return '';
   }
+
   // buzzers react on touch-down, not on release, so the faster finger wins
   document.addEventListener('pointerdown', e => {
     const b = e.target && e.target.closest ? e.target.closest('[data-buz]') : null;
@@ -5756,28 +5891,70 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
     G.holder = p; G.ph = 'say'; G.sayT = SAY_SECS; G.lock.push(p);
     CV.tone(520, 0.1, 'square', 0.3); CV.vib(60); paintAct();
   }
-  A.wxwho = p => { if (G.ph !== 'live') return; G.holder = p; G.ph = 'say'; G.sayT = SAY_SECS; G.lock.push(p); CV.tone(520, 0.1, 'square', 0.3); paintAct(); };
-  A.wxnone = () => { G.noteTxt = 'Nobody had a word.'; result(null); };
+
+  // group: tap players in the order they spoke
+  A.wxwho = p => { if (!G || G.ph !== 'live' || G.order.includes(p)) return; G.order.push(p); CV.tone(560 + G.order.length * 90, 0.09, 'triangle', 0.3); CV.vib(20); if (G.order.length >= G.pids.length) toJudge(); else paintAct(); };
+  A.wxundo = () => { if (G && G.ph === 'live') { G.order.pop(); paintAct(); } };
+  A.wxnone = () => { if (!G || G.ph !== 'live') return; G.noteTxt = 'Nobody had a word.'; result(null); };
+  A.wxjudgego = () => { if (!G || G.ph !== 'live') return; if (G.mode === 'group' && G.order.length) toJudge(); else CV.toast('Tap who spoke first'); };
+  function toJudge() { G.ph = 'judge'; G.ji = 0; G.valid = []; CV.tone(700, 0.08, 'triangle', 0.25); paintAct(); setClock(); }
+
   A.wxjudge = v => judge(v, false);
   function judge(v, timedOut) {
-    if (!G || G.ph !== 'say') return;
+    if (!G) return;
+    if (G.ph === 'judge') { // group: one word at a time, in the order spoken
+      if (v === 'ok') { G.valid.push(G.order[G.ji]); CV.sfx('correct', 0.7); CV.vib(30); } else { CV.sfx('wrong2', 0.6); CV.vib([60, 40, 60]); }
+      G.ji++; if (G.ji >= G.order.length) return groupResult(); paintAct(); return;
+    }
+    if (G.ph !== 'say') return;
     if (v === 'ok') { CV.sfx('correct', 0.8); CV.vib(40); return result(G.holder); }
     CV.sfx('wrong2', 0.7); CV.vib([80, 50, 80]);
     const left = G.pids.filter(p => !G.lock.includes(p));
     if (left.length) { G.ph = 'live'; G.t = Math.max(G.t, 10); G.noteTxt = ''; paintAct(); return; }
     G.noteTxt = timedOut ? 'Out of time.' : 'No valid word this round.'; result(null);
   }
+  function groupResult() {
+    G.gain = {}; G.valid.forEach((p, k) => { const g = PTS[k] || 0; if (g) { G.gain[p] = g; G.sc[p] += g; } });
+    G.ph = 'result'; G.winner = G.valid[0] || null; G.examples = examples(G.a, G.b);
+    G.pids.forEach(p => document.querySelectorAll(`[data-sc="${p}"]`).forEach(e => { e.textContent = G.sc[p]; }));
+    if (!Object.keys(G.gain).length) G.noteTxt = 'No valid words this round.';
+    paintAct(); setClock(); if (G.valid.length) CV.fanfare();
+  }
+  function topDone() { const mx = Math.max(...G.pids.map(p => G.sc[p])); return mx >= TARGET && G.pids.filter(p => G.sc[p] === mx).length === 1; }
+
   function result(w) {
     G.ph = 'result'; G.winner = w; G.examples = examples(G.a, G.b);
     if (w) { G.sc[w]++; document.querySelectorAll(`[data-sc="${w}"]`).forEach(e => { e.textContent = G.sc[w]; }); }
     paintAct(); setClock();
-    if (w && G.sc[w] >= WIN) CV.fanfare();
+    if (w && G.mode === 'duel' && G.sc[w] >= WIN) CV.fanfare();
   }
   A.wxnext = () => {
     if (!G || G.ph !== 'result') return;
-    const w = G.pids.find(p => G.sc[p] >= WIN);
-    if (w) return finish(w);
+    if (G.mode === 'duel') { const w = G.pids.find(p => G.sc[p] >= WIN); if (w) return finish(w); }
+    else if (topDone()) return finish(G.pids.slice().sort((a, b) => G.sc[b] - G.sc[a])[0]);
     round();
+  };
+
+  // ---------- dictionary check ("challenge") ----------
+  A.wxcheck = () => {
+    CV.sheet(`<h2>Check a word</h2><p class="mu small">Type the word that was said. Letters needed: <b>${G.a.toUpperCase()}</b> … <b>${G.b.toUpperCase()}</b>, ${minLen()}+ letters.</p>
+      <input id="wxw" class="wxinput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type the word">
+      <div id="wxv" class="wxverdict">${DICT ? 'Start typing…' : 'The dictionary is still loading.'}</div>
+      ${CV.btn('Close', 'closesheet', '', 'primary big')}`);
+    const inp = $('#wxw'); if (!inp) return;
+    inp.oninput = () => {
+      const w = inp.value.trim().toLowerCase(), v = $('#wxv'); if (!v) return;
+      let msg, cls = '';
+      if (!w) msg = 'Start typing…';
+      else if (w[0] !== G.a) { msg = `✗ It must start with ${G.a.toUpperCase()}`; cls = 'bad'; }
+      else if (w[w.length - 1] !== G.b) { msg = `✗ It must end with ${G.b.toUpperCase()}`; cls = 'bad'; }
+      else if (w.length < minLen()) { msg = `✗ Too short, it needs ${minLen()}+ letters`; cls = 'bad'; }
+      else if (!DSET) msg = 'The dictionary is still loading.';
+      else if (DSET.has(w)) { msg = '✓ Real word, it counts'; cls = 'good'; }
+      else { msg = '✗ Not in the dictionary (rare words can still be valid, your call)'; cls = 'bad'; }
+      v.textContent = msg; v.className = 'wxverdict ' + cls;
+    };
+    setTimeout(() => { try { inp.focus(); } catch (e) {} }, 250);
   };
 
   // ---------- the end ----------
@@ -5786,9 +5963,9 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
     const min = Math.min(...G.pids.map(p => G.sc[p])), losers = G.pids.filter(p => G.sc[p] === min && p !== w);
     const pen = G.mode === 'duel' ? losers : (losers.length === 1 ? losers : []);
     CV.view(`<div class="center pen"><div class="eyebrow">Winner</div>${CV.avatar(w, 100)}<h1 class="huge">${nm(w)}</h1><p class="mu">+3 points · ${G.pids.map(p => esc(CV.name(p)) + ' ' + G.sc[p]).join(' · ')}</p>${CV.btn('Continue', 'wxdone', '', 'primary big')}</div>`, { bar: false });
-    G.pen = pen;
+    G.pen = pen; CV.fanfare();
   }
-  A.wxdone = () => { const pen = G.pen || []; G = null; CV.chain(pen, () => CV.endGame('wordduel', '')); };
+  A.wxdone = () => { if (!G) return; const pen = G.pen || []; G = null; CV.chain(pen, () => CV.endGame('wordduel', '')); };
   A.wxquit = () => CV.sheet(`<h2>Leave this game?</h2><p class="mu">Scores so far are kept.</p><div class="row2">${CV.btn('Keep playing', 'closesheet', '', 'ghost')}${CV.btn('Leave', 'wxleave', '', 'primary')}</div>`);
   A.wxleave = () => { A.closesheet(); G = null; CV.endGame('wordduel', ''); };
 })();
@@ -6354,7 +6531,7 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
 /* Check for updates: compares this build with version.json on the website. Needs internet only when tapped. */
 (function () {
   const A = CV.A;
-  CV.VERSION = { code: 14, name: '2.3' };
+  CV.VERSION = { code: 15, name: '2.4' };
   const SITE = 'https://notishah.github.io/convene/';
   const ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>';
   const native = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -6433,6 +6610,21 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
 })();
 
 ;
+/* ---- js/content-batch25.js ---- */
+/* Content batch 25: two new word packs, Zambia and Campus life (Heads Up, Charades, Imposter). */
+(function () {
+  'use strict';
+  const CV = window.CV;
+  const add = (id, label, text) => {
+    const words = text.split('|').map(s => s.trim()).filter(Boolean);
+    const have = new Set((CV.WORDS[id] || []).map(w => w.toLowerCase()));
+    CV.WORDS[id] = (CV.WORDS[id] || []).concat(words.filter(w => !have.has(w.toLowerCase())));
+    if (!CV.WORDPACKS.some(p => p[0] === id)) CV.WORDPACKS.push([id, label]);
+  };
+  add('zambia', 'Zambia', 'Lusaka|Kitwe|Ndola|Livingstone|Kabwe|Chipata|Kasama|Mongu|Solwezi|Mansa|The Copperbelt|Victoria Falls|Mosi-oa-Tunya|Devil\'s Pool|Kafue River|Zambezi River|Lake Kariba|Kariba Dam|Lake Tanganyika|Lake Bangweulu|South Luangwa|Kafue National Park|Lower Zambezi|Kundalila Falls|Kalambo Falls|Nshima|Kapenta|Ifisashi|Delele|Vitumbuwa|Munkoyo|Chibuku|Mosi lager|Roasted maize|Chitenge|Kwacha|Ngwee|Kalindula|Copper|Emeralds|Kuomboka|Ncwala|Umutomboko|Bemba|Nyanja|Tonga|Lozi|Chipolopolo|Kalusha Bwalya|Christopher Katongo|Herve Renard|AFCON 2012|Kenneth Kaunda|Levy Mwanawasa|Michael Sata|Frederick Chiluba|Hakainde Hichilema|Freedom Statue|Cairo Road|Manda Hill|East Park Mall|Heroes Stadium|Soweto Market|Kamwala|Matero|Chawama|Kabwata|Woodlands|Zesco|Airtel|Shoprite|Tazara railway|Knife Edge Bridge|Livingstone Museum|Minibus|Load shedding|Zambia Airways|Independence Day|Heroes and Unity Day|Farmers\' Day|Zambian flag|Fish eagle');
+  add('campus', 'Campus life', 'Lecture hall|Group assignment|All-nighter|Carry-over|Supplementary exam|Dean of Students|Lecturer|Class rep|Hostel|Canteen|Registration queue|Student ID|Fees clearance|Graduation gown|Final year project|Thesis defence|Group chat|Pop quiz|Library|Past papers|Highlighter|Dissertation|Industrial attachment|Orientation week|Freshers|Cram session|Lecture notes|Projector|Wi-Fi password|Power cut|Study group|Sleeping in class|Late submission|Plagiarism|Referencing|Graduation party|Clinical rotation|Ward round|Cadaver lab|Anatomy exam|OSCE|Viva|Logbook|Night call|White coat|Stethoscope around the neck|Mnemonic|Flashcards|Textbook|Photocopying|Printing queue|Attendance register|Group leader who does nothing|Last minute submission|Exam timetable|Invigilator|Results day|Appeal a mark|Scholarship|Student loan|Boarding house|Student union|Campus clinic|Bus to campus|Noodles for dinner|Borrowed notes|Coffee and no sleep|Study playlist|Lecture recording|Online class');
+})();
+;
 /* ---- js/polish2.js ---- */
 /* Polish 2: "pass the phone" banner, install-to-home-screen prompt (iPhone and Android browsers), orientation safety. */
 (function () {
@@ -6491,6 +6683,199 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
     if (asked || ++tries > 30 || window.CVNative || standalone()) { clearInterval(iv); return; }
     if (document.querySelector('.hero-card') && !document.querySelector('#modal .sheet') && (ios || deferred)) { asked = true; clearInterval(iv); offer(); }
   }, 2000);
+})();
+
+;
+/* ---- js/polish3.js ---- */
+/* Polish 3: big pack tiles with a real Medical button, a browsable Packs tab, touch ripples and haptic ticks,
+   scroll that stays put when a screen redraws, and a lifetime stats screen. */
+(function () {
+  'use strict';
+  const CV = window.CV, A = CV.A, R = CV.R, esc = CV.esc, $ = CV.$;
+  const S = CV.S;
+
+  // ---------- a screen that redraws keeps its scroll position (tapping a chip no longer throws you to the top) ----------
+  const view0 = CV.view;
+  CV.view = function (html, o) {
+    const sc = $('#screen'), prevSig = sc && sc.dataset.sig, prevTop = sc ? sc.scrollTop : 0;
+    view0.call(this, html, o);
+    const sc2 = $('#screen'); if (!sc2) return;
+    const m = /<h1[^>]*>([^<]+)</.exec(html) || /<h2[^>]*>([^<]+)</.exec(html);
+    const sig = m ? m[1] + '|' + ((o && o.tab) || '') : '';
+    if (sig && prevSig === sig) sc2.scrollTop = prevTop;
+    sc2.dataset.sig = sig;
+  };
+
+  // ---------- touch life: ripple + tiny haptic tick ----------
+  const RIP = '.btn,.chip,.tile,.pk,.opt,.prow,.seg button,.gc,.tab,.numk';
+  document.addEventListener('pointerdown', e => {
+    try {
+      const t = e.target.closest && e.target.closest(RIP);
+      if (!t || t.disabled) return;
+      const r = t.getBoundingClientRect(), s = Math.max(r.width, r.height) * 1.6;
+      const d = document.createElement('span'); d.className = 'rip';
+      d.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+      t.appendChild(d); setTimeout(() => d.remove(), 600);
+      if (t.matches('.chip,.pk,.tab,.seg button,.tile')) CV.vib(7);
+    } catch (x) {}
+  }, { passive: true });
+
+  // ---------- pack tiles ----------
+  const I = {
+    sparkle: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+    paw: '<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 12c-3 0-5.5 3-5 5.5.4 2 2.4 2.5 5 2.5s4.6-.5 5-2.5c.5-2.5-2-5.5-5-5.5z"/>',
+    film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+    food: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 3c-2 2-3 4-3 7h3v11"/>',
+    jobs: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+    pin: '<path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+    ball: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/>',
+    cross: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+    cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',
+    dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+    pill: '<path d="M10.5 20.5a5 5 0 0 1-7-7l9-9a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/>',
+    pulse: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+    germ: '<circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1.4 1.4M16.6 16.6L18 18M18 6l-1.4 1.4M7.4 16.6L6 18"/>',
+    bone: '<path d="M7 5a2 2 0 0 0-2 3 2 2 0 0 0 3 2l6 6a2 2 0 0 0 2 3 2 2 0 0 0 3-2 2 2 0 0 0-3-2l-6-6a2 2 0 0 0-3-3z"/>',
+    dumb: '<path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/>',
+    nerve: '<path d="M12 3v6l-5 4M12 9l5 4M7 13v8M17 13v8"/>',
+    drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+    hosp: '<path d="M4 21V5l8-2 8 2v16M9 21v-5h6v5M10 9h4M12 7v4"/>',
+    flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>'
+  };
+  const ICON = {
+    everything: 'sparkle', animals: 'paw', movies: 'film', food: 'food', jobs: 'jobs', places: 'pin', actions: 'bolt', sports: 'ball',
+    medical: 'cross', zambia: 'sun', campus: 'cap', random: 'dice', general: 'chat',
+    med_drugs: 'pill', med_diseases: 'pulse', med_micro: 'germ', med_bones: 'bone', med_muscles: 'dumb', med_nerves: 'nerve',
+    med_vessels: 'drop', med_depts: 'hosp', med_labs: 'flask'
+  };
+  const icon = (id, s = 26) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[ICON[id] || 'sparkle']}</svg>`;
+  const isMed = id => /^med/.test(id);
+  const subName = l => l.replace(/^Medical\s*·\s*/, '');
+  const wordsOf = id => id === 'everything' ? Object.entries(CV.WORDS).filter(([k]) => !isMed(k)).reduce((a, [, v]) => a + v.length, 0) : ((CV.WORDS[id] || []).length);
+  const tabooOf = id => ((CV.TABOO && CV.TABOO[id]) || []).length;
+  const countOf = (id, taboo) => taboo ? tabooOf(id) : wordsOf(id);
+  const tile = (id, label, sub, on, act, v, cls = '') => `<button class="pk ${on ? 'on' : ''} ${cls}" data-a="${act}" data-v="${esc(v)}"><span class="pkic">${icon(id)}</span><span class="pkt"><b>${esc(label)}</b><small>${sub}</small></span><span class="pkchk">${CV.ic('check', 16)}</span></button>`;
+
+  // CV.packPicker(current, action, {taboo, everything, random}) -> html. `action` receives the pack id.
+  CV.packPicker = (cur, act, o = {}) => {
+    const list = o.taboo ? (CV.TABOOPACKS || []) : CV.WORDPACKS;
+    const main = list.filter(([id]) => !isMed(id)), meds = list.filter(([id]) => isMed(id));
+    const nm = meds.reduce((a, [id]) => a + countOf(id, o.taboo), 0), curMed = isMed(cur);
+    const curLabel = curMed ? subName((meds.find(([id]) => id === cur) || [0, 'Medical'])[1]) : '';
+    let h = '<div class="pkgrid">';
+    if (o.everything) h += tile('everything', 'Everything', wordsOf('everything') + ' words, all topics mixed', cur === 'everything', act, 'everything', 'wide');
+    main.forEach(([id, l]) => { h += tile(id, l, countOf(id, o.taboo) + (o.taboo ? ' cards' : ' words'), cur === id, act, id); });
+    if (meds.length) h += `<button class="pk med wide ${curMed ? 'on' : ''}" data-a="pkmed" data-v="${esc(act + '|' + (o.taboo ? 1 : 0))}"><span class="pkic">${icon('medical')}</span><span class="pkt"><b>Medical</b><small>${curMed ? 'Chosen: ' + esc(curLabel) : meds.length + ' packs · ' + nm + (o.taboo ? ' cards' : ' words')}</small></span><span class="pkgo">${CV.ic('back', 18)}</span></button>`;
+    if (o.random) h += tile('random', 'Surprise me', 'Pick a random topic', cur === 'random', act, 'random', 'wide');
+    return h + '</div>';
+  };
+  A.pkmed = v => {
+    const [act, t] = String(v).split('|'), taboo = t === '1', list = (taboo ? CV.TABOOPACKS : CV.WORDPACKS).filter(([id]) => isMed(id));
+    CV.sheet(`<div class="sheethd"><span class="pkic big">${icon('medical', 30)}</span><div><h2>Medical packs</h2><p class="mu small">Tap one to use it</p></div></div>
+      <div class="pkgrid">${list.map(([id, l]) => tile(id, id === 'medical' ? 'General medical' : subName(l), countOf(id, taboo) + (taboo ? ' cards' : ' words'), false, 'pkpick', act + '|' + id, id === 'medical' ? 'wide' : '')).join('')}</div>`);
+  };
+  A.pkpick = v => { const [act, id] = String(v).split('|'); A.closesheet(); if (A[act]) A[act](id); };
+
+  // ---------- the Packs tab: browse every pack, see samples ----------
+  const GAMES_USING = { word: 'Heads Up, Charades and Imposter', taboo: 'Taboo' };
+  R.packs = () => {
+    CV.lastTab = 'packs';
+    const n = ['truth', 'dare', 'nhie'].reduce((a, k) => a + ((S.mine && S.mine[k]) || []).length, 0);
+    const main = CV.WORDPACKS.filter(([id]) => !isMed(id)), meds = CV.WORDPACKS.filter(([id]) => isMed(id));
+    const nm = meds.reduce((a, [id]) => a + wordsOf(id), 0);
+    CV.view(`${CV.head('Packs', { menu: true })}<p class="mu">Your own cards and every topic pack.</p>
+      <button class="tile wide accent bigtile" data-a="mycards">${CV.ic('plus', 26)}<b>My cards</b><small>${n ? n + ' of your own cards in play' : 'Add your own truths, dares and statements'}</small></button>
+      <h3>Topic packs</h3>
+      <div class="pkgrid">${main.map(([id, l]) => tile(id, l, wordsOf(id) + ' words', false, 'pkview', id)).join('')}
+      <button class="pk med wide" data-a="pkmedview"><span class="pkic">${icon('medical')}</span><span class="pkt"><b>Medical</b><small>${meds.length} packs · ${nm} words · Taboo cards too</small></span><span class="pkgo">${CV.ic('back', 18)}</span></button></div>
+      <p class="foot">Made in the spirit of togetherness</p>`, { tab: 'packs' });
+  };
+  A.pkmedview = () => {
+    const list = CV.WORDPACKS.filter(([id]) => isMed(id));
+    CV.sheet(`<div class="sheethd"><span class="pkic big">${icon('medical', 30)}</span><div><h2>Medical packs</h2><p class="mu small">Tap a pack to peek inside</p></div></div>
+      <div class="pkgrid">${list.map(([id, l]) => tile(id, id === 'medical' ? 'General medical' : subName(l), wordsOf(id) + ' words' + (tabooOf(id) ? ' · ' + tabooOf(id) + ' Taboo' : ''), false, 'pkview', id, id === 'medical' ? 'wide' : '')).join('')}</div>`);
+  };
+  A.pkview = id => {
+    const l = (CV.WORDPACKS.find(p => p[0] === id) || [id, id])[1], w = (CV.WORDS[id] || []), t = tabooOf(id);
+    const sample = CV.shuffle([...w]).slice(0, 10);
+    CV.sheet(`<div class="sheethd"><span class="pkic big">${icon(id, 30)}</span><div><h2>${esc(isMed(id) && id !== 'medical' ? subName(l) : l)}</h2><p class="mu small">${w.length} words${t ? ' · ' + t + ' Taboo cards' : ''}</p></div></div>
+      <h3 style="margin-top:6px">A few words</h3><div class="chips peek">${sample.map(x => `<span class="chip ghostchip">${esc(x)}</span>`).join('')}</div>
+      <p class="mu small">Used in ${GAMES_USING.word}${t ? ' and ' + GAMES_USING.taboo : ''}. Pick it when you set the game up.</p>
+      <div class="row2">${CV.btn('Shuffle', 'pkview', id, 'ghost')}${CV.btn('Done', 'closesheet', '', 'primary')}</div>`);
+  };
+
+  // ---------- lifetime stats ----------
+  S.stats = S.stats || { games: {}, pts: {}, plays: {} };
+  const ST = () => (S.stats = S.stats || { games: {}, pts: {}, plays: {} });
+  const logGame0 = CV.logGame;
+  CV.logGame = function (id, summary) {
+    try { const st = ST(); st.games[id] = (st.games[id] || 0) + 1; CV.active().forEach(m => { st.plays[m.pid] = (st.plays[m.pid] || 0) + 1; }); } catch (e) {}
+    return logGame0.apply(this, arguments);
+  };
+  const award0 = CV.award;
+  CV.award = function (pid, pts = 1) { try { const st = ST(); st.pts[pid] = (st.pts[pid] || 0) + pts; } catch (e) {} return award0.apply(this, arguments); };
+
+  R.stats = () => {
+    const st = ST(), total = Object.values(st.games).reduce((a, b) => a + b, 0);
+    const nights = (S.archive || []).length + (CV.party() ? 1 : 0);
+    const pts = Object.values(st.pts).reduce((a, b) => a + b, 0);
+    const games = Object.entries(st.games).sort((a, b) => b[1] - a[1]).slice(0, 6), gmax = games.length ? games[0][1] : 1;
+    const ppl = Object.entries(st.pts).filter(([pid]) => CV.person(pid)).sort((a, b) => b[1] - a[1]).slice(0, 6), pmax = ppl.length ? ppl[0][1] : 1;
+    const busy = Object.entries(st.plays).filter(([pid]) => CV.person(pid)).sort((a, b) => b[1] - a[1])[0];
+    CV.view(`${CV.head('Your stats', { back: 'back', noboard: true })}
+      <div class="statgrid"><div class="stat"><b data-n="${nights}">0</b><small>Parties</small></div><div class="stat"><b data-n="${total}">0</b><small>Games played</small></div><div class="stat"><b data-n="${pts}">0</b><small>Points scored</small></div></div>
+      ${total ? '' : `<div class="empty"><div class="emptyic">${CV.ic('trophy', 44)}</div><h2>Nothing yet</h2><p class="mu">Stats start counting from your next game. Play a few and your favourites, winners and streaks show up here.</p>${CV.btn('Pick a game', 'tab', 'games', 'primary big')}</div>`}
+      ${games.length ? `<h3>Favourite games</h3><div class="bars">${games.map(([id, n], i) => `<div class="bar" style="--d:${i * 70}ms"><span>${esc((CV.gameMeta(id) || {}).n || id)}</span><div class="bt2"><i style="--w:${Math.max(6, Math.round(n / gmax * 100))}%"></i></div><em>${n}</em></div>`).join('')}</div>` : ''}
+      ${ppl.length ? `<h3>Hall of fame</h3><div class="bars">${ppl.map(([pid, n], i) => `<div class="bar" style="--d:${i * 70}ms"><span class="who2">${CV.avatar(pid, 28)}${esc(CV.name(pid))}</span><div class="bt2"><i style="--w:${Math.max(6, Math.round(n / pmax * 100))}%"></i></div><em>${n}</em></div>`).join('')}</div>` : ''}
+      ${busy ? `<div class="note" style="margin-top:14px">${CV.avatar(busy[0], 26)} <b>${esc(CV.name(busy[0]))}</b> has played the most: ${busy[1]} games.</div>` : ''}`, { bar: false });
+    // numbers count up
+    document.querySelectorAll('.stat b[data-n]').forEach(el => {
+      const to = +el.dataset.n, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 700); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+    });
+  };
+
+  // ---------- tool tiles get a picture ----------
+  const TI = {
+    fate: '<path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-3.5a1.5 1.5 0 0 1 2.5-1.5L8 14"/>',
+    dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/>',
+    rng: '<path d="M5 8h14M5 16h14M9 4l-2 16M17 4l-2 16"/>',
+    wheel: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4M12 12H3.2M12 12l-6.4 6.4"/>',
+    decide: '<circle cx="12" cy="12" r="9"/><path d="M9 9.5a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8M12 17.5v.1"/>',
+    timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    score: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+    life: '<path d="M12 20s-7-4.4-9-9.2C1.6 7 4 4 7 4c2 0 3.4 1.2 5 3 1.6-1.8 3-3 5-3 3 0 5.4 3 4 6.8-2 4.8-9 9.2-9 9.2z"/>',
+    teams: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 14.5c3 0 5 2 5 5"/>',
+    bracket: '<path d="M4 5h5v5H4zM4 14h5v5H4zM15 9.5h5v5h-5zM9 7.5h3v9H9M12 12h3"/>',
+    pair: '<circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/>',
+    sound: '<path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>',
+    bottle: '<path d="M10 3h4v4l2 3v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10l2-3z"/>',
+    bill: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.1M17.5 14.5v.1"/>',
+    ice: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>'
+  };
+  const tools0 = R.tools;
+  R.tools = function () {
+    tools0.apply(this, arguments);
+    document.querySelectorAll('.tile[data-a="tool"]').forEach(el => {
+      const p = TI[el.dataset.v]; if (!p || el.querySelector('.ic')) return;
+      el.insertAdjacentHTML('afterbegin', `<svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`);
+    });
+  };  A.stats = () => CV.go('stats');
+  const home0 = R.home;
+  R.home = function () {
+    home0.apply(this, arguments);
+    const lr = document.querySelector('.linkrow[data-a="howto"]');
+    if (lr) lr.insertAdjacentHTML('beforebegin', `<button class="linkrow" data-a="stats">${CV.ic('trophy')}<span>Your stats</span></button>`);
+  };
+  const drawer0 = A.drawer;
+  A.drawer = function () {
+    drawer0.apply(this, arguments);
+    const first = document.querySelector('#drawer .dr button');
+    if (first) first.insertAdjacentHTML('beforebegin', `<button data-a="dgo" data-v="stats">${CV.ic('trophy')}Your stats</button>`);
+  };
 })();
 
 ;
