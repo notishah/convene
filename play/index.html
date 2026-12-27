@@ -10,7 +10,8 @@
 <title>Convene</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Convene">
 <style>
 :root{--bg:#000;--sf:#141414;--sf2:#1d1d1d;--ln:#2a2a2a;--tx:#fff;--mu:#8a8a8a;--ac:#C6FF3D;--onac:#0A1200;--danger:#ff5a4d;--r:16px;--sab:env(safe-area-inset-bottom,0px);--sat:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -351,6 +352,43 @@ input.num{width:100%;background:var(--sf);border:1px solid var(--ln);border-radi
   .play .who .av{width:44px!important;height:44px!important}
   .play .who h2{font-size:22px;margin:0}
 }
+/* ===== Word Duel (starts with / ends with), Heads Up counter, pass-the-phone banner ===== */
+.tmpill.hot{color:#ff5a5a;border-color:#ff5a5a55}
+.hcnt{position:absolute;top:10px;left:64px;background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:2px 14px;font-size:20px;font-weight:800;color:var(--ac);z-index:2}
+.hcnt:before{content:"\2713\00a0";opacity:.8}
+.wx{position:fixed;inset:0;z-index:150;background:#000;display:flex;flex-direction:column;padding:var(--sat,0px) 0 var(--sab,0px)}
+.wxh{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px 16px 12px}
+.wxh.top{transform:rotate(180deg)}
+.wxtop{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;gap:10px}
+.wxtop .av,.wxtop img{vertical-align:middle}
+.wxtop b{color:var(--ac);font-size:26px;line-height:1}
+.wxsc{font-size:14px;color:var(--mu);text-align:right}.wxsc b{font-size:16px}
+.wxreels{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wxr{background:var(--sf);border:1px solid var(--ln);border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:8px 0;min-height:0}
+.wxr small{letter-spacing:.14em;font-size:11px;color:var(--mu);font-weight:700;margin-bottom:2px}
+.wxwin{height:1em;overflow:hidden;font-size:min(22vw,15vh);line-height:1;font-weight:800;color:var(--ac);width:100%;text-align:center}
+.wxstrip{will-change:transform}
+.wxstrip>div{height:1em;display:flex;align-items:center;justify-content:center}
+.wxact{flex:none;min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.wxbuz{width:100%;min-height:92px;border-radius:24px;background:var(--ac);color:var(--onac);font-weight:800;font-size:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:manipulation;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.wxbuz small{font-size:12px;font-weight:600;opacity:.7;margin-top:2px}
+.wxbuz:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.wxbuz.off{background:var(--sf);color:var(--mu);box-shadow:none;font-size:17px;font-weight:700}
+.wxq,.wxsay p,.wxres p{margin:0;text-align:center}
+.wxq{color:var(--tx);font-size:15px}.wxq b{color:var(--ac)}
+.wxsay{text-align:center}.wxsay h2{margin:0 0 4px;font-size:30px;color:var(--ac)}.wxsay b{color:var(--ac)}
+.wxres{text-align:center;display:flex;flex-direction:column;gap:6px}.wxres h2{margin:0;font-size:28px}
+.wxmid{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-block:1px solid var(--ln);background:#0b0b0b}
+.wxmid .tmpill{margin:0;padding:2px 22px;font-size:26px}.wxrd{font-size:13px;color:var(--mu);font-weight:700;min-width:70px;text-align:right}
+.wx.group .wxreels{flex:none;height:34vh}
+@media (orientation:landscape) and (max-height:520px){.wx{flex-direction:row}.wxmid{height:auto;width:56px;flex-direction:column;padding:10px 0;border-block:0;border-inline:1px solid var(--ln)}.wxh.top{transform:rotate(180deg)}.wxwin{font-size:min(14vw,34vh)}.wxact{min-height:70px}.wxbuz{min-height:64px;font-size:20px}}
+.handoff{position:fixed;left:50%;top:calc(var(--sat,0px) + 70px);transform:translateX(-50%);z-index:260;display:flex;align-items:center;gap:10px;background:var(--ac);color:var(--onac);font-weight:800;padding:8px 18px 8px 8px;border-radius:99px;box-shadow:0 8px 28px rgba(0,0,0,.5);pointer-events:none;animation:hand 1.7s ease both;white-space:nowrap;max-width:90vw}
+.handoff img{width:34px;height:34px;border-radius:50%}
+@keyframes hand{0%{opacity:0;transform:translate(-50%,-14px) scale(.9)}12%,78%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-8px) scale(.97)}}
+.a2hs-ico{width:22px;height:22px;vertical-align:-5px}
+.wxtop>span:first-child{min-width:0;max-width:78%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wxn{display:inline-block;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.wxres h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.wxch{display:inline-block;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.wx.group .wxtop{align-items:flex-start}.wx.group .wxsc{flex:1;min-width:0}
+
 </style>
 <style>
 #splash{position:fixed;inset:0;background:#000;z-index:100;display:grid;place-items:center;transition:opacity .5s}
@@ -432,7 +470,7 @@ CV.GAMES = [
   { id: 'twotruths', n: 'Two Truths and a Lie', sec: 'vote', min: 3, max: 20, mins: 15, grade: 0, pen: 1, built: 1, how: ['Players pair up and take turns.', 'A moderator holds the written truth pattern.', 'Guess the lie of your partner.'] },
   { id: 'cups', n: 'Cup Grab', sec: 'reflex', min: 2, max: 20, mins: 10, grade: 0, pen: 1, built: 1, how: ['Players pair up with one cup between each pair.', 'When the alarm rings, grab the cup.', 'The field halves each round.'] },
   { id: 'numberduel', n: 'Number Duel', sec: 'duel', min: 2, max: 20, mins: 10, grade: 0, pen: 1, built: 1, how: ['Add or multiply the numbers shown.', 'First correct answer scores.', 'Group mode eliminates the slowest.'] },
-  { id: 'wordduel', n: 'Word Duel', sec: 'duel', min: 2, max: 20, mins: 10, grade: 0, pen: 1, built: 1, how: ['Say a word that starts and ends with the letters shown.', 'Check disputed words in the dictionary.', 'Group mode eliminates the slowest.'] },
+  { id: 'wordduel', n: 'Word Duel', sec: 'duel', min: 2, max: 20, mins: 10, grade: 0, pen: 1, built: 1, how: ['The phone spins a start letter and an end letter for everyone to see.', 'First to buzz and say a real word that starts and ends that way wins the round.', 'The other player judges the word. First to 3 wins.'] },
   { id: 'hol', n: 'Higher or Lower', sec: 'duel', min: 2, max: 2, mins: 10, grade: 0, pen: 0, built: 1, how: ['Guess if the next number is higher or lower.', 'Correct guesses keep your turn.', 'Topics from world facts to medicine.'] },
   { id: 'memory', n: 'Memory Match', sec: 'duel', min: 2, max: 2, mins: 10, grade: 0, pen: 1, built: 1, how: ['Flip two cards each turn.', 'A match scores and gives another turn.', 'Pick a small, medium or large grid.'] },
   { id: 'spelling', n: 'Spelling Bee', sec: 'duel', min: 2, max: 20, mins: 15, grade: 0, pen: 1, built: 1, how: ['A moderator reads each word.', 'Spell it out loud.', 'Levels 1 to 10, plus Med-school hard.'] },
@@ -4178,13 +4216,16 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
     const act = actIn(T);
     if (!act.length) return null;
     let left = act.filter(p => !T.done.has(p));
-    if (!left.length) { T.done = new Set(); T.round++; left = act; }
-    T.cur = CV.pick(left);
+    if (!left.length) { T.done = new Set(); T.round++; left = act; T.nxt = null; }
+    // the next player is decided one turn ahead so the screen can say who is up next
+    T.cur = T.nxt && left.includes(T.nxt) ? T.nxt : CV.pick(left);
+    const rest = left.filter(p => p !== T.cur);
+    T.nxt = rest.length ? CV.pick(rest) : null;
     return T.cur;
   };
   CV.turnDone = (T, pid) => { T.done.add(pid); };
   CV.roundComplete = T => { const a = actIn(T); return a.length > 0 && a.every(p => T.done.has(p)); };
-  CV.roundText = T => { const a = actIn(T); return `Round ${T.round} · ${a.filter(p => T.done.has(p)).length} of ${a.length} done`; };
+  CV.roundText = T => { const a = actIn(T); return `Round ${T.round} · ${a.filter(p => T.done.has(p)).length} of ${a.length} done` + (T.nxt ? ` · Next: ${CV.name(T.nxt)}` : ''); };
 
   // ---------- penalty deck: a real 52-card deck, drawn cards stay out until it's empty ----------
   const SUITS = ['♠', '♥', '♦', '♣'], RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -4709,6 +4750,7 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
   const start = ({ pids, grade }) => {
     const id = CV.lastGame;
     G = { id, grade, T: CV.newTurns(pids), truthRun: 0, played: 0, banner: [], last: false };
+    if (CV.resetHandoff) CV.resetHandoff();
     next();
   };
   CV.games.tod = CV.games.tdr = CV.games.dod = { start: o => start(o) };
@@ -4717,6 +4759,7 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
     const pid = CV.nextTurn(G.T);
     if (!pid) { CV.go('home'); return; }
     G.cur = pid; G.card = null;
+    if (CV.handoff) CV.handoff(pid);
     const m = MODES[G.id];
     if (m.force) return draw(m.force);
     pickView();
@@ -4999,8 +5042,10 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
     CV.view(`<div class="play">${hd(NAMES[G.id])}${CV.strip()}<div class="who">${CV.avatar(G.p, 80)}<h2>${esc(CV.name(G.p))}</h2><p class="mu">${G.mode === 'teams' || G.id === 'taboo' ? G.u.label + ' · ' : ''}Round ${G.round}</p></div>
       <p class="center">${how}</p>${official}<div class="stack">${CV.btn('Start', 'wdstart', '', 'primary big')}</div></div>`, { bar: false });
   }
-  const exitFS = () => { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} };
+  const nativeLand = on => { try { if (window.CVNative && window.CVNative.landscape) window.CVNative.landscape(!!on); } catch (e) {} };
+  const exitFS = () => { nativeLand(false); try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} };
   A.wdstart = async () => {
+    if (G.id === 'heads') nativeLand(true); // the Android app locks to landscape so tilting can never flip the screen to portrait
     if (G.id === 'heads') { try { const el = document.documentElement, app = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches; if (!app && !document.fullscreenElement && el.requestFullscreen) await el.requestFullscreen(); if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (e) {} }
     if (G.id === 'heads' &&typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) { try { await DeviceOrientationEvent.requestPermission(); } catch (e) {} }
     let n = G.id === 'heads' ? 5 : 3;
@@ -5013,26 +5058,38 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
   function play() {
     G.stage = 'play'; G.cur = { right: [], pass: [], left: G.secs, w: drawWord(), armed: true, t0: Date.now() };
     const heads = G.id === 'heads';
-    CV.view(`<div class="play wd ${heads ? 'land' : ''}">${heads ? '<div class="rotate-need"><div style="font-size:54px">&#8635;</div><p>Turn your phone sideways</p></div>' : ''}<button class="icb" data-a="wdquit" aria-label="Leave game" style="margin-left:-8px">${CV.ic('x')}</button><div class="tmpill" id="tm">${G.secs}</div><div class="wordbig" id="wd">${esc(G.cur.w)}</div>
+    CV.view(`<div class="play wd ${heads ? 'land' : ''}">${heads ? '<div class="rotate-need"><div style="font-size:54px">&#8635;</div><p>Turn your phone sideways</p></div>' : ''}<button class="icb" data-a="wdquit" aria-label="Leave game" style="margin-left:-8px">${CV.ic('x')}</button><div class="tmpill" id="tm">${G.secs}</div>${heads ? '<div class="hcnt" id="hc">0</div>' : ''}<div class="wordbig" id="wd">${esc(G.cur.w)}</div>
       <div class="mu center small">${heads ? 'Tilt down: correct · Tilt up: pass' : 'Act it out. No talking.'}</div>
       <div class="row2" style="margin-top:auto"><button class="btn big ghost" data-a="wdpass">Pass</button><button class="btn big primary" data-a="wdright">${heads ? 'Correct' : 'Got it'}</button></div></div>`, { bar: false });
     if (heads && matchMedia('(orientation:portrait)').matches) { const w0 = $('.wd'); if (w0) w0.classList.add('forcerot'); }
     CV.awake();
-    CV.every(1000, () => { G.cur.left--; $('#tm').textContent = G.cur.left; if (G.cur.left <= 3 && G.cur.left > 0) CV.tone(600, 0.08); if (G.cur.left <= 0) { CV.alarm('bell'); CV.vib([200, 100, 200]); turnResult(); } });
+    fitWord();
+    CV.every(1000, () => { G.cur.left--; const tm = $('#tm'); if (tm) { tm.textContent = G.cur.left; tm.classList.toggle('hot', G.cur.left <= 10); } if (G.cur.left <= 3 && G.cur.left > 0) CV.tone(600, 0.08); if (G.cur.left <= 0) { CV.alarm('bell'); CV.vib([200, 100, 200]); turnResult(); } });
     if (heads) {
       let sensed = false; CV.after(2500, () => { if (!sensed) { const w = $('.wd'); if (w) w.classList.add('nosensor'); } });
       const fn = e => {
         if (e.beta != null) { sensed = true; const w = $('.wd'); if (w) w.classList.remove('nosensor'); }
-        if (G.stage !== 'play' || e.beta == null || Date.now() - G.cur.t0 < 800) return;
+        if (G.stage !== 'play' || e.beta == null || Date.now() - G.cur.t0 < 800 || Date.now() - (G.cur.cool || 0) < 450) return;
         const r = Math.PI / 180, t = Math.cos(e.beta * r) * Math.cos((e.gamma || 0) * r);
         if (!G.cur.armed) { if (Math.abs(t) < 0.25) G.cur.armed = true; return; }
-        if (t < -0.6) { G.cur.armed = false; A.wdright(); } else if (t > 0.6) { G.cur.armed = false; A.wdpass(); }
+        if (t < -0.55) { G.cur.armed = false; A.wdright(); } else if (t > 0.55) { G.cur.armed = false; A.wdpass(); }
       };
-      window.addEventListener('deviceorientation', fn); CV.onLeave(() => window.removeEventListener('deviceorientation', fn));
+      window.addEventListener('deviceorientation', fn); CV.onLeave(() => { window.removeEventListener('deviceorientation', fn); nativeLand(false); });
     }
   }
-  const nextWord = () => { G.cur.w = drawWord(); const e = $('#wd'); if (e) e.textContent = G.cur.w; };
-  const flash = (ok, word) => { const d = document.createElement('div'); d.className = 'flashov ' + (ok ? 'ok' : 'no'); d.innerHTML = `<div><small>${ok ? 'Correct' : 'Pass'}</small><br>${esc(word)}</div>`; document.body.appendChild(d); setTimeout(() => d.remove(), 800); };
+  // long words ("Respiratory syncytial virus") shrink until they fit instead of spilling off the screen
+  function fitWord() {
+    const e = $('#wd'); if (!e) return; e.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(e).fontSize) || 40, n = 0;
+    const maxH = window.innerHeight * (e.closest('.land') ? 0.7 : 0.55);
+    while (n++ < 14 && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > maxH) && fs > 18) { fs *= 0.9; e.style.fontSize = fs + 'px'; }
+  }
+  const nextWord = () => {
+    G.cur.w = drawWord(); G.cur.cool = Date.now(); const e = $('#wd');
+    if (e) { e.textContent = G.cur.w; e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; fitWord(); }
+    const hc = $('#hc'); if (hc) hc.textContent = G.cur.right.length;
+  };
+  const flash = (ok, word) => { const d = document.createElement('div'); d.className = 'flashov ' + (ok ? 'ok' : 'no'); d.innerHTML = `<div><small>${ok ? 'Correct' : 'Pass'}</small><br>${esc(word)}</div>`; (document.querySelector('.wd') || document.body).appendChild(d); setTimeout(() => d.remove(), 700); };
   A.wdright = () => { if (G.stage !== 'play') return; const w = G.cur.w; G.cur.right.push(w); CV.tone(1568, 0.12, 'sine', 0.35); CV.tone(2093, 0.28, 'sine', 0.3, 0.07); CV.vib(40); flash(true, w); nextWord(); };
   A.wdpass = () => { if (G.stage !== 'play') return; const w = G.cur.w; G.cur.pass.push(w); CV.sfx('buzz'); CV.vib([120, 60, 120]); flash(false, w); nextWord(); };
 
@@ -5560,6 +5617,180 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
   }
   A.spnext = () => spRound();
   A.spend = () => { const top = Math.max(...G.spellers.map(p => CV.member(p).score)); CV.award(G.mod, top); finish([]); };
+})();
+
+;
+/* ---- js/games/wordclash.js ---- */
+/* Word Duel (new): the phone picks a START letter and an END letter, both players see them, and the first to
+   say a real word that starts and ends that way wins the round. Two players face each other (the top half is
+   upside down for the person opposite); three or more share one screen. */
+(function () {
+  'use strict';
+  const CV = window.CV, A = CV.A, esc = CV.esc, $ = CV.$;
+  let G = null, DICT = null, COUNTS = null;
+  const NAME = 'Word Duel', WIN = 3, LIVE_SECS = 25, SAY_SECS = 8;
+
+  // dictionary: used to pick letter pairs that have plenty of answers and to show example words afterwards
+  fetch('dict.txt').then(r => r.ok ? r.text() : null).then(t => {
+    if (!t) return;
+    DICT = t.split(/\r?\n/).map(w => w.trim().toLowerCase()).filter(w => /^[a-z]{4,10}$/.test(w));
+    COUNTS = {}; DICT.forEach(w => { const k = w[0] + w[w.length - 1]; COUNTS[k] = (COUNTS[k] || 0) + 1; });
+  }).catch(() => {});
+
+  const nm = p => esc(CV.name(p));
+  const FALL_EASY = ['se', 'te', 'ce', 'pe', 'be', 'de', 'ge', 'me', 'ne', 're', 'ss', 'ts', 'cs', 'ps', 'ms', 'rs', 'ld', 'rd', 'nd', 'st', 'ct', 'nt', 'rt', 'ly', 'ry', 'ny', 'sy', 'sg', 'ng', 'ca', 'ma', 'ta', 'pa', 'ba'];
+  const FALL_HARD = ['bk', 'fl', 'hn', 'gm', 'pm', 'wn', 'fk', 'cn', 'sm', 'tm', 'dn', 'kn', 'wy', 'fy', 'by', 'gy', 'hy', 'wd', 'bd', 'gd'];
+
+  function pickPair() {
+    let pool;
+    if (COUNTS) {
+      const ent = Object.entries(COUNTS).filter(([k, n]) => n >= 6).sort((a, b) => b[1] - a[1]);
+      const easy = ent.slice(0, Math.ceil(ent.length * 0.3)).map(e => e[0]);
+      const hard = ent.slice(Math.ceil(ent.length * 0.3), Math.ceil(ent.length * 0.75)).map(e => e[0]);
+      pool = G.diff === 'easy' ? easy : hard;
+    } else pool = G.diff === 'easy' ? FALL_EASY : FALL_HARD;
+    const fresh = pool.filter(k => !G.recent.includes(k));
+    const k = CV.pick(fresh.length ? fresh : pool);
+    G.recent.push(k); if (G.recent.length > 12) G.recent.shift();
+    return [k[0], k[1]];
+  }
+  const examples = (a, b) => {
+    if (!DICT) return [];
+    const m = DICT.filter(w => w[0] === a && w[w.length - 1] === b && w.length <= 8);
+    return CV.shuffle(m).slice(0, 4);
+  };
+  const strip = target => { const al = 'abcdefghijklmnopqrstuvwxyz'; const s = []; for (let i = 0; i < 24; i++) s.push(al[CV.rnd(26)]); s.push(target); return s; };
+  const reelHTML = (label, arr) => `<div class="wxr"><small>${label}</small><div class="wxwin"><div class="wxstrip">${arr.map(c => `<div>${c.toUpperCase()}</div>`).join('')}</div></div></div>`;
+
+  // ---------- setup ----------
+  CV.games.wordduel = {
+    start: ({ pids }) => {
+      G = { id: 'wordduel', pids: [...pids], mode: pids.length === 2 ? 'duel' : 'group', sc: {}, diff: 'easy', round: 0, recent: [], ph: 'setup' };
+      pids.forEach(p => { G.sc[p] = 0; });
+      setup();
+    }
+  };
+  function setup() {
+    CV.view(`<div class="play">${CV.hd(NAME, 'wxquit')}
+      <p class="mu">${G.mode === 'duel' ? 'Put the phone flat between you. The phone spins a start letter and an end letter. First to buzz and say a real word that starts and ends that way wins the round. First to 3 wins.' : 'Put the phone in the middle. The phone spins a start letter and an end letter. The first player to say a real word that starts and ends that way wins the round. First to 3 wins.'}</p>
+      <h3>Letters</h3>${CV.seg([['easy', 'Easy'], ['hard', 'Hard']], G.diff, 'wxdiff')}
+      <p class="note">Easy picks common letter pairs. Hard picks trickier ones. The other player judges every word. If the time runs out, nobody scores.</p>
+      <div class="bar-bottom">${CV.btn('Start', 'wxgo', '', 'primary big')}</div></div>`, { bar: false });
+  }
+  A.wxdiff = v => { G.diff = v; setup(); };
+  A.wxgo = () => round();
+
+  // ---------- one round ----------
+  function round() {
+    G.round++; G.ph = 'spin'; G.lock = []; G.holder = null; G.winner = null; G.noteTxt = '';
+    const [a, b] = pickPair(); G.a = a; G.b = b; G.strips = [strip(a), strip(b)];
+    G.t = LIVE_SECS; G.sayT = SAY_SECS;
+    CV.view(shell(), { bar: false });
+    paintAct(); spin();
+    CV.every(1000, tick);
+  }
+  const half = (i, rot) => {
+    const p = i === 'g' ? null : G.pids[i];
+    const top = p ? `<div class="wxtop"><span>${CV.avatar(p, 30)} ${nm(p)}</span><b data-sc="${p}">${G.sc[p]}</b></div>` : `<div class="wxtop"><span>Round ${G.round}</span><span class="wxsc">${G.pids.map(q => `<span class="wxch">${esc(CV.name(q).split(/[\s-]/)[0])}</span> <b data-sc="${q}">${G.sc[q]}</b>`).join(' · ')}</span></div>`;
+    return `<div class="wxh ${rot ? 'top' : ''}" data-i="${i}">${top}<div class="wxreels">${reelHTML('STARTS WITH', G.strips[0])}${reelHTML('ENDS WITH', G.strips[1])}</div><div class="wxact" data-act="${i}"></div></div>`;
+  };
+  const shell = () => `<div class="wx ${G.mode}" id="wx">${G.mode === 'duel' ? half(1, true) : ''}
+    <div class="wxmid"><button class="icb" data-a="wxquit" aria-label="Leave game">${CV.ic('x')}</button><div class="tmpill" id="wxt">${LIVE_SECS}</div><span class="wxrd">Round ${G.round}</span></div>
+    ${G.mode === 'duel' ? half(0, false) : half('g', false)}</div>`;
+
+  function spin() {
+    const strips = document.querySelectorAll('#wx .wxstrip');
+    strips.forEach((s, k) => {
+      const n = s.children.length, dur = (k % 2 ? 2700 : 1900);
+      s.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-100 * (n - 1) / n}%)` }], { duration: dur, easing: 'cubic-bezier(.1,.75,.12,1)', fill: 'forwards' });
+    });
+    // ticking that slows down like a slot machine
+    let t = 0; for (let i = 0; i < 22; i++) { t += 40 + i * i * 1.15; const at = t; CV.after(at, () => { if (G && G.ph === 'spin') CV.tone(700 + (i % 4) * 60, 0.03, 'square', 0.06); }); }
+    CV.after(2800, () => { if (!G || G.ph !== 'spin') return; G.ph = 'live'; G.t = LIVE_SECS; CV.tone(880, 0.1, 'triangle', 0.3); CV.tone(1320, 0.18, 'triangle', 0.3, 0.09); CV.vib(30); paintAct(); setClock(); });
+  }
+
+  const hold = () => !!document.querySelector('#modal .sheet');
+  function setClock() { const e = $('#wxt'); if (!e) return; const v = G.ph === 'say' ? G.sayT : G.ph === 'live' ? G.t : ''; e.textContent = G.ph === 'say' || G.ph === 'live' ? v : '•'; e.classList.toggle('hot', (G.ph === 'live' && G.t <= 8) || (G.ph === 'say' && G.sayT <= 3)); }
+  function tick() {
+    if (!G || hold()) return;
+    if (G.ph === 'live') { G.t--; setClock(); if (G.t > 0 && G.t <= 5) CV.tone(600, 0.06, 'square', 0.1); if (G.t <= 0) { CV.alarm('bell'); G.noteTxt = 'Time is up.'; result(null); } }
+    else if (G.ph === 'say') { G.sayT--; setClock(); if (G.sayT > 0 && G.sayT <= 3) CV.tone(600, 0.06, 'square', 0.1); if (G.sayT <= 0) judge('no', true); }
+  }
+
+  // ---------- buzzing and judging ----------
+  const otherIdx = i => 1 - i;
+  function paintAct() {
+    document.querySelectorAll('#wx [data-act]').forEach(el => { el.innerHTML = actHTML(el.dataset.act); });
+    setClock();
+  }
+  function actHTML(i) {
+    const duel = G.mode === 'duel', me = duel ? G.pids[+i] : null;
+    const se = `starts with <b>${G.a.toUpperCase()}</b>, ends with <b>${G.b.toUpperCase()}</b>`;
+    if (G.ph === 'spin') return '<div class="wxbuz off">Get ready…</div>';
+    if (G.ph === 'live') {
+      if (duel) return G.lock.includes(me) ? '<div class="wxbuz off">You are out this round</div>' : '<div class="wxbuz" data-buz="' + i + '">BUZZ<small>I have a word</small></div>';
+      const left = G.pids.filter(p => !G.lock.includes(p));
+      return `<p class="wxq">Who said a word first?</p><div class="chips">${left.map(p => `<button class="chip" data-a="wxwho" data-v="${p}">${nm(p)}</button>`).join('')}</div>${CV.btn('Nobody', 'wxnone', '', 'ghost')}`;
+    }
+    if (G.ph === 'say') {
+      if (duel) {
+        if (G.holder === me) return `<div class="wxsay"><h2>Say your word!</h2><p class="mu">${se}</p></div>`;
+        return `<div class="wxjudge"><p class="wxq">Is it a real word? ${se}</p><div class="row2"><button class="btn big ghost" data-a="wxjudge" data-v="no">✗ Not valid</button><button class="btn big primary" data-a="wxjudge" data-v="ok">✓ Good word</button></div></div>`;
+      }
+      return `<div class="wxjudge"><p class="wxq"><b class="wxn">${nm(G.holder)}</b> answers: ${se}. Everyone else, is it real?</p><div class="row2"><button class="btn big ghost" data-a="wxjudge" data-v="no">✗ Not valid</button><button class="btn big primary" data-a="wxjudge" data-v="ok">✓ Good word</button></div></div>`;
+    }
+    if (G.ph === 'result') {
+      const w = G.winner, ex = G.examples && G.examples.length ? `<p class="mu small">Words like: ${G.examples.map(esc).join(', ')}</p>` : '';
+      const done = w && G.sc[w] >= WIN;
+      return `<div class="wxres"><h2>${w ? '+1 ' + nm(w) : 'Nobody scores'}</h2>${G.noteTxt ? `<p class="mu small">${esc(G.noteTxt)}</p>` : ''}${ex}${CV.btn(done ? 'See the result' : 'Next round', 'wxnext', '', 'primary big')}</div>`;
+    }
+    return '';
+  }
+  // buzzers react on touch-down, not on release, so the faster finger wins
+  document.addEventListener('pointerdown', e => {
+    const b = e.target && e.target.closest ? e.target.closest('[data-buz]') : null;
+    if (b && G && G.ph === 'live') { e.preventDefault(); buzz(+b.dataset.buz); }
+  }, true);
+  function buzz(i) {
+    const p = G.pids[i]; if (G.lock.includes(p)) return;
+    G.holder = p; G.ph = 'say'; G.sayT = SAY_SECS; G.lock.push(p);
+    CV.tone(520, 0.1, 'square', 0.3); CV.vib(60); paintAct();
+  }
+  A.wxwho = p => { if (G.ph !== 'live') return; G.holder = p; G.ph = 'say'; G.sayT = SAY_SECS; G.lock.push(p); CV.tone(520, 0.1, 'square', 0.3); paintAct(); };
+  A.wxnone = () => { G.noteTxt = 'Nobody had a word.'; result(null); };
+  A.wxjudge = v => judge(v, false);
+  function judge(v, timedOut) {
+    if (!G || G.ph !== 'say') return;
+    if (v === 'ok') { CV.sfx('correct', 0.8); CV.vib(40); return result(G.holder); }
+    CV.sfx('wrong2', 0.7); CV.vib([80, 50, 80]);
+    const left = G.pids.filter(p => !G.lock.includes(p));
+    if (left.length) { G.ph = 'live'; G.t = Math.max(G.t, 10); G.noteTxt = ''; paintAct(); return; }
+    G.noteTxt = timedOut ? 'Out of time.' : 'No valid word this round.'; result(null);
+  }
+  function result(w) {
+    G.ph = 'result'; G.winner = w; G.examples = examples(G.a, G.b);
+    if (w) { G.sc[w]++; document.querySelectorAll(`[data-sc="${w}"]`).forEach(e => { e.textContent = G.sc[w]; }); }
+    paintAct(); setClock();
+    if (w && G.sc[w] >= WIN) CV.fanfare();
+  }
+  A.wxnext = () => {
+    if (!G || G.ph !== 'result') return;
+    const w = G.pids.find(p => G.sc[p] >= WIN);
+    if (w) return finish(w);
+    round();
+  };
+
+  // ---------- the end ----------
+  function finish(w) {
+    G.ph = 'end'; CV.award(w, 3);
+    const min = Math.min(...G.pids.map(p => G.sc[p])), losers = G.pids.filter(p => G.sc[p] === min && p !== w);
+    const pen = G.mode === 'duel' ? losers : (losers.length === 1 ? losers : []);
+    CV.view(`<div class="center pen"><div class="eyebrow">Winner</div>${CV.avatar(w, 100)}<h1 class="huge">${nm(w)}</h1><p class="mu">+3 points · ${G.pids.map(p => esc(CV.name(p)) + ' ' + G.sc[p]).join(' · ')}</p>${CV.btn('Continue', 'wxdone', '', 'primary big')}</div>`, { bar: false });
+    G.pen = pen;
+  }
+  A.wxdone = () => { const pen = G.pen || []; G = null; CV.chain(pen, () => CV.endGame('wordduel', '')); };
+  A.wxquit = () => CV.sheet(`<h2>Leave this game?</h2><p class="mu">Scores so far are kept.</p><div class="row2">${CV.btn('Keep playing', 'closesheet', '', 'ghost')}${CV.btn('Leave', 'wxleave', '', 'primary')}</div>`);
+  A.wxleave = () => { A.closesheet(); G = null; CV.endGame('wordduel', ''); };
 })();
 
 ;
@@ -6123,7 +6354,7 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
 /* Check for updates: compares this build with version.json on the website. Needs internet only when tapped. */
 (function () {
   const A = CV.A;
-  CV.VERSION = { code: 13, name: '2.2' };
+  CV.VERSION = { code: 14, name: '2.3' };
   const SITE = 'https://notishah.github.io/convene/';
   const ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>';
   const native = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -6199,6 +6430,67 @@ W('med_labs', 'Reticulocyte count, Prothrombin time, Serum electrolytes, Blood u
     timer = setTimeout(function () { exitArmed = false; }, 2000);
     return true;
   };
+})();
+
+;
+/* ---- js/polish2.js ---- */
+/* Polish 2: "pass the phone" banner, install-to-home-screen prompt (iPhone and Android browsers), orientation safety. */
+(function () {
+  'use strict';
+  const CV = window.CV, A = CV.A, esc = CV.esc;
+
+  // Heads Up locks the Android app to landscape; make sure any route change gives rotation back.
+  const go = CV.go;
+  CV.go = function () { try { if (window.CVNative && window.CVNative.landscape) window.CVNative.landscape(false); } catch (e) {} return go.apply(this, arguments); };
+
+  // "Pass the phone to NAME" banner when the turn moves to someone new
+  let lastPid = null;
+  CV.handoff = pid => {
+    try {
+      if (!pid || pid === lastPid) { lastPid = pid; return; }
+      lastPid = pid;
+      document.querySelectorAll('.handoff').forEach(e => e.remove());
+      const d = document.createElement('div'); d.className = 'handoff';
+      d.innerHTML = `${CV.avatar(pid, 34)}<span>Pass the phone to ${esc(CV.name(pid))}</span>`;
+      document.body.appendChild(d); CV.sfx('swoosh', 0.35);
+      setTimeout(() => d.remove(), 1750);
+    } catch (e) {}
+  };
+  CV.resetHandoff = () => { lastPid = null; };
+
+  // Install prompt for people using the website version (iPhone Safari, Android Chrome). Never shown inside the Android app.
+  const ua = navigator.userAgent || '';
+  const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
+  const snoozed = () => (CV.S.settings.a2hsNext || 0) > Date.now() || CV.S.settings.a2hsDone;
+  const shareIcon = '<svg class="a2hs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 002 2h10a2 2 0 002-2v-8"/></svg>';
+  function offer() {
+    if (window.CVNative || standalone() || snoozed()) return false;
+    if (ios) {
+      CV.sheet(`<h2>Put Convene on your Home Screen</h2><p class="mu">It opens full screen like an app and works without internet.</p>
+        <div class="stack"><div class="row"><b>1</b><span>Tap the Share button ${shareIcon} in Safari (bottom of the screen)</span></div><div class="row"><b>2</b><span>Scroll down and tap <b>Add to Home Screen</b></span></div><div class="row"><b>3</b><span>Tap <b>Add</b></span></div></div>
+        <div class="row2" style="margin-top:12px">${CV.btn('Not now', 'a2hslater', '', 'ghost')}${CV.btn('Done, thanks', 'a2hsdone', '', 'primary')}</div>`);
+      return true;
+    }
+    if (deferred) {
+      CV.sheet(`<h2>Install Convene</h2><p class="mu">Add it to your home screen. It opens full screen and works without internet.</p><div class="row2">${CV.btn('Not now', 'a2hslater', '', 'ghost')}${CV.btn('Install', 'a2hsinstall', '', 'primary')}</div>`);
+      return true;
+    }
+    return false;
+  }
+  A.a2hslater = () => { CV.S.settings.a2hsNext = Date.now() + 4 * 86400000; CV.save(); A.closesheet(); };
+  A.a2hsdone = () => { CV.S.settings.a2hsDone = true; CV.save(); A.closesheet(); };
+  A.a2hsinstall = () => { A.closesheet(); try { deferred.prompt(); deferred.userChoice.then(c => { if (c && c.outcome === 'accepted') { CV.S.settings.a2hsDone = true; CV.save(); } deferred = null; }); } catch (e) {} };
+  CV.offerInstall = offer;
+
+  // wait until the person is looking at Home with nothing else open, then ask once per session
+  let tries = 0, asked = false;
+  const iv = setInterval(() => {
+    if (asked || ++tries > 30 || window.CVNative || standalone()) { clearInterval(iv); return; }
+    if (document.querySelector('.hero-card') && !document.querySelector('#modal .sheet') && (ios || deferred)) { asked = true; clearInterval(iv); offer(); }
+  }, 2000);
 })();
 
 ;
